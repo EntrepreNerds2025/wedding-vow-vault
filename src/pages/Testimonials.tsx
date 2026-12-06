@@ -178,7 +178,10 @@ const Testimonials = () => {
             Testimonials
           </h1>
           <p className="font-body text-sm md:text-base text-muted-foreground max-w-2xl mx-auto">
-            We love livestreaming weddings and we are always so touched to receive letters, thank-you cards and warm emails from happy couples. Here are a few testimonials that made our day.
+            Wedding work: we love livestreaming weddings and we are always so touched to receive letters, thank-you cards and warm emails from happy couples. Here are a few testimonials that made our day.
+          </p>
+          <p className="font-body text-sm text-muted-foreground mt-4">
+            Event and memorial samples available on request.
           </p>
         </section>
 

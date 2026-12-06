@@ -14,7 +14,7 @@ import { WeddingPackages } from "@/components/pricing/WeddingPackages";
 
 const TITLE = "Wedding Live Streaming | Dream Streams | Toronto, Ontario";
 const DESCRIPTION =
-  "Dream Streams offers professional wedding live streaming in Toronto, Ontario. Share your day with loved ones anywhere in the world, with packages from Bronze to Gold.";
+  "Dream Streams offers professional wedding live streaming in Toronto, Ontario. Share your day with loved ones anywhere, with Bronze, Silver and Gold packages.";
 
 const structuredData = {
   "@context": "https://schema.org",

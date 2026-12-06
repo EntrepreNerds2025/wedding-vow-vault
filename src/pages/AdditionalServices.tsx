@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
@@ -8,255 +9,101 @@ import bannerImg from "@/assets/additional/banner.webp";
 import corporateImg from "@/assets/additional/corporate.webp";
 import funeralImg from "@/assets/additional/funeral.webp";
 import graduationImg from "@/assets/additional/graduation.webp";
-import barMitzvahImg from "@/assets/additional/bar_mitzvah.webp";
-import concertsImg from "@/assets/additional/concerts.webp";
-import ticketsImg from "@/assets/additional/tickets.webp";
 
 const services = [
   {
-    num: "01",
-    title: "CORPORATE & CONFERENCE EVENTS",
-    description:
-      "Conferences, AGMs, galas, awards nights, town halls and training sessions, streamed and recorded so the people who could not be in the room can take part.\n\nCorporate and community events now have their own page, with same-day clips, speaker clip packs and paid replays on your own tools.",
+    title: "Conferences, AGMs and galas",
+    description: "Livestream and record the sessions, presentations and speeches so people who cannot be in the room can still take part.",
     image: corporateImg,
+    alt: "Corporate event livestream setup",
     link: "/corporate-events",
-    linkText: "See corporate and community events →",
+    linkText: "See corporate and community events",
   },
   {
-    num: "02",
-    title: "MEMORIAL SERVICES",
-    description:
-      "There are times when distance, health or other circumstances make it impossible for some family and friends to attend a funeral and pay their respects. We provide a great alternative allowing those unable to attend the opportunity to participate, say goodbye and watch the funeral for themselves wherever they are in the world.",
+    title: "Memorial services",
+    description: "Private funeral and celebration of life livestreaming for relatives and friends who cannot attend, planned with the family's permission.",
     image: funeralImg,
+    alt: "Memorial service setting",
     link: "/funerallivestreaming",
-    linkText: "Memorial services: funeral and celebration of life livestreaming →",
+    linkText: "Learn about memorial services",
   },
   {
-    num: "03",
-    title: "EVENTS AND GRADUATIONS",
-    description:
-      "In the current time school events and graduations have been canceled or limited to a zoom session. Allow us to deliver a high-quality live stream of your school event or graduation to your parents and community and continue to grow your school's culture.",
+    title: "Graduations and community days",
+    description: "Share graduations, church gatherings and community events with people watching from home, and keep a recording after the day.",
     image: graduationImg,
-  },
-  {
-    num: "04",
-    title: "BAR/BAT MITZVAH",
-    description:
-      "Bar/Bat Mitzvah ceremonies are unequivocally the most important ritual in a young person's life. It is a joyous occasion for all involved.\n\nWhile it is ideal to have everyone present during such important of days, sometimes it is simply not possible. There may be many reasons such as poor health, financial constraints or perhaps long-distance separates them. Use live streaming as an opportunity to capture such a magnificent moment in one's life.",
-    image: barMitzvahImg,
-  },
-  {
-    num: "05",
-    title: "CONCERTS",
-    description:
-      "Such an incredible way to offer your fans a fun experience from the comfort of their own home. Live stream truly serves as a dual function. Both an event and clips of digital content for future promotional opportunities, communications or brand promotion.",
-    image: concertsImg,
+    alt: "Graduation ceremony",
+    link: "/corporate-events",
+    linkText: "Plan an event livestream",
   },
 ];
 
-const moreServices = [
-  "Political Events",
-  "Podcasts",
-  "Panel Discussions",
-  "Contest/Influencers Events",
-  "Trade Shows & Fashion Shows",
-  "Summits",
-];
-
-const eventPhases = [
-  {
-    title: "Pre-event planning",
-    items: "Strategy + Creative, Visual Storytelling, Explainer Videos, Marketing Videos, Animated Videos",
-  },
-  {
-    title: "At-event production",
-    items: "Event Videos, Live Stream, Corporate Videos, Drone Videography, Event Photography",
-  },
-  {
-    title: "Post-event promotion",
-    items: "Event Recap Videos, Sizzle Videos, Promotional Videos, Social Media Videos, Video Marketing",
-  },
-];
-
-const AdditionalServices = () => {
-  return (
-    <>
-      <Helmet>
-        <title>Additional Services | Dream Streams</title>
-        <meta
-          name="description"
-          content="Explore Dream Streams' additional livestream services including corporate events, concerts, religious settings, and more."
-        />
-        <link rel="canonical" href="https://dreamstreams.ca/services/additional" />
-      </Helmet>
+const AdditionalServices = () => (
+  <>
+    <Helmet>
+      <title>Additional Services | Dream Streams</title>
+      <meta name="description" content="Livestreaming for conferences, AGMs, galas, church and community events, graduations and memorials in Toronto and the GTA." />
+      <link rel="canonical" href="https://dreamstreams.ca/services/additional" />
+      <meta property="og:title" content="Additional Services | Dream Streams" />
+      <meta property="og:description" content="Livestreaming for conferences, AGMs, galas, church and community events, graduations and memorials in Toronto and the GTA." />
+      <meta property="og:url" content="https://dreamstreams.ca/services/additional" />
+    </Helmet>
+    <div className="min-h-screen flex flex-col">
       <Header />
-      <main className="min-h-screen bg-background">
-        {/* Hero Banner */}
-        <section className="relative h-[50vh] md:h-[60vh] overflow-hidden">
-          <img
-            src={bannerImg}
-            alt="Speaker presenting at a live event"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/40 to-transparent" />
+      <main className="flex-1 bg-background">
+        <section className="relative h-[50vh] md:h-[60vh] min-h-[420px] overflow-hidden">
+          <img src={bannerImg} alt="Speaker presenting at a live event" className="absolute inset-0 w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/50 to-primary/10" />
           <div className="absolute bottom-0 left-0 right-0 p-8 md:p-16">
-            <div className="container mx-auto max-w-6xl">
-              <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-primary-foreground mb-4">
-                Additional Services.
-              </h1>
-              <div className="bg-accent/90 text-accent-foreground p-6 md:p-8 max-w-lg rounded-xl">
-                <h2 className="font-display text-2xl md:text-3xl font-bold mb-2">
-                  Reach Thousands Live
-                </h2>
-                <p className="text-sm md:text-base leading-relaxed opacity-95">
-                  Our professional livestream production ensures your event reaches
-                  audiences around the globe with crystal-clear video and audio — no
-                  matter the size or type of event.
-                </p>
-              </div>
+            <div className="container mx-auto max-w-6xl text-primary-foreground">
+              <p className="font-body text-sm tracking-[0.25em] uppercase text-accent-foreground mb-3">Additional Services</p>
+              <h1 className="font-display text-4xl md:text-5xl lg:text-6xl mb-4">More ways to bring people together</h1>
+              <p className="font-body max-w-xl text-primary-foreground/85 leading-relaxed">
+                Livestreaming and recording for events across Toronto, the GTA and Durham Region.
+              </p>
             </div>
           </div>
         </section>
 
-        {/* What other services heading */}
-        <section className="py-16 md:py-20">
-          <div className="container mx-auto px-4 max-w-5xl text-center">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground">
-              What other live stream services do we offer?
-            </h2>
-          </div>
-        </section>
-
-        {/* Alternating Service Cards */}
-        <section className="pb-16 md:pb-24">
-          <div className="container mx-auto px-4 max-w-6xl space-y-16 md:space-y-24">
-            {services.map((service, index) => {
-              const isReversed = index % 2 !== 0;
-              return (
-                <div
-                  key={service.num}
-                  className={`flex flex-col ${isReversed ? "md:flex-row-reverse" : "md:flex-row"} gap-8 md:gap-12 items-center`}
-                >
-                  <div className="w-full md:w-1/2">
-                    <img
-                      src={service.image}
-                      alt={service.title}
-                      className="w-full h-64 md:h-80 object-cover rounded-xl"
-                      loading="lazy"
-                    />
-                  </div>
-                  <div className="w-full md:w-1/2 space-y-4">
-                    <span className="text-accent font-body font-semibold text-sm tracking-widest uppercase">
-                      {service.num}. {service.title}
-                    </span>
-                    {service.description.split("\n\n").map((p, i) => (
-                      <p key={i} className="text-muted-foreground leading-relaxed">
-                        {p}
-                      </p>
-                    ))}
-                    {service.link && (
-                      <Link
-                        to={service.link}
-                        className="inline-block text-accent hover:text-accent/80 font-medium transition-colors text-sm"
-                      >
-                        {service.linkText}
-                      </Link>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* And much more */}
-        <section className="py-16 md:py-24 bg-secondary">
-          <div className="container mx-auto px-4 max-w-6xl">
-            <div className="flex flex-col md:flex-row gap-12 md:gap-16">
-              <div className="w-full md:w-1/2">
-                <h3 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-6">
-                  And much more:
-                </h3>
-                <ul className="space-y-3">
-                  {moreServices.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-center gap-3 text-muted-foreground"
-                    >
-                      <span className="w-2 h-2 rounded-full bg-accent flex-shrink-0" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="w-full md:w-1/2">
-                <p className="text-muted-foreground leading-relaxed mb-6">
-                  Whether you need live video, animation or a video marketing strategy,
-                  we work alongside you to share your story during all aspects of your
-                  event, conference, or trade show.
-                </p>
-                <div className="space-y-6">
-                  {eventPhases.map((phase) => (
-                    <div key={phase.title}>
-                      <h4 className="font-display text-lg font-bold text-foreground mb-1">
-                        {phase.title}
-                      </h4>
-                      <p className="text-muted-foreground text-sm leading-relaxed">
-                        {phase.items}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Return on Investment */}
         <section className="py-16 md:py-20">
           <div className="container mx-auto px-4 max-w-6xl">
-            <div className="relative rounded-2xl overflow-hidden">
-              <img
-                src={ticketsImg}
-                alt="Laptop showing event tickets and livestream"
-                className="w-full h-[350px] md:h-[450px] object-cover"
-                loading="lazy"
-              />
-              <div className="absolute bottom-0 left-0 md:bottom-8 md:left-8 bg-accent/90 text-accent-foreground p-8 md:p-10 max-w-md rounded-tr-2xl md:rounded-2xl">
-                <h2 className="font-display text-2xl md:text-3xl font-bold mb-3">
-                  Return on your Investment
-                </h2>
-                <p className="text-sm md:text-base leading-relaxed opacity-95">
-                  With our strategy team, we can help support you monetize your event
-                  live stream with live pay-per-view, entrance fee or donations. You can
-                  also generate leads by adding customizable event registration forms to
-                  collect actionable information from your registrants. Then, integrate
-                  that data to further market your future events.
-                </p>
-              </div>
+            <div className="text-center mb-12">
+              <h2 className="font-display text-3xl md:text-4xl text-primary mb-4">Events we can stream</h2>
+              <p className="font-body text-muted-foreground max-w-2xl mx-auto">
+                Tell us about the room, the audience and what you want viewers to take away from the event.
+              </p>
+            </div>
+            <div className="grid md:grid-cols-3 gap-8">
+              {services.map((service) => (
+                <article key={service.title} className="bg-secondary rounded-xl overflow-hidden flex flex-col">
+                  <img src={service.image} alt={service.alt} className="w-full aspect-[4/3] object-cover" loading="lazy" />
+                  <div className="p-6 flex-1 flex flex-col">
+                    <h3 className="font-display text-2xl text-primary mb-3">{service.title}</h3>
+                    <p className="font-body text-sm text-muted-foreground leading-relaxed mb-6 flex-1">{service.description}</p>
+                    <Link to={service.link} className="font-body text-sm text-accent hover:text-accent/80 inline-flex items-center gap-2">
+                      {service.linkText} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* Bottom CTA */}
-        <section className="py-16 md:py-20 bg-background">
+        <section className="py-16 md:py-20 bg-secondary">
           <div className="container mx-auto px-4 max-w-3xl text-center">
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">
-              Want to reach an unlimited audience..
-            </h2>
-            <p className="text-muted-foreground text-lg mb-8 max-w-2xl mx-auto">
-              Let us turn your events into dynamic livestreamed experiences that
-              captivate audiences around the world.
+            <h2 className="font-display text-3xl md:text-4xl text-primary mb-4">Planning something else?</h2>
+            <p className="font-body text-muted-foreground leading-relaxed mb-8">
+              Choose the event inquiry and tell us what you have in mind. We will reply with the next steps.
             </p>
             <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-body px-8">
-              <Link to="/contact">Let's Chat!</Link>
+              <Link to="/contact">Let&apos;s chat</Link>
             </Button>
           </div>
         </section>
       </main>
       <Footer />
-    </>
-  );
-};
+    </div>
+  </>
+);
 
 export default AdditionalServices;

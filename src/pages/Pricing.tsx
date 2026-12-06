@@ -95,7 +95,7 @@ const Pricing = () => {
                   size="lg"
                   className="bg-accent hover:bg-accent/90 text-accent-foreground font-body px-8"
                 >
-                  <Link to="/contact">Let's Chat!</Link>
+                  <Link to="/contact/weddings">Let's Chat!</Link>
                 </Button>
               </div>
             </div>

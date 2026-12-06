@@ -59,6 +59,9 @@ const Portfolio = () => {
                 <p className="font-body text-muted-foreground leading-relaxed">
                   We strive to capture the moments from your wedding day that you will remember and cherish for a lifetime.
                 </p>
+                <p className="font-body text-sm text-muted-foreground leading-relaxed mt-6">
+                  Event and memorial samples available on request.
+                </p>
               </div>
             </div>
           </section>

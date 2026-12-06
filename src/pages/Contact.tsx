@@ -142,12 +142,31 @@ const labelClass = "font-body text-sm text-muted-foreground uppercase tracking-w
 
 const serviceConfig = {
   corporate: { label: "Corporate & Community", subtitle: "TELL US ABOUT YOUR EVENT" },
-  funerals: { label: "Funeral", subtitle: "WE WOULD LOVE TO HELP HONOR YOUR LOVED ONE" },
+  funerals: { label: "Funeral", subtitle: "WE WOULD LOVE TO HELP HONOUR YOUR LOVED ONE" },
   weddings: { label: "Wedding", subtitle: "WE WOULD LOVE TO CAPTURE YOUR WEDDING STORY" },
   other: { label: "Other", subtitle: "WE WOULD LOVE TO HEAR ABOUT YOUR PROJECT" },
 } as const;
 
 type ServiceType = keyof typeof serviceConfig;
+
+const contactMetadata: Record<ServiceType, { title: string; description: string }> = {
+  corporate: {
+    title: "Corporate and Community Event Inquiry | Dream Streams",
+    description: "Request a quote for corporate and community event livestreaming in Toronto, the GTA and Durham Region. Pricing on request.",
+  },
+  funerals: {
+    title: "Contact Us | Dream Streams",
+    description: "Contact Dream Streams about private funeral and celebration of life livestreaming in Toronto and the GTA.",
+  },
+  weddings: {
+    title: "Contact Us | Dream Streams",
+    description: "Contact Dream Streams about wedding livestreaming in Toronto, the GTA and Durham Region.",
+  },
+  other: {
+    title: "Contact Us | Dream Streams",
+    description: "Contact Dream Streams about your livestreaming project in Toronto, the GTA and Durham Region.",
+  },
+};
 
 // ── Funeral / Other Form ──
 function FuneralForm({ inquiryType }: { inquiryType: "funeral" | "other" }) {
@@ -169,7 +188,7 @@ function FuneralForm({ inquiryType }: { inquiryType: "funeral" | "other" }) {
       };
       await submitContactInquiry(inquiryType, payload);
       const description = inquiryType === "funeral"
-        ? "We'll be in touch soon to help honor your loved one."
+        ? "We'll be in touch soon to help honour your loved one."
         : "We'll be in touch soon about your project.";
       toast({ title: "Inquiry sent!", description });
       reset();
@@ -275,7 +294,7 @@ function FuneralForm({ inquiryType }: { inquiryType: "funeral" | "other" }) {
         </div>
       </div>
       <div className="space-y-2">
-        <Label className={labelClass}>Tell me more about {inquiryType === "funeral" ? "this project" : "your project"}</Label>
+        <Label className={labelClass}>{inquiryType === "funeral" ? "Tell us about the service" : "Tell me more about your project"}</Label>
         <Textarea {...register("message")} placeholder="Share any details..." className={`${inputClass} min-h-[100px]`} />
       </div>
       <Button
@@ -681,13 +700,18 @@ const Contact = () => {
     serviceType && serviceType in serviceConfig ? serviceType : "weddings"
   ) as ServiceType;
   const config = serviceConfig[currentType];
+  const metadata = contactMetadata[currentType];
+  const canonical = `https://dreamstreams.ca/contact/${currentType}`;
 
   return (
     <>
       <Helmet>
-        <title>Contact Us | Dream Streams</title>
-        <meta name="description" content="Get in touch with Dream Streams for wedding, funeral, and corporate and community event livestreaming inquiries in Toronto, the GTA and Durham Region." />
-        <link rel="canonical" href={`https://dreamstreams.ca/contact/${currentType}`} />
+        <title>{metadata.title}</title>
+        <meta name="description" content={metadata.description} />
+        <link rel="canonical" href={canonical} />
+        <meta property="og:title" content={metadata.title} />
+        <meta property="og:description" content={metadata.description} />
+        <meta property="og:url" content={canonical} />
       </Helmet>
 
       <div className="min-h-screen flex flex-col">
@@ -713,7 +737,7 @@ const Contact = () => {
                 {/* Heading */}
                 <div className="text-center mb-12">
                   <h1 className="font-display text-5xl md:text-6xl text-primary mb-4">
-                    lets chat.
+                    let's chat.
                   </h1>
                   <p className="font-body text-sm tracking-[0.25em] uppercase text-muted-foreground">
                     {config.subtitle}

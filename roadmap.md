@@ -11,20 +11,25 @@
 - [x] Add phone and email above the inquiry selector.
 - [x] Verify submissions for all three services and contact links on desktop/mobile.
 
-# Events hub restructure (build plan, Dec 6 2026)
+# Revised events-first restructure (Dec 6 2026)
 
-- [x] Routes: /weddings, /corporate-events, /contact/corporate; legacy redirects kept.
-- [x] Header/footer: three doors, quote button, memorial link kept at /funerallivestreaming.
-- [x] Homepage hub with wedding section near the top; JSON-LD info@ + phone.
-- [x] Memorial page in place: private replay, order of service, condolence book, family permission.
-- [x] Corporate page: pricing on request only, no prices or partner names.
-- [x] Sitemap: all original locs kept, new URLs appended.
-- [x] Prices unchanged: no "+ HST" anywhere (Rovonn confirmed Dec 6 2026).
-- [x] Travel terms confirmed current: all of Ontario, first 70 km outside Toronto free, $50 per extra 70 km, 50% retainer (already on /faq).
-- [x] Blog (/blog, /blog/<slug>, /rss.xml) — NOT built, per Rovonn's standing rule; he confirmed "Leave it out" on Dec 6 2026. Do not add it unless he asks.
+- [x] Remove all wedding content, media, testimonials and inquiry links from the homepage body; keep only the Weddings navigation tab and footer link.
+- [x] Keep the complete wedding experience and existing prices on /weddings and /pricing.
+- [x] Make Events, Memorial Services and Weddings visible top-level navigation tabs in that order.
+- [x] Turn /contact into the Events / Memorial / Wedding chooser and route quote buttons by page context.
+- [x] Update homepage title, description, canonical and static per-route search metadata.
+- [x] Apply the revised services, additional-services, proof-page and polish items; leave the blog out per Rovonn's explicit decision.
+- [x] Test the revised flows and check desktop/mobile presentation.
+- [ ] Commit and publish the revised site, then verify the live homepage and /weddings metadata.
+
+# Existing business decisions
+
+- [x] Wedding and funeral prices remain unchanged and visible; no "+ HST" added to those prices.
+- [x] Travel terms confirmed current: all of Ontario, first 70 km outside Toronto free, $50 per extra 70 km, 50% retainer.
+- [x] Blog (/blog, /blog/<slug>, /rss.xml) stays out unless Rovonn asks for it later.
 
 # Later, after launch
 
-- [ ] 2-3 months after /weddings is live: check Google Search Console (queries, impressions, clicks, average position for wedding terms on /home vs /weddings) before shifting homepage emphasis further off weddings.
+- [ ] 2-3 months after /weddings is live: check Google Search Console for wedding queries, impressions, clicks and average position on /home vs /weddings.
 - [ ] Rovonn: rename "Impact Loop" on the Vimeo account.
 - [ ] Rovonn: send funeral or event clips that are okay to show publicly.

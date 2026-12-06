@@ -12,6 +12,7 @@ import FuneralLivestreaming from "./pages/FuneralLivestreaming";
 import FAQ from "./pages/FAQ";
 import AdditionalServices from "./pages/AdditionalServices";
 import Contact from "./pages/Contact";
+import ContactChooser from "./pages/ContactChooser";
 import Testimonials from "./pages/Testimonials";
 import Portfolio from "./pages/Portfolio";
 import Weddings from "./pages/Weddings";
@@ -43,7 +44,7 @@ const App = () => (
             <Route path="/faq" element={<FAQ />} />
             <Route path="/portfolio" element={<Portfolio />} />
             <Route path="/testimonials" element={<Testimonials />} />
-            <Route path="/contact" element={<Navigate to="/contact/weddings" replace />} />
+            <Route path="/contact" element={<ContactChooser />} />
             <Route path="/contact/:serviceType" element={<Contact />} />
             
             {/* Legacy Squarespace URL redirects */}

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { Check, Phone, Mail, Radio, Lock, FileText, BookOpen } from "lucide-react";
 
-import heroFuneral from "@/assets/funeral/Funeral_New_Banner.png";
+import heroFuneral from "@/assets/funeral/Funeral_New_Banner.webp";
 import grandmaImg from "@/assets/funeral/grandma-names-we-love-jpg.webp";
 import preachingImg from "@/assets/funeral/preachingatfuneral.webp";
 import goldImg from "@/assets/funeral/download.webp";

@@ -28,7 +28,7 @@ import clipsImg from "@/assets/corporate/same-day-clips.webp";
 // New offer: "Pricing on request" only. No dollar amounts anywhere on this page, its meta or JSON-LD.
 const TITLE = "Corporate and Community Event Livestreaming | Dream Streams";
 const DESCRIPTION =
-  "Livestream and record your conference, AGM, gala or training day in Durham and the GTA, with same-day clips, speaker clip packs and paid replays on your own tools.";
+  "Livestream and record your conference, AGM, gala or training day in Durham and the GTA, with same-day clips, speaker clips and paid replays on your own tools.";
 const URL = "https://dreamstreams.ca/corporate-events";
 
 const audiences = [
