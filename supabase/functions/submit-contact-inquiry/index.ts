@@ -1,9 +1,5 @@
 import { sendTemplateEmail } from '../_shared/transactional-email-templates/send-email.ts'
-
-const cors = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-}
+import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 
 const LABELS: Record<string, [string, string][]> = {
   wedding: [
@@ -23,9 +19,10 @@ LABELS.other = LABELS.funeral
 const hits = new Map<string, number[]>()
 
 Deno.serve(async (req) => {
-  if (req.method === 'OPTIONS') return new Response(null, { headers: cors })
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
   const json = (b: unknown, s = 200) =>
-    new Response(JSON.stringify(b), { status: s, headers: { ...cors, 'Content-Type': 'application/json' } })
+    new Response(JSON.stringify(b), { status: s, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
+  if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405)
   try {
     const ip = req.headers.get('x-forwarded-for')?.split(',')[0] ?? 'unknown'
     const now = Date.now()
@@ -51,10 +48,11 @@ Deno.serve(async (req) => {
     if (!name.replace('&', '').trim()) return json({ error: 'Name is required' }, 400)
     const typeLabel = type === 'wedding' ? 'Wedding' : type === 'funeral' ? 'Funeral' : 'Other'
 
-    await sendTemplateEmail('contact-inquiry', 'info@dreamstreams.ca', {
+    const result = await sendTemplateEmail('contact-inquiry', 'info@dreamstreams.ca', {
       templateData: { inquiryType: typeLabel, name, fields },
       idempotencyKey: `contact-inquiry-${crypto.randomUUID()}`,
     })
+    if (!result.sent) return json({ error: 'Email delivery is unavailable. Please call 647-832-9775.' }, 503)
     return json({ success: true })
   } catch (e) {
     console.error('submit-contact-inquiry error', e)

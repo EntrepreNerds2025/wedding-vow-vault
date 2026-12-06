@@ -27,9 +27,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useState } from "react";
 import { format } from "date-fns";
-import { CalendarIcon } from "lucide-react";
+import { CalendarIcon, Mail, Phone } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { supabase } from "@/integrations/supabase/client";
+import { submitContactInquiry } from "@/lib/contact-inquiry";
 
 const TIME_OPTIONS = [
   "TBD",
@@ -113,18 +113,6 @@ const serviceConfig = {
 
 type ServiceType = keyof typeof serviceConfig;
 
-async function submitToCRM(inquiryType: string, data: Record<string, unknown>) {
-  const { data: res, error } = await supabase.functions.invoke("submit-contact-inquiry", {
-    body: { inquiry_type: inquiryType, ...data },
-  });
-  if (error || res?.error) {
-    let msg = res?.error;
-    try { msg = msg || (await (error as any)?.context?.json())?.error; } catch {}
-    throw new Error(msg || "Failed to submit inquiry");
-  }
-  return res;
-}
-
 // ── Funeral / Other Form ──
 function FuneralForm({ inquiryType }: { inquiryType: "funeral" | "other" }) {
   const { toast } = useToast();
@@ -143,7 +131,7 @@ function FuneralForm({ inquiryType }: { inquiryType: "funeral" | "other" }) {
         first_name: nameParts[0],
         last_name: nameParts.slice(1).join(" ") || nameParts[0],
       };
-      await submitToCRM(inquiryType, payload);
+      await submitContactInquiry(inquiryType, payload);
       const description = inquiryType === "funeral"
         ? "We'll be in touch soon to help honor your loved one."
         : "We'll be in touch soon about your project.";
@@ -297,7 +285,7 @@ function WeddingForm() {
         first_name: data.bride_name,
         last_name: data.groom_name,
       };
-      await submitToCRM("wedding", payload);
+      await submitContactInquiry("wedding", payload);
       toast({ title: "Inquiry sent!", description: "We'll be in touch soon about your big day!" });
       reset();
     } catch (e: any) {
@@ -526,6 +514,17 @@ const Contact = () => {
                   <p className="font-body text-sm tracking-[0.25em] uppercase text-muted-foreground">
                     {config.subtitle}
                   </p>
+                </div>
+
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 mb-6 font-body text-primary">
+                  <a href="tel:+16478329775" className="inline-flex items-center gap-2 hover:text-accent transition-colors">
+                    <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    647-832-9775
+                  </a>
+                  <a href="mailto:info@dreamstreams.ca" className="inline-flex items-center gap-2 hover:text-accent transition-colors">
+                    <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    info@dreamstreams.ca
+                  </a>
                 </div>
 
                 {/* Service Type Selector */}
