@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { Menu, X, Facebook, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { NavLink } from "@/components/NavLink";
@@ -12,8 +12,9 @@ import {
 import Logo from "@/assets/Dream_Streams_Logo.png";
 
 const serviceSubItems = [
-  { label: "Weddings", path: "/services/weddings" },
-  { label: "Funerals", path: "/funerallivestreaming" },
+  { label: "Weddings", path: "/weddings" },
+  { label: "Memorial Services", path: "/funerallivestreaming" },
+  { label: "Corporate & Community Events", path: "/corporate-events" },
   { label: "Additional Services", path: "/services/additional" },
 ];
 
@@ -37,6 +38,8 @@ export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const quotePath = pathname.startsWith("/corporate-events") ? "/contact/corporate" : "/contact";
 
   return (
     <header className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
@@ -85,6 +88,9 @@ export const Header = () => {
 
           {/* Desktop Right Icons */}
           <div className="hidden lg:flex items-center gap-3">
+            <Button asChild size="sm" className="bg-accent hover:bg-accent/90 text-accent-foreground font-body">
+              <Link to={quotePath}>Request a quote</Link>
+            </Button>
             <a href="https://www.facebook.com/dreamstreams.ca" target="_blank" rel="noopener noreferrer" className="text-foreground/70 hover:text-accent transition-colors" aria-label="Facebook">
               <Facebook className="w-5 h-5" />
             </a>
@@ -139,6 +145,9 @@ export const Header = () => {
                 )
               )}
               <div className="flex items-center gap-4 px-4 pt-4 mt-2 border-t border-border">
+                <Button asChild size="sm" className="bg-accent hover:bg-accent/90 text-accent-foreground font-body">
+                  <Link to={quotePath} onClick={() => setIsMenuOpen(false)}>Request a quote</Link>
+                </Button>
                 <a href="https://www.facebook.com/dreamstreams.ca" target="_blank" rel="noopener noreferrer" className="text-foreground/70 hover:text-accent transition-colors" aria-label="Facebook">
                   <Facebook className="w-5 h-5" />
                 </a>

@@ -12,6 +12,12 @@ const LABELS: Record<string, [string, string][]> = {
     ['full_name', 'Full Name'], ['email', 'Email'], ['phone', 'Phone'], ['event_date', 'Date'],
     ['start_time', 'Start Time'], ['location', 'Location'], ['how_heard', 'How They Heard'], ['message', 'Message'],
   ],
+  corporate: [
+    ['organization', 'Organization'], ['full_name', 'Contact Name'], ['email', 'Email'], ['phone', 'Phone'],
+    ['event_name', 'Event Name'], ['event_date', 'Event Date'], ['start_time', 'Start Time'], ['venue', 'Venue'],
+    ['audience', 'Expected Audience (in room / online)'], ['needs', 'What They Need'],
+    ['ticketing_today', 'How They Sell Tickets Today'], ['how_heard', 'How They Heard'], ['message', 'Message'],
+  ],
 }
 LABELS.other = LABELS.funeral
 
@@ -46,7 +52,8 @@ Deno.serve(async (req) => {
     const fields = labels.map(([k, label]) => ({ label, value: str(body[k]) })).filter((f) => f.value || f.label.includes('Time'))
     const name = type === 'wedding' ? `${str(body.bride_name)} & ${str(body.groom_name)}` : str(body.full_name)
     if (!name.replace('&', '').trim()) return json({ error: 'Name is required' }, 400)
-    const typeLabel = type === 'wedding' ? 'Wedding' : type === 'funeral' ? 'Funeral' : 'Other'
+    const typeLabel =
+      type === 'wedding' ? 'Wedding' : type === 'funeral' ? 'Funeral' : type === 'corporate' ? 'Corporate & Community' : 'Other'
 
     const result = await sendTemplateEmail('contact-inquiry', 'info@dreamstreams.ca', {
       templateData: { inquiryType: typeLabel, name, fields },

@@ -17,17 +17,19 @@ const services = [
     num: "01",
     title: "CORPORATE & CONFERENCE EVENTS",
     description:
-      "Reach a wider demographic and expand your community while increasing sales.\n\nGet your employees motivated and mobilized with our corporate streaming solution. Stream your workshops and seminars to engage with them directly anywhere in the world.",
+      "Conferences, AGMs, galas, awards nights, town halls and training sessions, streamed and recorded so the people who could not be in the room can take part.\n\nCorporate and community events now have their own page, with same-day clips, speaker clip packs and paid replays on your own tools.",
     image: corporateImg,
+    link: "/corporate-events",
+    linkText: "See corporate and community events →",
   },
   {
     num: "02",
-    title: "FUNERALS",
+    title: "MEMORIAL SERVICES",
     description:
       "There are times when distance, health or other circumstances make it impossible for some family and friends to attend a funeral and pay their respects. We provide a great alternative allowing those unable to attend the opportunity to participate, say goodbye and watch the funeral for themselves wherever they are in the world.",
     image: funeralImg,
     link: "/funerallivestreaming",
-    linkText: "Learn more about our funeral livestreaming services →",
+    linkText: "Memorial services: funeral and celebration of life livestreaming →",
   },
   {
     num: "03",

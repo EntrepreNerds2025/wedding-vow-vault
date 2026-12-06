@@ -7,7 +7,7 @@ import { CONTACT_SEND_ERROR, submitContactInquiry } from "./contact-inquiry";
 beforeEach(() => invoke.mockReset());
 
 describe("contact inquiry submission", () => {
-  it.each(["wedding", "funeral", "other"])("sends %s inquiries to the app email handler with the selected time", async (type) => {
+  it.each(["wedding", "funeral", "other", "corporate"])("sends %s inquiries to the app email handler with the selected time", async (type) => {
     invoke.mockResolvedValue({ data: { success: true }, error: null });
     const time = type === "wedding" ? { ceremony_time: "TBD" } : { start_time: "TBD" };
     await submitContactInquiry(type, { email: "info@dreamstreams.ca", ...time });
@@ -28,5 +28,26 @@ describe("contact inquiry submission", () => {
     await expect(submitContactInquiry("other", {})).rejects.toThrow(CONTACT_SEND_ERROR);
     invoke.mockResolvedValue({ data: null, error: null });
     await expect(submitContactInquiry("other", {})).rejects.toThrow(CONTACT_SEND_ERROR);
+  });
+
+  it("sends corporate inquiries with the organization, needs and start time", async () => {
+    invoke.mockResolvedValue({ data: { success: true }, error: null });
+    const payload = {
+      organization: "Example Association",
+      full_name: "Pat Lee",
+      email: "info@dreamstreams.ca",
+      phone: "647-832-9775",
+      start_time: "9:00 AM",
+      needs: ["Livestream", "Speaker clip pack"],
+    };
+    await submitContactInquiry("corporate", payload);
+    expect(invoke).toHaveBeenCalledWith("submit-contact-inquiry", {
+      body: { inquiry_type: "corporate", ...payload },
+    });
+  });
+
+  it("keeps corporate failures on the shared error path", async () => {
+    invoke.mockResolvedValue({ data: null, error: new TypeError("Failed to fetch") });
+    await expect(submitContactInquiry("corporate", { email: "info@dreamstreams.ca" })).rejects.toThrow(CONTACT_SEND_ERROR);
   });
 });

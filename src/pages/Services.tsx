@@ -173,7 +173,27 @@ const Services = () => {
                 >
                   <Link to="/pricing">Learn More</Link>
                 </Button>
+                <p className="font-body text-sm text-muted-foreground mt-6">
+                  Looking for the full wedding page, with packages?{" "}
+                  <Link to="/weddings" className="text-accent hover:underline">
+                    See wedding livestreaming
+                  </Link>
+                  .
+                </p>
               </div>
+            </div>
+          </section>
+
+          {/* Also streaming */}
+          <section className="py-8 bg-primary text-primary-foreground">
+            <div className="container mx-auto px-4 flex flex-col md:flex-row items-center justify-center gap-3 md:gap-8 font-body text-sm text-center">
+              <span className="uppercase tracking-[0.2em] text-primary-foreground/70">Also streaming</span>
+              <Link to="/funerallivestreaming" className="hover:text-accent transition-colors">
+                Memorial Services
+              </Link>
+              <Link to="/corporate-events" className="hover:text-accent transition-colors">
+                Corporate &amp; Community Events
+              </Link>
             </div>
           </section>
 
