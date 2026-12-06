@@ -20,7 +20,7 @@
 - [x] Update homepage title, description, canonical and static per-route search metadata.
 - [x] Apply the revised services, additional-services, proof-page and polish items; leave the blog out per Rovonn's explicit decision.
 - [x] Test the revised flows and check desktop/mobile presentation.
-- [ ] Commit and publish the revised site, then verify the live homepage and /weddings metadata.
+- [x] Commit and publish the revised site, then verify the live homepage and /weddings metadata.
 
 # Existing business decisions
 
