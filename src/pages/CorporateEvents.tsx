@@ -2,10 +2,7 @@ import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import {
   Briefcase,
-  Building2,
-  Church,
   Users,
-  Handshake,
   Heart,
   Camera,
   Mic,
@@ -27,38 +24,23 @@ import clipsImg from "@/assets/corporate/same-day-clips.webp";
 // New offer: "Pricing on request" only. No dollar amounts anywhere on this page, its meta or JSON-LD.
 const TITLE = "Corporate and Community Event Livestreaming | Dream Streams";
 const DESCRIPTION =
-  "Private livestreaming for nonprofit, co-op, union and condo AGMs, church services and smaller galas in Toronto, the GTA and Durham. Recordings included.";
+  "Private livestreaming for nonprofit, co-op, union and condo AGMs, conferences, galas and fundraisers in Toronto, the GTA and Durham. Recordings included.";
 const URL = "https://dreamstreams.ca/corporate-events";
 
 const audiences = [
   {
-    icon: Briefcase,
-    title: "Nonprofit AGMs",
+    icon: Users,
+    title: "Nonprofit, co-op, union and condo AGMs",
     text: "Bring members into your annual general meeting from wherever they are, with clear audio, presentations and a recording to refer back to.",
   },
   {
-    icon: Users,
-    title: "Co-op AGMs",
-    text: "Share board updates and presentations with members who cannot attend in person, through a private stream and replay.",
-  },
-  {
-    icon: Handshake,
-    title: "Union AGMs",
-    text: "Connect members across locations for annual meetings, reports and speaker presentations, with a private recording afterward.",
-  },
-  {
-    icon: Building2,
-    title: "Condo AGMs",
-    text: "Help owners who are away follow the meeting, hear board updates and see presentations through a private livestream.",
-  },
-  {
-    icon: Church,
-    title: "Church services",
-    text: "Include members at home, in hospital or away in Sunday worship and special services. Tell us your schedule so we can confirm availability.",
+    icon: Briefcase,
+    title: "Conferences",
+    text: "Bring your program to the people who could not travel, with clear audio, slides, switched cameras and a recording of every session.",
   },
   {
     icon: Heart,
-    title: "Smaller galas and fundraisers",
+    title: "Galas and fundraisers",
     text: "Share speeches, awards and meaningful moments with supporters watching remotely. We plan the room, lighting and venue audio with you.",
   },
 ];
@@ -199,11 +181,11 @@ const CorporateEvents = () => {
                   Corporate &amp; Community Events
                 </p>
                 <h1 className="font-display text-3xl md:text-5xl leading-tight mb-6">
-                  AGM, church service and gala livestreaming
+                  AGM, conference and gala livestreaming
                 </h1>
                 <p className="font-body text-base md:text-lg text-primary-foreground/85 leading-relaxed mb-8">
                   Private livestreams for nonprofit, co-op, union and condo annual general meetings,
-                  church services and smaller galas across Toronto, the GTA and Durham Region.
+                  conferences and galas across Toronto, the GTA and Durham Region.
                   Clear audio, presentations and a full recording keep members and supporters connected,
                   even when they cannot be in the room.
                 </p>
@@ -230,7 +212,7 @@ const CorporateEvents = () => {
               <div className="text-center mb-12">
                 <h2 className="font-display text-3xl md:text-4xl text-primary mb-4">Who it is for</h2>
                 <p className="font-body text-muted-foreground max-w-2xl mx-auto">
-                  Annual meetings, worship and fundraising gatherings that bring members and supporters together.
+                  Annual meetings, conferences and fundraising gatherings that bring members and supporters together.
                 </p>
               </div>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
