@@ -33,7 +33,7 @@
 - [x] Remove Pricing, FAQ, Portfolio and Testimonials from the header and footer navigation.
 - [x] Add the wedding FAQ, portfolio clips and testimonials to /weddings; wedding packages are already there.
 - [x] Keep /pricing, /faq, /portfolio and /testimonials routes and sitemap entries working for SEO.
-- [ ] Verify desktop/mobile navigation and the consolidated wedding page, then commit and publish.
+- [x] Verify desktop/mobile navigation and the consolidated wedding page, then commit and publish.
 
 # Later, after launch
 
