@@ -11,6 +11,9 @@ import { UniqueSection } from "@/components/home/UniqueSection";
 import { VideoShowcaseSection } from "@/components/home/VideoShowcaseSection";
 import { CTASection } from "@/components/home/CTASection";
 import { WeddingPackages } from "@/components/pricing/WeddingPackages";
+import { WeddingPortfolio } from "@/components/weddings/WeddingPortfolio";
+import { WeddingTestimonials } from "@/components/weddings/WeddingTestimonials";
+import { WeddingFaq } from "@/components/weddings/WeddingFaq";
 
 const TITLE = "Wedding Live Streaming | Dream Streams | Toronto, Ontario";
 const DESCRIPTION =
@@ -86,6 +89,10 @@ const Weddings = () => {
               </Button>
             </div>
           </section>
+
+          <WeddingPortfolio />
+          <WeddingTestimonials />
+          <WeddingFaq />
 
           <CTASection />
         </main>

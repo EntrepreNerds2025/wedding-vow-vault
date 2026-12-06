@@ -28,6 +28,13 @@
 - [x] Travel terms confirmed current: all of Ontario, first 70 km outside Toronto free, $50 per extra 70 km, 50% retainer.
 - [x] Blog (/blog, /blog/<slug>, /rss.xml) stays out unless Rovonn asks for it later.
 
+# Wedding-page consolidation (Dec 6 2026)
+
+- [x] Remove Pricing, FAQ, Portfolio and Testimonials from the header and footer navigation.
+- [x] Add the wedding FAQ, portfolio clips and testimonials to /weddings; wedding packages are already there.
+- [x] Keep /pricing, /faq, /portfolio and /testimonials routes and sitemap entries working for SEO.
+- [ ] Verify desktop/mobile navigation and the consolidated wedding page, then commit and publish.
+
 # Later, after launch
 
 - [ ] 2-3 months after /weddings is live: check Google Search Console for wedding queries, impressions, clicks and average position on /home vs /weddings.
