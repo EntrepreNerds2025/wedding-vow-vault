@@ -14,6 +14,8 @@ import AdditionalServices from "./pages/AdditionalServices";
 import Contact from "./pages/Contact";
 import Testimonials from "./pages/Testimonials";
 import Portfolio from "./pages/Portfolio";
+import Weddings from "./pages/Weddings";
+import CorporateEvents from "./pages/CorporateEvents";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -29,8 +31,9 @@ const App = () => (
             {/* Redirect root to /home to match existing URL structure */}
             <Route path="/" element={<Navigate to="/home" replace />} />
             <Route path="/home" element={<Home />} />
-            
-            {/* Future pages - placeholders */}
+            <Route path="/weddings" element={<Weddings />} />
+            <Route path="/corporate-events" element={<CorporateEvents />} />
+
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
             <Route path="/services/weddings" element={<Services />} />

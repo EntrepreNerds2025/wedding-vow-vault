@@ -66,7 +66,7 @@ export const BenefitsSection = () => {
 
         <div className="text-center">
           <Button asChild size="lg" className="bg-primary hover:bg-primary/90 font-body">
-            <Link to="/contact">Contact Us</Link>
+            <Link to="/contact/weddings">Contact Us</Link>
           </Button>
         </div>
       </div>

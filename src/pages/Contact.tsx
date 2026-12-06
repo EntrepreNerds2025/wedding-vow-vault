@@ -72,6 +72,24 @@ const WEDDING_ADDONS = [
   "None",
 ];
 
+const HOW_HEARD_OPTIONS_CORPORATE = [
+  "Google Search",
+  "Social Media",
+  "Referral",
+  "Attended an event we streamed",
+  "Church/Place of Worship",
+  "Other",
+];
+
+const CORPORATE_NEEDS = [
+  "Livestream",
+  "Recording",
+  "Same-day clips, reels and stories",
+  "Speaker clip pack",
+  "Virtual tickets or paid replay on our own Eventbrite or Vimeo",
+  "Sponsor line",
+];
+
 // Schemas
 const funeralSchema = z.object({
   full_name: z.string().trim().min(1, "Full name is required").max(100),
@@ -99,13 +117,31 @@ const weddingSchema = z.object({
   message: z.string().trim().max(2000).optional(),
 });
 
+const corporateSchema = z.object({
+  organization: z.string().trim().min(1, "Organization is required").max(150),
+  full_name: z.string().trim().min(1, "Contact name is required").max(100),
+  email: z.string().trim().email("Invalid email").max(255),
+  phone: z.string().trim().min(1, "Phone is required").max(30),
+  event_name: z.string().trim().max(200).optional(),
+  event_date: z.string().optional(),
+  start_time: z.string().trim().min(1, "Start time is required").max(50),
+  venue: z.string().trim().max(300).optional(),
+  audience: z.string().trim().max(300).optional(),
+  needs: z.array(z.string()).optional(),
+  ticketing_today: z.string().trim().max(300).optional(),
+  how_heard: z.string().optional(),
+  message: z.string().trim().max(2000).optional(),
+});
+
 type FuneralFormData = z.infer<typeof funeralSchema>;
+type CorporateFormData = z.infer<typeof corporateSchema>;
 type WeddingFormData = z.infer<typeof weddingSchema>;
 
 const inputClass = "border-0 border-b-2 border-border rounded-none bg-transparent px-0 focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-accent font-body placeholder:text-muted-foreground/50";
 const labelClass = "font-body text-sm text-muted-foreground uppercase tracking-wider";
 
 const serviceConfig = {
+  corporate: { label: "Corporate & Community", subtitle: "TELL US ABOUT YOUR EVENT" },
   funerals: { label: "Funeral", subtitle: "WE WOULD LOVE TO HELP HONOR YOUR LOVED ONE" },
   weddings: { label: "Wedding", subtitle: "WE WOULD LOVE TO CAPTURE YOUR WEDDING STORY" },
   other: { label: "Other", subtitle: "WE WOULD LOVE TO HEAR ABOUT YOUR PROJECT" },
@@ -248,6 +284,174 @@ function FuneralForm({ inquiryType }: { inquiryType: "funeral" | "other" }) {
         className="bg-accent hover:bg-accent/90 text-accent-foreground font-body px-10"
       >
         {submitting ? "Sending..." : "Submit"}
+      </Button>
+    </form>
+  );
+}
+
+// ── Corporate & Community Form ──
+function CorporateForm() {
+  const { toast } = useToast();
+  const [submitting, setSubmitting] = useState(false);
+  const { register, handleSubmit, control, reset, formState: { errors }, watch, setValue } = useForm<CorporateFormData>({
+    resolver: zodResolver(corporateSchema),
+    defaultValues: { needs: [], start_time: "" },
+  });
+
+  const needs = watch("needs") || [];
+  const toggleNeed = (need: string) => {
+    setValue("needs", needs.includes(need) ? needs.filter((n) => n !== need) : [...needs, need]);
+  };
+
+  const onSubmit = async (data: CorporateFormData) => {
+    setSubmitting(true);
+    try {
+      const nameParts = data.full_name.trim().split(/\s+/);
+      const payload = {
+        ...data,
+        first_name: nameParts[0],
+        last_name: nameParts.slice(1).join(" ") || nameParts[0],
+      };
+      await submitContactInquiry("corporate", payload);
+      // TODO(Rovonn): confirm the reply window before launch, e.g. "within 2 business days".
+      toast({ title: "Thank you.", description: "We will reply soon with next steps." });
+      reset();
+    } catch (e: any) {
+      // Values stay in the form; the shared helper supplies the phone and email fallback.
+      toast({ title: "Something went wrong", description: e.message, variant: "destructive" });
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const field = (name: keyof CorporateFormData, label: string, placeholder: string, required = false, type = "text") => (
+    <div className="space-y-2">
+      <Label className={labelClass} htmlFor={`corp-${name}`}>{label}{required ? " *" : ""}</Label>
+      <Input id={`corp-${name}`} {...register(name)} type={type} placeholder={placeholder} className={inputClass} />
+      {errors[name] && <p className="text-sm text-destructive">{errors[name]?.message as string}</p>}
+    </div>
+  );
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
+      <p className="font-body text-sm text-muted-foreground text-center">
+        Pricing on request. All quotes are plus HST.
+      </p>
+      <div className="grid md:grid-cols-2 gap-x-12 gap-y-8">
+        {field("organization", "Organization", "Organization name", true)}
+        {field("full_name", "Contact Name", "Your name", true)}
+        {field("email", "Email", "Email", true, "email")}
+        {field("phone", "Phone", "Phone", true)}
+        {field("event_name", "Event Name", "Conference, AGM, gala...")}
+        <div className="space-y-2">
+          <Label className={labelClass}>Event Date</Label>
+          <Controller
+            name="event_date"
+            control={control}
+            render={({ field: f }) => {
+              const dateValue = f.value ? new Date(f.value) : undefined;
+              return (
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <Button
+                      variant="outline"
+                      className={cn(inputClass, "w-full justify-start text-left font-normal", !f.value && "text-muted-foreground/50")}
+                    >
+                      <CalendarIcon className="mr-2 h-4 w-4" />
+                      {f.value ? format(new Date(f.value), "PPP") : "Pick a date"}
+                    </Button>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-auto p-0" align="start">
+                    <Calendar
+                      mode="single"
+                      selected={dateValue}
+                      onSelect={(date) => f.onChange(date ? format(date, "yyyy-MM-dd") : "")}
+                      initialFocus
+                      className={cn("p-3 pointer-events-auto")}
+                    />
+                  </PopoverContent>
+                </Popover>
+              );
+            }}
+          />
+        </div>
+        <div className="space-y-2">
+          <Label className={labelClass}>Start Time *</Label>
+          <Controller
+            name="start_time"
+            control={control}
+            render={({ field: f }) => (
+              <Select onValueChange={f.onChange} value={f.value}>
+                <SelectTrigger className={inputClass}>
+                  <SelectValue placeholder="Select time..." />
+                </SelectTrigger>
+                <SelectContent>
+                  {TIME_OPTIONS.map((t) => (
+                    <SelectItem key={t} value={t}>{t}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            )}
+          />
+          {errors.start_time && <p className="text-sm text-destructive">{errors.start_time.message}</p>}
+        </div>
+        {field("venue", "Venue", "Venue name and city")}
+        <div className="md:col-span-2">
+          {field("audience", "Expected Audience", "For example: 200 in the room, members watching online")}
+        </div>
+      </div>
+
+      <div className="space-y-3">
+        <Label className={labelClass}>What you need</Label>
+        <div className="grid sm:grid-cols-2 gap-3">
+          {CORPORATE_NEEDS.map((need, i) => (
+            <div key={need} className="flex items-start gap-2">
+              <Checkbox
+                checked={needs.includes(need)}
+                onCheckedChange={() => toggleNeed(need)}
+                id={`need-${i}`}
+                className="mt-0.5"
+              />
+              <Label htmlFor={`need-${i}`} className="font-body text-sm cursor-pointer leading-snug">{need}</Label>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="grid md:grid-cols-2 gap-x-12 gap-y-8">
+        {field("ticketing_today", "How you sell tickets today", "Optional")}
+        <div className="space-y-2">
+          <Label className={labelClass}>How did you hear about us?</Label>
+          <Controller
+            name="how_heard"
+            control={control}
+            render={({ field: f }) => (
+              <Select onValueChange={f.onChange} value={f.value}>
+                <SelectTrigger className={inputClass}>
+                  <SelectValue placeholder="Select..." />
+                </SelectTrigger>
+                <SelectContent>
+                  {HOW_HEARD_OPTIONS_CORPORATE.map((opt) => (
+                    <SelectItem key={opt} value={opt}>{opt}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            )}
+          />
+        </div>
+      </div>
+
+      <div className="space-y-2">
+        <Label className={labelClass} htmlFor="corp-message">Tell us about your event</Label>
+        <Textarea id="corp-message" {...register("message")} placeholder="Run of show, speakers, who needs to watch..." className={`${inputClass} min-h-[100px]`} />
+      </div>
+
+      <Button
+        type="submit"
+        disabled={submitting}
+        className="bg-accent hover:bg-accent/90 text-accent-foreground font-body px-10"
+      >
+        {submitting ? "Sending..." : "Request a quote"}
       </Button>
     </form>
   );
@@ -482,7 +686,7 @@ const Contact = () => {
     <>
       <Helmet>
         <title>Contact Us | Dream Streams</title>
-        <meta name="description" content="Get in touch with Dream Streams for wedding, funeral, or event livestreaming inquiries." />
+        <meta name="description" content="Get in touch with Dream Streams for wedding, funeral, and corporate and community event livestreaming inquiries in Toronto, the GTA and Durham Region." />
         <link rel="canonical" href={`https://dreamstreams.ca/contact/${currentType}`} />
       </Helmet>
 
@@ -533,10 +737,11 @@ const Contact = () => {
                     value={currentType}
                     onValueChange={(val) => navigate(`/contact/${val}`)}
                   >
-                    <SelectTrigger className="w-[240px] border-2 border-accent bg-transparent font-body text-center">
+                    <SelectTrigger className="w-[300px] max-w-full border-2 border-accent bg-transparent font-body text-center">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
+                      <SelectItem value="corporate">Corporate &amp; Community Event Inquiry</SelectItem>
                       <SelectItem value="weddings">Wedding Inquiry</SelectItem>
                       <SelectItem value="funerals">Funeral Inquiry</SelectItem>
                       <SelectItem value="other">Other Inquiry</SelectItem>
@@ -545,7 +750,9 @@ const Contact = () => {
                 </div>
 
                 {/* Form */}
-                {currentType === "weddings" ? (
+                {currentType === "corporate" ? (
+                  <CorporateForm />
+                ) : currentType === "weddings" ? (
                   <WeddingForm />
                 ) : (
                   <FuneralForm inquiryType={currentType === "funerals" ? "funeral" : "other"} />

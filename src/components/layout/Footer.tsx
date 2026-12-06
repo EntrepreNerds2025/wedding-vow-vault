@@ -21,6 +21,15 @@ export const Footer = () => {
           <div className="text-center">
             <h3 className="font-display text-lg mb-4">Quick Links</h3>
             <nav className="flex flex-col gap-2">
+              <Link to="/weddings" className="font-body text-sm text-primary-foreground/80 hover:text-accent transition-colors">
+                Weddings
+              </Link>
+              <Link to="/funerallivestreaming" className="font-body text-sm text-primary-foreground/80 hover:text-accent transition-colors">
+                Memorial Services
+              </Link>
+              <Link to="/corporate-events" className="font-body text-sm text-primary-foreground/80 hover:text-accent transition-colors">
+                Corporate &amp; Community Events
+              </Link>
               <Link to="/about" className="font-body text-sm text-primary-foreground/80 hover:text-accent transition-colors">
                 About Us
               </Link>

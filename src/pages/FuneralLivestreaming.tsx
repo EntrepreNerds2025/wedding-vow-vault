@@ -3,12 +3,8 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { Check } from "lucide-react";
+import { Check, Phone, Mail, Radio, Lock, FileText, BookOpen } from "lucide-react";
 
-import breathe8 from "@/assets/services/breathe_8.webp";
-import breathe7 from "@/assets/services/breathe_7.webp";
-import breathe9 from "@/assets/services/breathe_9.webp";
-import breathe6 from "@/assets/services/breathe_6.webp";
 import heroFuneral from "@/assets/funeral/Funeral_New_Banner.png";
 import grandmaImg from "@/assets/funeral/grandma-names-we-love-jpg.webp";
 import preachingImg from "@/assets/funeral/preachingatfuneral.webp";
@@ -79,36 +75,122 @@ const packages = [
   },
 ];
 
+const DESCRIPTION =
+  "Quiet, private funeral and celebration of life livestreaming in Toronto and the GTA, with a private replay, a digital order of service and a condolence book.";
+
+const addons = [
+  {
+    name: "Burial Livestream",
+    price: "$300",
+    image: burialImg,
+    description:
+      "We can livestream outdoors at a burial site without the need for power, depending on the length of the burial.",
+  },
+  {
+    name: "Videography Highlight Film",
+    price: "$400",
+    image: highlightImg,
+    description:
+      "The service is livestreamed and also filmed, then edited into a highlight film the family can keep and watch again.",
+  },
+  {
+    name: "Additional Hour",
+    price: "$150",
+    image: additionalHourImg,
+    description: "An additional hour of coverage, if the service or gathering runs longer.",
+  },
+];
+
+const provisions = [
+  {
+    icon: Radio,
+    title: "A live stream of the service",
+    text: "Planned together with the funeral director so it stays discreet in the room.",
+  },
+  {
+    icon: Lock,
+    title: "A private replay link",
+    text: "The family and the funeral home decide who receives it and for how long it stays available.",
+  },
+  {
+    icon: FileText,
+    title: "A digital order of service",
+    text: "Shared online so relatives who are far away can follow along with those in the room.",
+  },
+  {
+    icon: BookOpen,
+    title: "An online condolence book",
+    text: "A private page where friends and relatives can leave a few words for the family.",
+  },
+];
+
+// Offers must match the prices shown on this page.
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Funeral and Celebration of Life Livestreaming",
+  serviceType: "Funeral and Celebration of Life Livestreaming",
+  url: "https://dreamstreams.ca/funerallivestreaming",
+  description: DESCRIPTION,
+  provider: {
+    "@type": "LocalBusiness",
+    name: "Dream Streams",
+    url: "https://dreamstreams.ca/home",
+    email: "info@dreamstreams.ca",
+    telephone: "+16478329775",
+  },
+  areaServed: [
+    { "@type": "City", name: "Toronto" },
+    { "@type": "Place", name: "Greater Toronto Area" },
+  ],
+  offers: [
+    { "@type": "Offer", name: "Gold Package", price: "1300", priceCurrency: "CAD" },
+    { "@type": "Offer", name: "Silver Package", price: "900", priceCurrency: "CAD" },
+    { "@type": "Offer", name: "Bronze Package", price: "600", priceCurrency: "CAD" },
+  ],
+};
+
 const FuneralLivestreaming = () => {
   return (
     <>
       <Helmet>
         <title>Toronto Funeral and Celebration of Life Livestreaming</title>
-        <meta
-          name="description"
-          content="Compassionate funeral livestreaming services by Dream Streams. Allow loved ones to grieve together from anywhere with professional, dignified memorial streaming."
-        />
+        <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href="https://dreamstreams.ca/funerallivestreaming" />
+        <meta property="og:title" content="Toronto Funeral and Celebration of Life Livestreaming" />
+        <meta property="og:description" content={DESCRIPTION} />
+        <meta property="og:url" content="https://dreamstreams.ca/funerallivestreaming" />
+        <meta property="og:type" content="website" />
+        <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
       </Helmet>
 
       <div className="min-h-screen flex flex-col">
         <Header />
         <main className="flex-1">
-          {/* 1. Hero Banner */}
-          <section className="relative w-full h-[70vh] min-h-[400px] overflow-hidden">
+          {/* Hero banner (kept) */}
+          <section className="relative w-full h-[70vh] min-h-[440px] overflow-hidden flex items-end">
             <img
-               src={heroFuneral}
-               alt="Grandpa smiling in a group hug celebration of life"
-               className="absolute inset-0 w-full h-full object-cover"
-             />
-            <div className="absolute inset-0 bg-primary/30" />
+              src={heroFuneral}
+              alt="Grandpa smiling in a group hug celebration of life"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-primary/85 via-primary/40 to-primary/10" />
+            <div className="relative z-10 container mx-auto px-4 pb-14 md:pb-20">
+              <div className="max-w-2xl text-primary-foreground">
+                <p className="font-body text-sm tracking-[0.25em] uppercase text-primary-foreground/85 mb-3">
+                  Memorial Services
+                </p>
+                <h1 className="font-display text-4xl md:text-5xl leading-tight">
+                  Everyone who loves them can be there.
+                </h1>
+              </div>
+            </div>
           </section>
 
-
-          {/* 4. Why Livestream a Funeral */}
+          {/* Intro */}
           <section className="py-20 bg-secondary">
             <div className="container mx-auto px-4">
-              <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="grid md:grid-cols-2 gap-12 items-center max-w-5xl mx-auto">
                 <div className="relative">
                   <div
                     className="absolute -bottom-6 -right-6 w-40 h-40 bg-accent/20 hidden md:block"
@@ -122,100 +204,77 @@ const FuneralLivestreaming = () => {
                 </div>
                 <div>
                   <h2 className="font-display text-3xl md:text-4xl text-primary mb-6">
-                    Why Livestream a Funeral?
+                    Funeral and celebration of life livestreaming
                   </h2>
                   <p className="font-body text-muted-foreground leading-relaxed mb-4">
-                    In times of grief, being together matters more than ever. But distance, health,
-                    travel restrictions, or other circumstances can prevent loved ones from attending
-                    in person.
+                    Families sometimes have relatives who cannot travel, and others who would find it easier to take
+                    part from home. We can support the family and the funeral home in offering that, quietly and with
+                    care.
                   </p>
-                  <p className="font-body text-muted-foreground leading-relaxed mb-4">
-                    Funeral livestreaming allows everyone — no matter where they are — to be part of
-                    the service, to grieve together, and to honour the life of someone special.
+                  <p className="font-body text-muted-foreground leading-relaxed">
+                    We work in Toronto and across the GTA, alongside the funeral director, so the service is honoured
+                    first and the stream stays in the background.
                   </p>
-                  <p className="font-body text-muted-foreground leading-relaxed mb-6">
-                    With Dream Streams, families can share these sacred moments with dignity, comfort,
-                    and the highest quality streaming experience available.
-                  </p>
-                  <Button asChild className="bg-accent hover:bg-accent/90 text-accent-foreground font-body">
-                    <Link to="/contact/funerals">Get Started</Link>
-                  </Button>
                 </div>
               </div>
             </div>
           </section>
 
-          {/* 5. Video Experience Section */}
+          {/* What we can provide */}
           <section className="py-20 bg-background">
+            <div className="container mx-auto px-4">
+              <div className="max-w-3xl mx-auto text-center mb-12">
+                <h2 className="font-display text-3xl md:text-4xl text-primary mb-4">Why Livestream a Funeral?</h2>
+                <p className="font-body text-muted-foreground leading-relaxed">
+                  So that the people who cannot be in the room can still be part of the goodbye. What we can provide,
+                  all with the family&apos;s permission and private by default:
+                </p>
+              </div>
+              <ul className="grid sm:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                {provisions.map((p) => (
+                  <li key={p.title} className="flex gap-4 bg-secondary rounded-lg p-6">
+                    <span className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-accent/10 text-accent flex-shrink-0">
+                      <p.icon className="w-5 h-5" aria-hidden="true" />
+                    </span>
+                    <span>
+                      <span className="block font-display text-lg text-primary mb-1">{p.title}</span>
+                      <span className="block font-body text-sm text-muted-foreground leading-relaxed">{p.text}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="font-body text-primary text-center max-w-2xl mx-auto mt-10 leading-relaxed">
+                Nothing is shared, recorded or posted without the family&apos;s agreement. If a family would rather not
+                have any of this, that is respected without question.
+              </p>
+            </div>
+          </section>
+
+          {/* Example */}
+          <section className="py-20 bg-secondary">
             <div className="container mx-auto px-4">
               <div className="max-w-4xl mx-auto">
                 <div className="text-center mb-10">
                   <h2 className="font-display text-3xl md:text-4xl text-primary mb-4">
-                    Because your guests' live viewing experience really does matter
+                    What a memorial livestream looks like
                   </h2>
                   <p className="font-body text-muted-foreground max-w-2xl mx-auto">
-                    See the difference a professional Dream Streams memorial livestream makes
-                    compared to standard video calling platforms.
+                    A short example of how a service appears to family and friends watching from home.
                   </p>
                 </div>
-                <div className="relative">
-                  <div className="absolute -top-4 -left-4 w-24 h-24 border-t-2 border-l-2 border-accent hidden md:block" />
-                  <div className="absolute -bottom-4 -right-4 w-24 h-24 border-b-2 border-r-2 border-accent hidden md:block" />
-                  <div className="aspect-video rounded-lg overflow-hidden shadow-2xl bg-primary/10">
-                    <iframe
-                      src="https://player.vimeo.com/video/1169120409?title=0&byline=0&portrait=0"
-                      className="w-full h-full"
-                      frameBorder="0"
-                      allow="autoplay; fullscreen; picture-in-picture"
-                      allowFullScreen
-                      title="Dream Streams Funeral Livestream Experience"
-                    />
-                  </div>
-                </div>
-                {/* Zoom vs Dream Streams comparison */}
-                <div className="mt-12 grid md:grid-cols-2 gap-8 max-w-2xl mx-auto">
-                  <div className="text-center p-6 bg-muted rounded-lg">
-                    <div className="w-16 h-16 mx-auto mb-3 rounded-full bg-muted-foreground/10 flex items-center justify-center">
-                      <span className="font-display text-2xl text-muted-foreground">Z</span>
-                    </div>
-                    <h3 className="font-display text-lg text-muted-foreground mb-1">Standard Zoom</h3>
-                    <p className="font-body text-sm text-muted-foreground/70">Limited to 40 min on free plan</p>
-                  </div>
-                  <div className="text-center p-6 bg-accent/10 rounded-lg border-2 border-accent">
-                    <div className="w-16 h-16 mx-auto mb-3 rounded-full bg-accent/20 flex items-center justify-center">
-                      <span className="font-display text-2xl text-accent">DS</span>
-                    </div>
-                    <h3 className="font-display text-lg text-primary mb-1">Dream Streams</h3>
-                    <p className="font-body text-sm text-muted-foreground">Unlimited time, unlimited guests</p>
-                  </div>
+                <div className="aspect-video rounded-lg overflow-hidden shadow-xl bg-primary/10">
+                  <iframe
+                    src="https://player.vimeo.com/video/1169120409?title=0&byline=0&portrait=0"
+                    className="w-full h-full"
+                    frameBorder="0"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowFullScreen
+                    title="Dream Streams funeral livestream example"
+                  />
                 </div>
               </div>
             </div>
           </section>
-
-          {/* 6. We're here to help you */}
-          <section className="py-20 bg-background">
-            <div className="container mx-auto px-4">
-              <div className="max-w-3xl mx-auto text-center">
-                <h2 className="font-display text-3xl md:text-4xl text-primary mb-6">
-                  We're here to help you.
-                </h2>
-                <p className="font-body text-muted-foreground leading-relaxed mb-4">
-                  Dream Streams approaches every funeral livestream with the utmost compassion and
-                  professionalism. We understand the sensitivity of these moments and handle every
-                  detail with care, so families can focus on what truly matters — being together in spirit.
-                </p>
-                <p className="font-body text-muted-foreground leading-relaxed mb-8">
-                  Our experienced team works discreetly and respectfully, ensuring a seamless
-                  experience for both in-person and virtual attendees.
-                </p>
-                <Button asChild className="bg-primary hover:bg-primary/90 font-body">
-                  <Link to="/contact/funerals">Learn More</Link>
-                </Button>
-              </div>
-            </div>
-          </section>
-
 
           {/* 9. Our Packages */}
           <section className="py-20 bg-secondary">
@@ -225,7 +284,7 @@ const FuneralLivestreaming = () => {
                   Our Packages
                 </h2>
                 <p className="font-body text-muted-foreground max-w-2xl mx-auto">
-                  Choose the package that best honours your loved one's memory.
+                  Each package includes unlimited viewers and delivery of the HD footage to the family.
                 </p>
               </div>
               <div className="max-w-5xl mx-auto space-y-0">
@@ -284,30 +343,11 @@ const FuneralLivestreaming = () => {
                   Add-Ons
                 </h2>
                 <p className="font-body text-muted-foreground max-w-2xl mx-auto">
-                  Customize your package with additional services to make the day even more memorable.
+                  Optional additions, if the family would like them.
                 </p>
               </div>
               <div className="max-w-5xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {[
-                  {
-                    name: "Burial Livestream",
-                    price: "$300",
-                    image: burialImg,
-                    description: "We have the capability to live stream outdoors at a burial site without the need of power depending on the length of time of the burial.",
-                  },
-                  {
-                    name: "Videography Highlight Film",
-                    price: "$400",
-                    image: highlightImg,
-                    description: "Looking to combine our videographer and live streaming package? Have your event live-streamed while capturing every moment, put into a highlight video that can be watched again and again. When you think about the cost of hiring a separate videographer.. it's a steal of a deal.",
-                  },
-                  {
-                    name: "Additional Hour",
-                    price: "$150",
-                    image: additionalHourImg,
-                    description: "Purchase an additional hour of coverage to meet the needs of your special day.",
-                  },
-                ].map((addon, i) => (
+                {addons.map((addon, i) => (
                   <div key={i} className="bg-secondary rounded-lg overflow-hidden shadow-lg flex flex-col">
                     <div className="aspect-[4/3] overflow-hidden">
                       <img src={addon.image} alt={addon.name} className="w-full h-full object-cover" />
@@ -329,21 +369,14 @@ const FuneralLivestreaming = () => {
               <div className="grid md:grid-cols-2 gap-12 items-center max-w-5xl mx-auto">
                 <div>
                   <h2 className="font-display text-3xl md:text-4xl text-primary mb-6">
-                    You may also be a Spiritual Leader, Funeral Director, or Celebrant...
+                    For funeral homes, celebrants and faith leaders
                   </h2>
-                  <p className="font-body text-muted-foreground leading-relaxed mb-4">
-                    If you are a funeral home, spiritual leader, pastor, imam, rabbi, or celebrant,
-                    Dream Streams can be your trusted livestreaming partner. We work alongside you to
-                    provide families with a professional, respectful streaming experience that
-                    complements your services.
-                  </p>
                   <p className="font-body text-muted-foreground leading-relaxed mb-8">
-                    Partner with us to offer an additional level of care and service to grieving
-                    families — allowing their loved ones from around the world to be present during
-                    these important moments.
+                    We follow your lead on arrangements. We work alongside you so families have a respectful
+                    experience that complements your service.
                   </p>
                   <Button asChild className="bg-accent hover:bg-accent/90 text-accent-foreground font-body">
-                    <Link to="/contact/funerals">Get in Touch</Link>
+                    <Link to="/contact/funerals">Get in touch</Link>
                   </Button>
                 </div>
                 <div className="relative">
@@ -361,20 +394,27 @@ const FuneralLivestreaming = () => {
             </div>
           </section>
 
-          {/* 11. Ready to Get Started CTA */}
-          <section className="py-20 bg-accent/10">
+          {/* Close */}
+          <section className="py-20 bg-secondary">
             <div className="container mx-auto px-4">
-              <div className="max-w-3xl mx-auto text-center">
-                <h2 className="font-display text-3xl md:text-4xl text-primary mb-4">
-                  Ready to Get Started?
-                </h2>
+              <div className="max-w-2xl mx-auto text-center">
+                <h2 className="font-display text-3xl md:text-4xl text-primary mb-4">When you are ready</h2>
                 <p className="font-body text-muted-foreground leading-relaxed mb-8">
-                  Let us help you honour your loved one's memory and bring everyone together,
-                  no matter the distance. Contact us today to learn more about our funeral
-                  livestreaming services.
+                  Families and funeral homes can reach us by phone, email or the form. We will answer your
+                  questions and follow your timing.
                 </p>
-                <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-body px-8">
-                  <Link to="/contact/funerals">Let's Chat!</Link>
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 mb-8 font-body text-primary">
+                  <a href="tel:+16478329775" className="inline-flex items-center gap-2 hover:text-accent transition-colors">
+                    <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    647-832-9775
+                  </a>
+                  <a href="mailto:info@dreamstreams.ca" className="inline-flex items-center gap-2 hover:text-accent transition-colors">
+                    <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    info@dreamstreams.ca
+                  </a>
+                </div>
+                <Button asChild size="lg" className="bg-primary hover:bg-primary/90 font-body px-8">
+                  <Link to="/contact/funerals">Get in touch</Link>
                 </Button>
               </div>
             </div>

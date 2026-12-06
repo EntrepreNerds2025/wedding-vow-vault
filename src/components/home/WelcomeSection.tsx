@@ -1,14 +1,22 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 
-export const WelcomeSection = () => {
+type WelcomeSectionProps = {
+  /** Visible heading text. Defaults to the original homepage wording. */
+  title?: string;
+  /** Render the heading as the page H1 (used on /weddings). */
+  asH1?: boolean;
+};
+
+export const WelcomeSection = ({ title = "Welcome to Dream Streams!", asH1 = false }: WelcomeSectionProps) => {
+  const Heading = asH1 ? "h1" : "h2";
   return (
     <section className="py-20 bg-background">
       <div className="container mx-auto px-4">
         <div className="max-w-3xl mx-auto text-center">
-          <h2 className="font-display text-3xl md:text-4xl text-primary mb-4">
-            Welcome to Dream Streams!
-          </h2>
+          <Heading className="font-display text-3xl md:text-4xl text-primary mb-4">
+            {title}
+          </Heading>
           <p className="font-display text-xl md:text-2xl text-accent italic mb-6">
             Wherever. Whenever. Together.
           </p>
