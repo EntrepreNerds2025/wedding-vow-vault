@@ -21,7 +21,7 @@
 - [x] Sitemap: all original locs kept, new URLs appended.
 - [x] Prices unchanged: no "+ HST" anywhere (Rovonn confirmed Dec 6 2026).
 - [x] Travel terms confirmed current: all of Ontario, first 70 km outside Toronto free, $50 per extra 70 km, 50% retainer (already on /faq).
-- [ ] Blog (/blog, /blog/<slug>, /rss.xml) — NOT built. Rovonn's standing rule is never to bring /blog back; he asked whether it had already arrived from a git merge, and it had not. Waiting for him to say yes before building it.
+- [x] Blog (/blog, /blog/<slug>, /rss.xml) — NOT built, per Rovonn's standing rule; he confirmed "Leave it out" on Dec 6 2026. Do not add it unless he asks.
 
 # Later, after launch
 
