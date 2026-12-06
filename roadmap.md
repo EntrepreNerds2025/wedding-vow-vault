@@ -38,7 +38,7 @@
 # Later, after launch
 
 - [x] Remove sports leagues and sports-event promotion from the Events and About pages, including search descriptions.
-- [ ] Confirm whether to refocus the remaining Events audiences around Grok's recommended segments; awaiting Rovonn's choice.
+- [x] Refocus the Events page on nonprofit, co-op, union and condo AGMs, church services and smaller galas; remove conferences and community days as targets.
 
 - [ ] 2-3 months after /weddings is live: check Google Search Console for wedding queries, impressions, clicks and average position on /home vs /weddings.
 - [ ] Rovonn: rename "Impact Loop" on the Vimeo account.

@@ -25,7 +25,7 @@ export const routeHeads: Record<string, HeadMetadata> = {
   },
   "/corporate-events": {
     title: "Corporate and Community Event Livestreaming | Dream Streams",
-    description: "Livestream and record your conference, AGM, gala or training day in Durham and the GTA, with same-day clips, speaker clips and paid replays on your own tools.",
+    description: "Private livestreaming for nonprofit, co-op, union and condo AGMs, church services and smaller galas in Toronto, the GTA and Durham. Recordings included.",
     canonical: "https://dreamstreams.ca/corporate-events",
   },
   "/funerallivestreaming": {
