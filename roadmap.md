@@ -28,6 +28,13 @@
 - [x] Travel terms confirmed current: all of Ontario, first 70 km outside Toronto free, $50 per extra 70 km, 50% retainer.
 - [x] Blog (/blog, /blog/<slug>, /rss.xml) stays out unless Rovonn asks for it later.
 
+# Homepage cards (Dec 6 2026)
+
+- [x] Hero top line and the big card's label both say "Community Events".
+- [x] Right column stacked: Memorial Services on top, Weddings below.
+- [x] Supersedes the earlier "no wedding content in the homepage body" item above.
+- [x] Verified desktop and mobile presentation, tests passing, committed.
+
 # Wedding-page consolidation (Dec 6 2026)
 
 - [x] Remove Pricing, FAQ, Portfolio and Testimonials from the header and footer navigation.
