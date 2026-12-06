@@ -97,8 +97,8 @@ const Home = () => {
                   Everyone who matters can be there.
                 </p>
                 <p className="font-body text-base md:text-lg text-primary-foreground/85 leading-relaxed mb-8 max-w-2xl">
-                  Dream Streams livestreams and records weddings, memorial services, conferences and
-                  community events from Toronto, across the GTA and Durham Region. Wherever. Whenever. Together.
+                  Dream Streams livestreams and records weddings, memorial services, conferences, cultural
+                  celebrations, sports and community events from Toronto, across the GTA and Durham Region. Wherever. Whenever. Together.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3">
                   <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-body px-8">
@@ -189,7 +189,7 @@ const Home = () => {
                     <p className="font-body text-xs tracking-[0.2em] uppercase text-accent mb-2">
                       Corporate &amp; Community
                     </p>
-                    <h3 className="font-display text-2xl text-primary mb-3">Conferences and events</h3>
+                    <h3 className="font-display text-2xl text-primary mb-3">Corporate, cultural and sports events</h3>
                     <p className="font-body text-muted-foreground mb-6 flex-1">
                       Get more out of every event: a bigger audience on the day, paid replays, and clips that keep
                       promoting it for months.
