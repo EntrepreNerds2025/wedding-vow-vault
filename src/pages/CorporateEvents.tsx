@@ -7,7 +7,6 @@ import {
   Church,
   GraduationCap,
   Drum,
-  Trophy,
   Camera,
   Mic,
   Wifi,
@@ -56,11 +55,6 @@ const audiences = [
     icon: Drum,
     title: "Cultural organizations",
     text: "Share festivals, heritage celebrations and performances with community members near and far.",
-  },
-  {
-    icon: Trophy,
-    title: "Sports leagues and clubs",
-    text: "Let families, alumni and fans follow the game, and keep the footage for highlights.",
   },
   {
     icon: GraduationCap,
@@ -210,7 +204,7 @@ const CorporateEvents = () => {
                 </h1>
                 <p className="font-body text-base md:text-lg text-primary-foreground/85 leading-relaxed mb-8">
                   We stream and record conferences, AGMs, galas, awards nights, town halls, training sessions,
-                  cultural celebrations, sports events and community events, so the people who could not be in the room can take part and the people who
+                  cultural celebrations and community events, so the people who could not be in the room can take part and the people who
                   were there can watch again.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3">
@@ -239,7 +233,7 @@ const CorporateEvents = () => {
                   Organizers in Toronto, the GTA and Durham Region who want more people to take part.
                 </p>
               </div>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {audiences.map((a) => (
                   <div key={a.title} className="bg-secondary rounded-lg p-6 hover:shadow-lg transition-shadow">
                     <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-accent/10 text-accent mb-4">

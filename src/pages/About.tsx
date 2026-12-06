@@ -18,7 +18,7 @@ const About = () => {
         <title>Live Stream Wedding Videographer | Toronto, Ontario</title>
         <meta
           name="description"
-           content="We began by livestreaming our own wedding. Today we livestream weddings, memorials, corporate, cultural and sports events in Toronto and the GTA." />
+           content="We began by livestreaming our own wedding. Today we livestream weddings, memorials, corporate, cultural and community events in Toronto and the GTA." />
         <link rel="canonical" href="https://dreamstreams.ca/about" />
 
       </Helmet>
@@ -161,7 +161,7 @@ const About = () => {
                 Weddings were where it started. Over the years, the same care found its way to funerals and
                 celebrations of life, so relatives who could not travel could still be part of the goodbye. Then
                 organizers started calling too. Today we livestream and record corporate conferences, cultural
-                celebrations, sports events and community gatherings across Toronto, the GTA and Durham Region.
+                celebrations and community gatherings across Toronto, the GTA and Durham Region.
               </p>
               <p className="font-body text-sm md:text-base leading-relaxed text-muted-foreground">
                 What mattered on our own wedding day still matters at every event: the people watching from home
@@ -182,8 +182,8 @@ const About = () => {
                   to: "/funerallivestreaming",
                 },
                 {
-                  label: "Corporate, Cultural & Sports",
-                  text: "Conferences, galas, cultural celebrations, games and community events.",
+                  label: "Corporate & Community Events",
+                  text: "Conferences, AGMs, galas, cultural celebrations and community events.",
                   to: "/corporate-events",
                 },
               ].map((card) => (

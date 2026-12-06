@@ -50,7 +50,7 @@ export const routeHeads: Record<string, HeadMetadata> = {
   },
   "/about": {
     title: "Live Stream Wedding Videographer | Toronto, Ontario",
-    description: "We began by livestreaming our own wedding. Today we livestream weddings, memorials, corporate, cultural and sports events in Toronto and the GTA.",
+    description: "We began by livestreaming our own wedding. Today we livestream weddings, memorials, corporate, cultural and community events in Toronto and the GTA.",
     canonical: "https://dreamstreams.ca/about",
   },
   "/services/additional": {
