@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import memorialImg from "@/assets/funeral/grandma-names-we-love-jpg.webp";
 import corporateImg from "@/assets/corporate/corporate-hero.webp";
 import communityImg from "@/assets/corporate/community-hall.webp";
+import weddingImg from "@/assets/faq/couple-kiss.webp";
 
 const TITLE = "Dream Streams | Event and Funeral Livestreaming | Toronto";
 const DESCRIPTION =
@@ -123,7 +124,7 @@ const Home = () => {
                     />
                   </Link>
                   <div className="p-6 md:p-8 flex-1 flex flex-col">
-                    <p className="font-body text-xs tracking-[0.2em] uppercase text-accent mb-2">Corporate &amp; Community</p>
+                    <p className="font-body text-xs tracking-[0.2em] uppercase text-accent mb-2">Community Events</p>
                     <h3 className="font-display text-2xl md:text-3xl text-primary mb-3">Make the event last beyond the room</h3>
                     <p className="font-body text-muted-foreground mb-6 flex-1">
                       Get more out of every event: a bigger audience on the day, paid replays, and clips that keep
@@ -140,28 +141,53 @@ const Home = () => {
                   </div>
                 </article>
 
-                <article className="bg-background rounded-xl overflow-hidden shadow-lg flex flex-col">
-                  <Link to="/funerallivestreaming" className="block aspect-[16/9] overflow-hidden">
-                    <img
-                      src={memorialImg}
-                      alt="Grandmother embracing a grandchild"
-                      className="w-full h-full object-cover"
-                    />
-                  </Link>
-                  <div className="p-6 flex-1 flex flex-col">
-                    <p className="font-body text-xs tracking-[0.2em] uppercase text-accent mb-2">Memorial Services</p>
-                    <h3 className="font-display text-2xl text-primary mb-3">Everyone who loves them can be there.</h3>
-                    <p className="font-body text-muted-foreground mb-6 flex-1">
-                      Quiet, private funeral and celebration of life livestreaming, planned with the family and funeral home.
-                    </p>
-                    <Link
-                      to="/funerallivestreaming"
-                      className="font-body text-sm text-accent hover:text-accent/80 inline-flex items-center gap-1"
-                    >
-                      Memorial services <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                <div className="lg:col-span-1 flex flex-col gap-6">
+                  <article className="bg-background rounded-xl overflow-hidden shadow-lg flex flex-col">
+                    <Link to="/funerallivestreaming" className="block aspect-[16/9] overflow-hidden">
+                      <img
+                        src={memorialImg}
+                        alt="Grandmother embracing a grandchild"
+                        className="w-full h-full object-cover"
+                      />
                     </Link>
-                  </div>
-                </article>
+                    <div className="p-6 flex-1 flex flex-col">
+                      <p className="font-body text-xs tracking-[0.2em] uppercase text-accent mb-2">Memorial Services</p>
+                      <h3 className="font-display text-2xl text-primary mb-3">Everyone who loves them can be there.</h3>
+                      <p className="font-body text-muted-foreground mb-6 flex-1">
+                        Quiet, private funeral and celebration of life livestreaming, planned with the family and funeral home.
+                      </p>
+                      <Link
+                        to="/funerallivestreaming"
+                        className="font-body text-sm text-accent hover:text-accent/80 inline-flex items-center gap-1"
+                      >
+                        Memorial services <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </article>
+
+                  <article className="bg-background rounded-xl overflow-hidden shadow-lg flex flex-col">
+                    <Link to="/weddings" className="block aspect-[16/9] overflow-hidden">
+                      <img
+                        src={weddingImg}
+                        alt="Couple kissing at their wedding ceremony"
+                        className="w-full h-full object-cover"
+                      />
+                    </Link>
+                    <div className="p-6 flex-1 flex flex-col">
+                      <p className="font-body text-xs tracking-[0.2em] uppercase text-accent mb-2">Weddings</p>
+                      <h3 className="font-display text-2xl text-primary mb-3">Everyone you love, at the same moment.</h3>
+                      <p className="font-body text-muted-foreground mb-6 flex-1">
+                        Ceremony and reception livestreaming, planned with you and your venue, with a recording you keep.
+                      </p>
+                      <Link
+                        to="/weddings"
+                        className="font-body text-sm text-accent hover:text-accent/80 inline-flex items-center gap-1"
+                      >
+                        Weddings <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </article>
+                </div>
               </div>
             </div>
           </section>
