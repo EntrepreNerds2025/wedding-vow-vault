@@ -76,7 +76,7 @@ const Home = () => {
             <div className="relative z-10 w-full container mx-auto px-4 pb-16 md:pb-24 pt-32">
               <div className="max-w-3xl text-primary-foreground">
                 <p className="font-body text-sm tracking-[0.25em] uppercase text-accent-foreground/90 mb-4">
-                  Corporate &amp; Community Events
+                  Community Events
                 </p>
                 <h1 className="font-display text-4xl md:text-6xl leading-tight mb-4">
                   Event livestreaming for conferences, AGMs, galas and community days.
