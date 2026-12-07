@@ -26,7 +26,8 @@
 
 - [x] Wedding and funeral prices remain unchanged and visible; no "+ HST" added to those prices.
 - [x] Travel terms confirmed current: all of Ontario, first 70 km outside Toronto free, $50 per extra 70 km, 50% retainer.
-- [x] Blog (/blog, /blog/<slug>, /rss.xml) stays out unless Rovonn asks for it later.
+- [x] Blog (/blog, /blog/<slug>, /rss.xml) built Dec 7 2026. Rovonn changed his mind and approved it (relayed by Camesha on Dec 7 2026), replacing his Dec 6 "leave it out". Events-only, no prices, CTA to /corporate-events (set in src/lib/blogCta.ts).
+- [x] Six posts scheduled two weeks apart: Dec 7 2026, Dec 21, Jan 4 2027, Jan 18, Feb 1, Feb 15. A post with draft: false appears on its date by itself; its static HTML, RSS item and sitemap entry update on the next Lovable publish on or after that date.
 
 # Homepage cards (Dec 6 2026)
 

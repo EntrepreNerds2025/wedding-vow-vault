@@ -12,6 +12,7 @@ const navItems = [
   { label: "MEMORIAL SERVICES", path: "/funerallivestreaming" },
   { label: "WEDDINGS", path: "/weddings" },
   { label: "ABOUT", path: "/about" },
+  { label: "BLOG", path: "/blog" },
   { label: "CONTACT US", path: "/contact" },
 ];
 

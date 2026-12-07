@@ -36,6 +36,7 @@ export const Footer = () => {
                 Additional Services
               </Link>
               <Link to="/about" className="font-body text-sm text-primary-foreground/80 hover:text-accent transition-colors">About Us</Link>
+              <Link to="/blog" className="font-body text-sm text-primary-foreground/80 hover:text-accent transition-colors">Blog</Link>
               <Link to={getContactPath(pathname)} className="font-body text-sm text-primary-foreground/80 hover:text-accent transition-colors">Contact</Link>
             </nav>
           </div>
