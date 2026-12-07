@@ -17,6 +17,8 @@ import Testimonials from "./pages/Testimonials";
 import Portfolio from "./pages/Portfolio";
 import Weddings from "./pages/Weddings";
 import CorporateEvents from "./pages/CorporateEvents";
+import Blog from "./pages/Blog";
+import BlogPost from "./pages/BlogPost";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -36,6 +38,8 @@ const App = () => (
             <Route path="/corporate-events" element={<CorporateEvents />} />
 
             <Route path="/about" element={<About />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path="/services" element={<Services />} />
             <Route path="/services/weddings" element={<Services />} />
             <Route path="/funerallivestreaming" element={<FuneralLivestreaming />} />
