@@ -12,7 +12,7 @@ export const scenes = {
     heading: "One room.",
     accent: "Everyone there.",
     description:
-      "Professional livestreaming for conferences, AGMs and galas in Toronto, the GTA and Durham Region.",
+      "Livestream conferences, AGMs and galas in Toronto and the GTA. Sell virtual tickets and paid replays.",
   },
   funerals: {
     image: memorial,

@@ -1,0 +1,705 @@
+.sales-studio {
+  --live: #ff905e;
+  --replay: #95b9ff;
+  --sponsor: #8ddac8;
+  display: grid;
+  grid-template-columns: 1.05fr minmax(380px, 0.95fr);
+  align-items: start;
+  column-gap: clamp(45px, 7vw, 132px);
+  padding-block: clamp(50px, 5vw, 90px);
+  font-variant-numeric: tabular-nums;
+}
+.sales-studio [data-source="live"] {
+  --signal: var(--live);
+  --rail: #cd5021;
+}
+.sales-studio [data-source="replay"] {
+  --signal: var(--replay);
+  --rail: #3457bc;
+}
+.sales-studio [data-source="sponsor"] {
+  --signal: var(--sponsor);
+  --rail: #187361;
+}
+.income-sheet h1 {
+  font-size: clamp(62px, 5.7vw, 102px);
+  margin: 20px 0;
+  font-weight: 490;
+  line-height: 0.95;
+}
+.income-sheet h1 em {
+  color: #a54222;
+}
+.income-sheet .lead {
+  max-width: 31em;
+}
+.income-inputs {
+  margin-top: 30px;
+  border-top: 1px solid #c7c8c6;
+}
+.income {
+  border-bottom: 1px solid #ced0d0;
+  padding: 12px 0 16px;
+}
+.income-heading,
+.sales-line,
+.cost-toggle,
+.sales-tools,
+.sales-tools button,
+.receipt-heading,
+.receipt-rows > div,
+#expense-controls > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.income-heading h2 {
+  font-size: 20px;
+  font-weight: 560;
+  letter-spacing: -0.035em;
+}
+.income-heading > span {
+  display: grid;
+  place-items: center;
+  color: var(--rail);
+}
+.income-heading button {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  min-width: 46px;
+  margin-left: auto;
+}
+.income-heading button span {
+  background: #92979e;
+  padding: 3px;
+  width: 44px;
+  border-radius: 20px;
+  transition: background 0.32s;
+}
+.income-heading button span:after {
+  display: block;
+  content: "";
+  width: 19px;
+  height: 19px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.32s cubic-bezier(0.21, 0.95, 0.39, 1.4);
+}
+.income-heading button[aria-checked="true"] span {
+  background: var(--ink);
+}
+.income-heading button[aria-checked="true"] span:after {
+  transform: translateX(19px);
+}
+.income-controls {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition:
+    grid-template-rows 0.3s,
+    opacity 0.3s;
+  opacity: 0;
+}
+.income-controls.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.income-controls > div {
+  overflow: hidden;
+}
+.sales-line {
+  gap: 16px;
+  padding-block: 5px;
+}
+.sales-line > span {
+  font-size: 22px;
+  color: var(--ash);
+}
+.amount-field {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: white;
+  border: 1px solid #c8cbd0;
+  padding: 8px 12px;
+  min-height: 44px;
+  border-radius: 9px;
+  color: #4f5c68;
+}
+.amount-field:focus-within {
+  border-color: #33579d;
+  box-shadow: inset 0 0 0 1px #33579d;
+}
+.amount-field input {
+  font-family: inherit;
+  font-weight: 570;
+  min-width: 0;
+  font-size: 17px;
+  text-align: right;
+  width: 7.7ch;
+  color: var(--ink);
+  background: none;
+  outline: none;
+  letter-spacing: -0.03em;
+}
+.sales-line label:first-child input {
+  width: 5ch;
+  text-align: center;
+}
+.sales-line input[type="range"] {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  appearance: none;
+  cursor: pointer;
+  background: linear-gradient(to right, var(--rail) var(--fill), #d9dbdc var(--fill)) center/100% 5px no-repeat;
+}
+.sales-line input[type="range"]:focus-visible {
+  outline-offset: -2px;
+}
+.sales-line input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  background: var(--rail);
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 1px 6px #0c192747;
+  width: 22px;
+  height: 22px;
+}
+.sales-line input[type="range"]::-moz-range-thumb {
+  background: var(--rail);
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 1px 6px #0c192747;
+  width: 16px;
+  height: 16px;
+}
+.income-inputs p {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--ash);
+}
+.cost-toggle {
+  width: 100%;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+  padding: 19px 0;
+}
+.cost-toggle svg:last-child {
+  margin-left: auto;
+  transition: transform 0.2s;
+}
+.cost-toggle[aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+#expense-controls {
+  padding: 2px 0 18px;
+  animation: enter 0.35s ease;
+}
+#expense-controls > div {
+  justify-content: space-between;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+#expense-controls input {
+  width: 9.5ch;
+}
+.sales-tools {
+  justify-content: space-between;
+  border-top: 1px solid #d3d5d2;
+  padding-top: 10px;
+}
+.sales-tools button {
+  font-size: 14px;
+  font-weight: 570;
+  min-height: 44px;
+  gap: 8px;
+}
+.sales-tools button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.sales-receipt {
+  position: sticky;
+  top: 15px;
+  background: radial-gradient(ellipse at 30% 8%, #203a54, transparent 60%), var(--ink);
+  border-radius: 22px;
+  padding: clamp(23px, 2.45vw, 48px);
+  color: #fff;
+  box-shadow: 0 30px 70px -45px #09132090;
+  overflow: hidden;
+  scroll-margin-top: 12px;
+}
+.receipt-heading {
+  justify-content: space-between;
+  padding-left: 4px;
+  font: bold 11px monospace;
+  letter-spacing: 0.1em;
+}
+.sales-ring {
+  container-type: inline-size;
+  position: relative;
+  width: min(82%, 38vh, 390px);
+  min-width: 255px;
+  aspect-ratio: 1;
+  margin: 13px auto;
+}
+.sales-ring svg {
+  width: 100%;
+  height: 100%;
+  animation: trace-in 0.85s ease both;
+}
+.sales-ring circle {
+  transition:
+    stroke-dashoffset 0.64s cubic-bezier(0.21, 0.72, 0.2, 1),
+    stroke-dasharray 0.64s cubic-bezier(0.21, 0.72, 0.2, 1);
+}
+.sales-ring > div {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2cqw;
+  flex-direction: column;
+}
+.sales-ring strong {
+  font-weight: 550;
+  letter-spacing: -0.052em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.sales-ring span,
+.sales-ring small {
+  text-transform: uppercase;
+  color: #c9d7eb;
+  letter-spacing: 0.115em;
+  font-size: max(10px, 3.4cqw);
+  font-weight: 590;
+}
+@keyframes trace-in {
+  from {
+    opacity: 0;
+    transform: rotate(-56deg) scale(0.89);
+  }
+}
+.receipt-rows > div:not(.sr-only) {
+  min-height: 37px;
+  color: #ebf1fb;
+  font-size: 15px;
+}
+.receipt-rows b {
+  margin-left: auto;
+  font-weight: 600;
+  color: white;
+}
+.receipt-rows i {
+  background: var(--signal);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: block;
+}
+.receipt-rows .receipt-gross {
+  border-top: 1px solid #ffffff30;
+  padding-top: 10px;
+  margin-top: 11px;
+  font-weight: 560;
+}
+.receipt-rows .remaining {
+  font-weight: 600;
+}
+.receipt-takeaway {
+  position: relative;
+  border-top: 1.5px dashed #ffffff52;
+  margin: 18px 0;
+  padding-top: 18px;
+  font-size: 15px;
+  color: #dee7f1;
+}
+.receipt-takeaway b {
+  color: var(--cream);
+}
+.receipt-takeaway:before,
+.receipt-takeaway:after {
+  position: absolute;
+  content: "";
+  width: 26px;
+  height: 26px;
+  top: -14px;
+  background: var(--bone);
+  border-radius: 50%;
+}
+.receipt-takeaway:before {
+  left: calc(-13px - clamp(23px, 2.45vw, 48px));
+}
+.receipt-takeaway:after {
+  right: calc(-13px - clamp(23px, 2.45vw, 48px));
+}
+.sales-receipt .pill {
+  width: 100%;
+}
+.receipt-note {
+  margin-top: 15px;
+  font-size: 13px;
+  color: #c2cfe1;
+  text-align: center;
+}
+.sales-terms {
+  font-size: 14px;
+  color: var(--ash);
+  padding-top: 18px;
+  max-width: 48em;
+}
+.sales-print,
+.sales-shortcut {
+  display: none;
+}
+@media (max-width: 1010px) {
+  .sales-studio {
+    column-gap: 4%;
+    grid-template-columns: 1.07fr 0.93fr;
+  }
+  .sales-line {
+    gap: 9px;
+  }
+  .amount-field {
+    padding: 8px;
+  }
+  .income-sheet h1 {
+    font-size: 6.1vw;
+  }
+}
+@media (max-width: 780px) {
+  .sales-studio {
+    display: flex;
+    flex-direction: column;
+    padding: 42px 0;
+  }
+  .income-sheet,
+  .sales-receipt {
+    width: 100%;
+  }
+  .income-sheet h1 {
+    font-size: clamp(43px, 11.45vw, 72px);
+    line-height: 1;
+  }
+  .sales-receipt {
+    position: relative;
+    top: 0;
+    margin-top: 30px;
+  }
+  .sales-ring {
+    width: min(96%, 310px);
+    min-width: 0;
+  }
+  .sales-shortcut {
+    position: sticky;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    border-radius: 40px;
+    background: var(--ink);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+    font-weight: 560;
+    box-shadow: 0 4px 21px #09132042;
+    padding: 15px 21px;
+    width: 100%;
+    margin-top: 20px;
+    z-index: 2;
+  }
+  .sales-shortcut span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--cream);
+  }
+  .sales-terms {
+    font-size: 13px;
+  }
+  .receipt-rows > div:not(.sr-only) {
+    font-size: 14px;
+  }
+  .sales-line {
+    gap: 10px;
+  }
+  .amount-field input {
+    font-size: 16px;
+  }
+  .sales-line label:first-child input {
+    width: 4.6ch;
+  }
+}
+@media print {
+  body:has(.revenue-page)
+    :is(
+      .mast,
+      .foot,
+      .director,
+      .sales-shortcut,
+      .income-inputs,
+      .sales-tools,
+      .sales-receipt .pill,
+      .sales-ring,
+      .receipt-note
+    ) {
+    display: none;
+  }
+  .sales-studio,
+  .sales-print {
+    display: block;
+    width: 100%;
+    padding: 0;
+  }
+  .sales-studio * {
+    color: #091320 !important;
+    box-shadow: none !important;
+  }
+  .sales-receipt {
+    position: static;
+    padding: 0;
+    margin: 25px 0;
+    background: none;
+    border-radius: 0;
+  }
+  .receipt-heading {
+    padding: 0 0 12px;
+  }
+  .sales-print {
+    margin-top: 22px;
+  }
+  .sales-print p {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11pt;
+    margin-block: 6px;
+  }
+  .sales-print h2 {
+    font-size: 15pt;
+    margin-bottom: 10px;
+  }
+  .sales-print p:last-child {
+    margin-top: 30px;
+  }
+  .receipt-takeaway {
+    border-top: 1px solid #091320;
+  }
+  .receipt-takeaway:before,
+  .receipt-takeaway:after,
+  .receipt-rows i,
+  .receipt-heading i {
+    display: none;
+  }
+  .income-sheet :is(.lead, .kicker) {
+    display: none;
+  }
+  .income-sheet h1 {
+    font-size: 33pt;
+  }
+  .income-sheet h1 br {
+    display: none;
+  }
+  .receipt-rows > div:not(.sr-only) {
+    min-height: 28px;
+  }
+}
+
+.amount-field {
+  position: relative;
+}
+.field-note {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  font:
+    550 11px/1.2 "DM Sans",
+    sans-serif;
+  white-space: nowrap;
+  color: #922f16;
+  background: var(--bone);
+  z-index: 1;
+  padding: 3px;
+}
+.amount-field:first-child .field-note {
+  right: auto;
+  left: 0;
+}
+.income-controls:has(.field-note) p {
+  padding-top: 13px;
+}
+.income-controls fieldset {
+  min-width: 0;
+}
+.sales-line input[type="range"] {
+  touch-action: pan-y;
+}
+.sales-shortcut {
+  margin-bottom: 8px;
+}
+@media (max-width: 390px) {
+  .sales-line {
+    gap: 7px;
+  }
+  .sales-line label:last-child input {
+    width: 7.1ch;
+  }
+  .sales-line label:first-child input {
+    width: 5ch;
+  }
+}
+body:has(.offer-drawer[open]) {
+  overflow: hidden;
+}
+.offer-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  max-width: 100%;
+  width: 525px;
+  border: 0;
+  padding: 0;
+  background: var(--bone);
+  color: var(--ink);
+  height: 100dvh;
+  max-height: 100dvh;
+  overscroll-behavior: contain;
+  box-shadow: -20px 0 60px #0b1c342d;
+}
+.offer-drawer[open] {
+  animation: offer-in 0.45s cubic-bezier(0.18, 0.8, 0.25, 1);
+}
+.offer-drawer::backdrop {
+  background: #030b18a8;
+  backdrop-filter: blur(4px);
+  animation: develop 0.35s both;
+}
+@keyframes offer-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0.6;
+  }
+}
+.offer-image {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  gap: 12px;
+  padding: 30px 7%;
+  min-height: clamp(160px, 29vh, 270px);
+  background: var(--ink);
+  color: white;
+}
+.offer-image img {
+  position: absolute;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  object-position: 70% 20%;
+  mask-image: linear-gradient(20deg, transparent 5%, #0009);
+}
+.offer-image h2.display {
+  font-size: clamp(38px, 9vw, 58px);
+}
+.offer-image em {
+  color: var(--cream);
+}
+.sales-tools .offer-image button {
+  position: absolute;
+  top: 20px;
+  right: 6%;
+  border: 0;
+  background: #fff;
+  color: var(--ink);
+  width: 44px;
+}
+.offer-fields {
+  padding: 32px 7%;
+}
+.offer-fields label {
+  font-size: 15px;
+  font-weight: 600;
+}
+.offer-fields input,
+.offer-fields textarea {
+  display: block;
+  width: 100%;
+  font:
+    400 16px/1.55 "DM Sans",
+    sans-serif;
+  color: var(--ink);
+  border: 1px solid #bfc7ce;
+  border-radius: 10px;
+  margin: 8px 0 18px;
+  padding: 13px 14px;
+  background: white;
+}
+.offer-fields textarea {
+  margin-top: 16px;
+  animation: cue-text 0.3s ease;
+}
+.offer-fields [role="group"] {
+  display: flex;
+  gap: 8px;
+}
+.sales-tools .offer-fields [role="group"] button {
+  flex: 1;
+  justify-content: center;
+  background: #e6e6e4;
+  border-radius: 8px;
+  padding: 8px 4px;
+  font-size: 14px;
+  line-height: 1.2;
+}
+.sales-tools .offer-fields [role="group"] button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.offer-fields p {
+  margin-block: 14px;
+  color: var(--ash);
+  font-size: 14px;
+}
+.sales-tools .offer-fields .pill {
+  min-height: 51px;
+  gap: 18px;
+  width: 100%;
+}
+.sales-tools .offer-fields [role="status"] {
+  text-align: center;
+}
+@media (max-width: 530px) {
+  .sales-tools {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+  .sales-tools > button {
+    font-size: 13px;
+  }
+  .sales-tools > button:first-child {
+    order: 1;
+  }
+  .sales-tools > button[aria-haspopup] {
+    background: var(--ink);
+    color: white;
+    border-radius: 32px;
+    padding: 14px 18px;
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 5px;
+  }
+}
+@media print {
+  .sales-studio h1 {
+    line-height: 1.25;
+  }
+}

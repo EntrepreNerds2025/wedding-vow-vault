@@ -50,8 +50,13 @@ export const extras: Record<Service, Extra[]> = {
     { id: "speakers", title: "Speaker clip pack", note: "Each speaker reviews their clips before release." },
     {
       id: "tickets",
-      title: "Virtual tickets or paid replay",
-      note: "Use your own Eventbrite or Vimeo account. You keep control of ticket payments.",
+      title: "Paid virtual tickets",
+      note: "Sell online admission through your own account. Live access is restricted to ticket holders.",
+    },
+    {
+      id: "replay",
+      title: "Paid replay access",
+      note: "Offer a separate on-demand pass through your video platform. You control pricing and payouts.",
     },
     {
       id: "sponsor",
@@ -138,7 +143,11 @@ export function toggleExtra(plan: Plan, item: Extra) {
   const items = plan.items.filter(
     (id) => id !== item.id && (!item.group || options.find((x) => x.id === id)?.group !== item.group),
   );
-  return { ...plan, items: selected ? items : [...items, item.id] };
+  return {
+    ...plan,
+    access: !selected && item.id === "tickets" ? "Private" : plan.access,
+    items: selected ? items : [...items, item.id],
+  };
 }
 
 function choice<T extends string>(options: readonly T[], value: string | null, fallback: T = options[0]) {
@@ -230,7 +239,13 @@ export function checklist(p: Plan): string[] {
     if (p.format === "AGM")
       tasks.push("Agree how remote members will ask questions and how your organization will handle votes.");
     if (p.items.includes("tickets"))
-      tasks.push("Test registration and replay access using your own ticketing account.");
+      tasks.push("Test paid registration, confirmation emails and ticket-holder access using your own account.");
+    if (p.items.includes("replay"))
+      tasks.push(
+        "Clear speaker and music rights for paid replay. Confirm the viewing window, price and access test.",
+      );
+    if (p.items.includes("replay") && p.items.includes("tickets"))
+      tasks.push("Decide if live ticket holders also receive the replay and explain it at checkout.");
     if (p.items.includes("sponsor")) tasks.push("Gather approved sponsor logos and host wording.");
     if (p.items.includes("speakers")) tasks.push("Identify who will approve each speaker’s clips.");
     if (p.items.includes("clips")) tasks.push("Agree which moments to edit on site and when to deliver them.");

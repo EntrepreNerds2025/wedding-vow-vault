@@ -58,8 +58,8 @@ export function ServiceIntro({
                 Call 647-832-9775
               </a>
             ) : (
-              <a className="quiet" href={service === "corporate" ? "#coverage" : "#packages"}>
-                {service === "corporate" ? "Explore coverage" : "See packages"} ↓
+              <a className="quiet" href={service === "corporate" ? "#demo" : "#packages"}>
+                {service === "corporate" ? "Take the tour" : "See packages"} ↓
               </a>
             )}
           </div>

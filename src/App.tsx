@@ -17,6 +17,7 @@ import CorporateEvents from "./pages/CorporateEvents";
 import NotFound from "./pages/NotFound";
 
 import Planner from "./pages/Planner";
+import EventRevenue from "./pages/EventRevenue";
 import GuestKit from "./pages/GuestKit";
 import { trackAction } from "./lib/track";
 
@@ -43,6 +44,7 @@ const App = () => (
       <RouteEffects />
       <Routes>
         <Route path="/plan" element={<Planner />} />
+        <Route path="/event-revenue" element={<EventRevenue />} />
         <Route path="/guest-kit" element={<GuestKit />} />
         {/* Redirect root to /home to match existing URL structure */}
         <Route path="/" element={<Navigate to="/home" replace />} />

@@ -79,13 +79,6 @@ const fourThings = [
   },
 ];
 
-const steps = [
-  { n: "1", title: "Brief", text: "Date, venue, run of show, speakers, and who needs to watch." },
-  { n: "2", title: "Plan", text: "A short walkthrough of the room, audio, slides and stream." },
-  { n: "3", title: "Event day", text: "Set up, test, stream, record, and edit highlights on site." },
-  { n: "4", title: "After", text: "Recording, replay link, same-day clips and the speaker clip pack." },
-];
-
 const faqs = [
   {
     q: "Do you handle ticketing?",
@@ -160,6 +153,7 @@ const CorporateEvents = () => {
             From the first speaker to the closing remarks, we direct your livestream and deliver a full recording.
             Pricing on request, plus HST.
           </ServiceIntro>
+          <Director />
           <section className="wrap section" id="coverage">
             <div className="kicker">
               <i className="dash" />
@@ -192,7 +186,6 @@ const CorporateEvents = () => {
               </div>
             </div>
           </section>
-          <Director />
           <section className="wrap section production">
             <div className="editorial">
               <div className="kicker">
@@ -231,24 +224,24 @@ const CorporateEvents = () => {
             </Link>
           </section>
           <section className="showcase section">
-            <div className="wrap">
-              <div className="kicker">
-                <i className="dash" />
-                How we work
+            <div className="wrap production">
+              <div className="editorial">
+                <div className="kicker">
+                  <i className="dash" />
+                  Event revenue
+                </div>
+                <h2 className="display">
+                  When the room <em>sells out.</em>
+                </h2>
+                <p>
+                  Sell online seats, offer the replay to people who couldn’t attend, or give a sponsor a place in
+                  both broadcasts. Your team sets the prices and collects the payments.
+                </p>
+                <Link className="pill" to="/event-revenue">
+                  Estimate event revenue <ArrowUpRight size={18} />
+                </Link>
               </div>
-              <h2 className="display">
-                From brief to <em>replay.</em>
-              </h2>
-              <div className="audiences process">
-                {steps.map((x) => (
-                  <article key={x.n}>
-                    0{x.n}
-                    <h3>{x.title}</h3>
-                    <p>{x.text}</p>
-                  </article>
-                ))}
-              </div>
-              <div className="sample">
+              <div className="sample w-full">
                 <ProofReel />
               </div>
             </div>

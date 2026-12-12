@@ -85,7 +85,6 @@
   .channels button {
     gap: 10px;
   }
-  .director .wrap:first-child,
   .intro .wrap,
   .story .wrap {
     gap: 5%;
@@ -240,7 +239,6 @@
   .section {
     padding-block: 60px;
   }
-  .director .wrap:first-child,
   .story .wrap,
   .intro .wrap {
     grid-template-columns: 1fr;
@@ -278,9 +276,6 @@
     width: 42px;
     height: 42px;
     margin-right: 1px;
-  }
-  .director .wrap:last-child {
-    text-align: left;
   }
   .section-title,
   .closing .wrap {

@@ -22,6 +22,13 @@ export const Header = ({ channel }: { channel?: Service }) => {
           {s === "corporate" ? "Events" : labels[s]}
         </NavLink>
       ))}
+      {(channel === "corporate" || pathname === "/corporate-events") && (
+        <NavLink
+          to={"/event-revenue" + (pathname === "/plan" ? planQuery(readPlan(new URLSearchParams(search))) : "")}
+        >
+          Event revenue
+        </NavLink>
+      )}
       <NavLink to="/about">About</NavLink>
     </>
   );

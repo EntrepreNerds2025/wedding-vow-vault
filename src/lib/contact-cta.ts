@@ -1,5 +1,5 @@
 export function getContactPath(pathname: string): string {
-  if (pathname === "/corporate-events" || pathname === "/contact/corporate") {
+  if (pathname === "/event-revenue" || pathname === "/corporate-events" || pathname === "/contact/corporate") {
     return "/contact/corporate";
   }
 

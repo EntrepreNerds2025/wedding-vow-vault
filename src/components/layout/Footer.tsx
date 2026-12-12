@@ -32,6 +32,7 @@ export const Footer = () => {
             <Link to="/about">Our story</Link>
             <Link to="/services">Our services</Link>
             <Link to="/plan">Stream planner</Link>
+            <Link to="/event-revenue">Event revenue</Link>
             <Link to="/guest-kit">Guest invitations</Link>
           </div>
           <div>

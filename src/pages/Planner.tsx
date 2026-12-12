@@ -134,16 +134,18 @@ export default function Planner() {
                   title="Who can watch?"
                   options={access}
                   selected={plan.access}
-                  choose={(access) => update({ access })}
+                  choose={(access) =>
+                    update({ access, items: access === "Private" ? items : items.filter((x) => x !== "tickets") })
+                  }
                 />
                 <p className="hint">
-                  {
-                    {
-                      Private: "Access is restricted to invited guests.",
-                      Unlisted: "Anyone with the link can watch and forward it.",
-                      Public: "Make your stream open to everyone.",
-                    }[plan.access]
-                  }
+                  {items.includes("tickets")
+                    ? "Only ticket holders can watch. Changing access removes paid live tickets."
+                    : {
+                        Private: "Access is restricted to invited guests.",
+                        Unlisted: "Anyone with the link can watch and forward it.",
+                        Public: "Make your stream open to everyone.",
+                      }[plan.access]}
                 </p>
               </>
             ) : (
@@ -192,6 +194,13 @@ export default function Planner() {
                 </button>
               ))}
             </fieldset>
+            {service === "corporate" && (
+              <p style={{ marginBottom: 20 }}>
+                <Link className="quiet" to={"/event-revenue" + search}>
+                  Estimate event revenue <ArrowUpRight size={16} />
+                </Link>
+              </p>
+            )}
             <Link className="quiet" to={routes[service] + (service === "corporate" ? "#coverage" : "#packages")}>
               See everything included <ArrowUpRight size={16} />
             </Link>

@@ -87,7 +87,7 @@ const Home = () => {
                     <span className="disc">
                       <Play size={13} fill="currentColor" />
                     </span>
-                    Try the demo
+                    Take the tour
                   </a>
                 ) : (
                   <Link className="quiet" to={routes[service]}>

@@ -500,7 +500,6 @@ h2.display {
 .section {
   padding-block: clamp(76px, 8.5vw, 160px);
 }
-.director .wrap:first-child,
 .story .wrap,
 .intro .wrap {
   display: grid;
@@ -524,14 +523,6 @@ h2.display {
 .editorial .quiet {
   border-bottom: 1px solid;
   padding-bottom: 6px;
-}
-.director {
-  background: #eeeae3;
-}
-.director .wrap:last-child {
-  text-align: right;
-  color: var(--ash);
-  margin-top: 14px;
 }
 .desk {
   padding: 12px 12px 0;
@@ -610,7 +601,6 @@ h2.display {
 }
 .mixer {
   display: grid;
-  grid-template-columns: auto repeat(3, 1fr);
   padding: 17px 4px;
   align-items: center;
   gap: 10px;

@@ -18,6 +18,11 @@ export const routeHeads: Record<string, HeadMetadata> = {
     description: HOME_DESCRIPTION,
     canonical: "https://dreamstreams.ca/home",
   },
+  "/event-revenue": {
+    title: "Event Revenue Calculator | Dream Streams",
+    description: "Estimate virtual ticket, paid replay and sponsorship revenue in Canadian dollars. Compare sales, fees and event costs, then plan your livestream.",
+    canonical: "https://dreamstreams.ca/event-revenue",
+  },
   "/plan": {
     title: "Livestream Planner | Dream Streams",
     description: "Compare Ontario livestream packages, plan camera coverage and prepare a quote request for your event, memorial or wedding.",
