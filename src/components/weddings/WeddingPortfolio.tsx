@@ -1,3 +1,7 @@
+import { useState } from "react";
+import { Film } from "@/components/studio/Film";
+import poster from "@/assets/pricing/bronze.webp";
+
 const weddingClips = [
   "https://player.vimeo.com/video/925504493",
   "https://player.vimeo.com/video/787014238",
@@ -15,86 +19,39 @@ interface WeddingPortfolioProps {
   headingLevel?: "h1" | "h2";
 }
 
-export const WeddingPortfolio = ({ heading = "Wedding Portfolio", headingLevel = "h2" }: WeddingPortfolioProps) => {
+export const WeddingPortfolio = ({
+  heading = "Wedding Portfolio",
+  headingLevel = "h2",
+}: WeddingPortfolioProps) => {
   const Heading = headingLevel;
 
+  const films = [
+    { id: "776013593", title: "Portfolio reel" },
+    { id: "924622427", title: "Gold package" },
+    { id: featuredClip.split("/").pop(), title: "Featured wedding" },
+    ...weddingClips.map((url, i) => ({ id: url.split("/").pop(), title: "Clip " + (i + 1) })),
+  ];
+  const [active, setActive] = useState(0);
+  const current = films[active];
   return (
-    <>
-      <section className="bg-secondary py-16">
-        <div className="container mx-auto px-4">
-          <Heading className="font-display text-3xl md:text-4xl text-primary text-center mb-8">{heading}</Heading>
-          <div className="max-w-5xl mx-auto">
-            <div className="aspect-video rounded-lg overflow-hidden shadow-xl">
-              <iframe
-                src="https://player.vimeo.com/video/776013593?badge=0&autopause=0&player_id=0"
-                className="w-full h-full"
-                allow="autoplay; fullscreen; picture-in-picture"
-                allowFullScreen
-                loading="lazy"
-                title="Dream Streams Wedding Portfolio Reel"
-              />
-            </div>
+    <section className="showcase section" id="portfolio">
+      <div className="wrap">
+        <div className="kicker">
+          <i className="dash" />
+          Wedding films
+        </div>
+        <Heading className="display">{heading}</Heading>
+        <div className="library">
+          <Film key={current.id} id={current.id} title={current.title} poster={poster} />
+          <div className="film-picker">
+            {films.map(({ id, title }, i) => (
+              <button type="button" key={id} aria-pressed={active === i} onClick={() => setActive(i)}>
+                {title}
+              </button>
+            ))}
           </div>
         </div>
-      </section>
-
-      <section className="py-12 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center">
-            <p className="font-body text-muted-foreground leading-relaxed mb-6">
-              Below are just a few examples of our live stream weddings.
-            </p>
-            <p className="font-body text-muted-foreground leading-relaxed">
-              We strive to capture the moments from your wedding day that you will remember and cherish for a lifetime.
-            </p>
-            <p className="font-body text-sm text-muted-foreground leading-relaxed mt-6">
-              Event and memorial samples available on request.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-12 bg-secondary">
-        <div className="container mx-auto px-4">
-          <h3 className="font-display text-2xl md:text-3xl text-accent text-center italic mb-10">Livestream Wedding Clips</h3>
-          <div className="max-w-6xl mx-auto space-y-6">
-            <div className="aspect-video rounded-lg overflow-hidden shadow-lg">
-              <iframe
-                src={`${weddingClips[0]}?badge=0&autopause=0&player_id=0`}
-                className="w-full h-full"
-                allow="autoplay; fullscreen; picture-in-picture"
-                allowFullScreen
-                loading="lazy"
-                title="Wedding Clip 1"
-              />
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {weddingClips.slice(1).map((url, i) => (
-                <div key={url} className="aspect-video rounded-lg overflow-hidden shadow-lg">
-                  <iframe
-                    src={`${url}?badge=0&autopause=0&player_id=0`}
-                    className="w-full h-full"
-                    allow="autoplay; fullscreen; picture-in-picture"
-                    allowFullScreen
-                    loading="lazy"
-                    title={`Wedding Clip ${i + 2}`}
-                  />
-                </div>
-              ))}
-            </div>
-            <div className="aspect-video rounded-lg overflow-hidden shadow-lg">
-              <iframe
-                src={`${featuredClip}?badge=0&autopause=0&player_id=0`}
-                className="w-full h-full"
-                allow="autoplay; fullscreen; picture-in-picture"
-                allowFullScreen
-                loading="lazy"
-                title="Featured Wedding Clip"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 };

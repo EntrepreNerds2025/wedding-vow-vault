@@ -56,4 +56,6 @@
     <loc>https://dreamstreams.ca/contact/corporate</loc>
     <priority>0.7</priority>
   </url>
+  <url><loc>https://dreamstreams.ca/plan</loc></url>
+  <url><loc>https://dreamstreams.ca/guest-kit</loc></url>
 </urlset>

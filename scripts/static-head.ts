@@ -18,6 +18,16 @@ export const routeHeads: Record<string, HeadMetadata> = {
     description: HOME_DESCRIPTION,
     canonical: "https://dreamstreams.ca/home",
   },
+  "/plan": {
+    title: "Livestream Planner | Dream Streams",
+    description: "Compare Ontario livestream packages, plan camera coverage and prepare a quote request for your event, memorial or wedding.",
+    canonical: "https://dreamstreams.ca/plan",
+  },
+  "/guest-kit": {
+    title: "Guest Invitations | Dream Streams",
+    description: "Turn your livestream link into a private invitation with Toronto and guest times and a calendar file.",
+    canonical: "https://dreamstreams.ca/guest-kit",
+  },
   "/weddings": {
     title: "Wedding Live Streaming | Dream Streams | Toronto, Ontario",
     description: "Dream Streams offers professional wedding live streaming in Toronto, Ontario. Share your day with loved ones anywhere, with Bronze, Silver and Gold packages.",

@@ -1,15 +1,7 @@
 import { Helmet } from "react-helmet-async";
-import { Link } from "react-router-dom";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { Button } from "@/components/ui/button";
-import { HeroSection } from "@/components/home/HeroSection";
-import { WelcomeSection } from "@/components/home/WelcomeSection";
-import { CommitmentSection } from "@/components/home/CommitmentSection";
-import { BenefitsSection } from "@/components/home/BenefitsSection";
-import { UniqueSection } from "@/components/home/UniqueSection";
-import { VideoShowcaseSection } from "@/components/home/VideoShowcaseSection";
-import { CTASection } from "@/components/home/CTASection";
+import { ServiceIntro, NextStep } from "@/components/studio/Series";
 import { WeddingPackages } from "@/components/pricing/WeddingPackages";
 import { WeddingPortfolio } from "@/components/weddings/WeddingPortfolio";
 import { WeddingTestimonials } from "@/components/weddings/WeddingTestimonials";
@@ -56,50 +48,19 @@ const Weddings = () => {
       <div className="min-h-screen flex flex-col">
         <Header />
         <main className="flex-1">
-          <HeroSection />
-          <WelcomeSection title="Wedding Livestreaming in Toronto" asH1 />
-          <CommitmentSection />
-          <BenefitsSection />
-          <UniqueSection />
-          <VideoShowcaseSection />
-
-          {/* Public wedding packages and add-ons (same component and numbers as /pricing) */}
-          <section className="pt-20 pb-4 bg-background" id="packages">
-            <div className="container mx-auto px-4">
-              <div className="max-w-3xl mx-auto text-center">
-                <h2 className="font-display text-3xl md:text-4xl text-primary mb-4">
-                  Wedding Livestream Packages
-                </h2>
-                <p className="font-body text-muted-foreground leading-relaxed">
-                  Three tiered packages, with add-ons to fit your day. You can also see the{" "}
-                  <Link to="/pricing" className="text-accent hover:underline">
-                    full wedding pricing page
-                  </Link>
-                  .
-                </p>
-              </div>
-            </div>
-          </section>
+          <ServiceIntro service="weddings" headline="Wedding vows," accent="shared live.">
+            Bring loved ones to your ceremony with a private viewing link, clear audio and an HD recording to
+            keep. Packages start at $850.
+          </ServiceIntro>
           <WeddingPackages />
-
-          <section className="py-12 bg-background">
-            <div className="container mx-auto px-4 text-center">
-              <Button asChild size="lg" className="bg-primary hover:bg-primary/90 font-body px-8">
-                <Link to="/contact/weddings">Ask about your date</Link>
-              </Button>
-            </div>
-          </section>
-
-          <WeddingPortfolio />
-          <WeddingTestimonials />
+          <WeddingPortfolio heading="Watch the celebrations." />
+          <WeddingTestimonials heading="Letters from couples." />
           <WeddingFaq />
-
-          <CTASection />
+          <NextStep service="weddings" />
         </main>
         <Footer />
       </div>
     </>
   );
 };
-
 export default Weddings;

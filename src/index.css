@@ -1,41 +1,33 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Rubik:wght@300;400;500;600&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-/* Dream Streams Design System
-   Wedding livestream elegant aesthetic
-   Navy blue primary, Copper/Orange accent
-   Fonts: Playfair Display (headings), Rubik (body)
-*/
 
 @layer base {
   :root {
     /* Base colors */
     --background: 0 0% 100%;
-    --foreground: 216 50% 15%;
+    --foreground: 216 46% 11%;
 
     /* Card/Popover */
     --card: 0 0% 100%;
-    --card-foreground: 216 50% 15%;
+    --card-foreground: 216 46% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 216 50% 15%;
+    --popover-foreground: 216 46% 11%;
 
     /* Primary - Navy Blue #1a365d */
-    --primary: 216 56% 23%;
+    --primary: 216 46% 11%;
     --primary-foreground: 0 0% 100%;
 
     /* Secondary - Light cream/off-white */
     --secondary: 40 30% 96%;
-    --secondary-foreground: 216 56% 23%;
+    --secondary-foreground: 216 46% 11%;
 
     /* Muted */
     --muted: 40 20% 94%;
     --muted-foreground: 216 20% 45%;
 
     /* Accent - Copper/Orange #C87533 */
-    --accent: 27 60% 49%;
+    --accent: 12 72% 38%;
     --accent-foreground: 0 0% 100%;
 
     /* Destructive */
@@ -45,23 +37,23 @@
     /* Border/Input/Ring */
     --border: 40 20% 88%;
     --input: 40 20% 88%;
-    --ring: 216 56% 23%;
+    --ring: 216 46% 11%;
 
     --radius: 0.5rem;
 
     /* Sidebar */
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 216 56% 23%;
+    --sidebar-primary: 216 46% 11%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 40 30% 96%;
-    --sidebar-accent-foreground: 216 56% 23%;
+    --sidebar-accent-foreground: 216 46% 11%;
     --sidebar-border: 40 20% 88%;
-    --sidebar-ring: 216 56% 23%;
+    --sidebar-ring: 216 46% 11%;
 
     /* Custom Dream Streams tokens */
-    --ds-navy: 216 56% 23%;
-    --ds-copper: 27 60% 49%;
+    --ds-navy: 216 46% 11%;
+    --ds-copper: 12 72% 38%;
     --ds-cream: 40 30% 97%;
     --ds-gold: 43 74% 49%;
   }
@@ -104,10 +96,10 @@
 
   body {
     @apply bg-background text-foreground;
-    font-family: 'Rubik', sans-serif;
+    font-family: 'DM Sans', sans-serif;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'DM Sans', sans-serif;
   }
 }

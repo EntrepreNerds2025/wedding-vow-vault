@@ -1,86 +1,77 @@
-import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Facebook } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { NavLink } from "@/components/NavLink";
+import { useState, useRef } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { ArrowUpRight, Menu, Phone, X } from "lucide-react";
 import { getContactPath } from "@/lib/contact-cta";
-import Logo from "@/assets/Dream_Streams_Logo.png";
+import { labels, routes, services, Service, planQuery, readPlan } from "@/lib/coverage";
+import { Brand } from "./Brand";
 
-const navItems = [
-  { label: "HOME", path: "/home" },
-  { label: "EVENTS", path: "/corporate-events" },
-  { label: "MEMORIAL SERVICES", path: "/funerallivestreaming" },
-  { label: "WEDDINGS", path: "/weddings" },
-  { label: "ABOUT", path: "/about" },
-  { label: "CONTACT US", path: "/contact" },
-];
-
-export const Header = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { pathname } = useLocation();
-  const quotePath = getContactPath(pathname);
-
+export const Header = ({ channel }: { channel?: Service }) => {
+  const { pathname, search } = useLocation();
+  const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const isForm = pathname.startsWith("/contact");
+  const destination = channel
+    ? "/contact/" + channel + (pathname === "/plan" ? planQuery(readPlan(new URLSearchParams(search))) : "")
+    : getContactPath(pathname);
+  const plannerService = services.find((s) => pathname === "/contact/" + s);
+  const plannerPath = plannerService ? "/plan" + (search || "?service=" + plannerService) : "/plan";
+  const nav = (
+    <>
+      {services.map((s) => (
+        <NavLink key={s} to={routes[s]}>
+          {s === "corporate" ? "Events" : labels[s]}
+        </NavLink>
+      ))}
+      <NavLink to="/about">About</NavLink>
+    </>
+  );
   return (
-    <header className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-20">
-          <Link to="/home" className="flex-shrink-0" aria-label="Dream Streams home">
-            <img src={Logo} alt="Dream Streams" className="h-12 md:h-16 w-auto" />
+    <header
+      className={"mast " + (pathname === "/home" ? "overlay " : "") + (open ? "opened" : "")}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          setOpen(false);
+          trigger.current?.focus();
+        }
+      }}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
+    >
+      <div className="wrap mast-inner">
+        <Brand />
+        <nav aria-label="Main navigation">{nav}</nav>
+        <div className="mast-right">
+          <a className="hotline" href="tel:+16478329775" aria-label="Call 647-832-9775">
+            <Phone size={16} />
+            <span>647-832-9775</span>
+          </a>
+          <Link className="pill paper small" to={isForm ? plannerPath : destination}>
+            {isForm ? "Planner" : "Get a quote"}
+            <ArrowUpRight size={16} />
           </Link>
-
-          <div className="hidden lg:flex items-center gap-3">
-            <Button asChild size="sm" className="bg-accent hover:bg-accent/90 text-accent-foreground font-body">
-              <Link to={quotePath}>Request a quote</Link>
-            </Button>
-            <a href="https://www.facebook.com/dreamstreams.ca" target="_blank" rel="noopener noreferrer" className="text-foreground/70 hover:text-accent transition-colors" aria-label="Facebook">
-              <Facebook className="w-5 h-5" />
-            </a>
-          </div>
-
-          <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setIsMenuOpen(!isMenuOpen)} aria-label="Toggle menu" aria-expanded={isMenuOpen}>
-            {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </Button>
+          <button
+            className="menu-btn"
+            ref={trigger}
+            aria-expanded={open}
+            aria-controls="directory"
+            onClick={() => setOpen(!open)}
+            aria-label={open ? "Close menu" : "Open menu"}
+          >
+            {open ? <X /> : <Menu />}
+          </button>
         </div>
-
-        <nav className="hidden lg:flex items-center justify-center gap-2 border-t border-border" aria-label="Main navigation">
-          {navItems.map((item) => (
-            <NavLink
-              key={item.path}
-              to={item.path}
-              className="px-3 py-3 text-xs font-body font-medium text-foreground/80 hover:text-accent transition-colors"
-              activeClassName="text-accent"
-            >
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
-
-        {isMenuOpen && (
-          <nav className="lg:hidden py-4 border-t border-border" aria-label="Mobile navigation">
-            <div className="flex flex-col gap-2">
-              {navItems.map((item) => (
-                <NavLink
-                  key={item.path}
-                  to={item.path}
-                  className="px-4 py-3 text-sm font-body font-medium text-foreground/80 hover:text-accent hover:bg-muted rounded-md transition-colors"
-                  activeClassName="text-accent bg-muted"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {item.label}
-                </NavLink>
-              ))}
-              <div className="flex items-center gap-4 px-4 pt-4 mt-2 border-t border-border">
-                <Button asChild size="sm" className="bg-accent hover:bg-accent/90 text-accent-foreground font-body">
-                  <Link to={quotePath} onClick={() => setIsMenuOpen(false)}>Request a quote</Link>
-                </Button>
-                <a href="https://www.facebook.com/dreamstreams.ca" target="_blank" rel="noopener noreferrer" className="text-foreground/70 hover:text-accent transition-colors" aria-label="Facebook">
-                  <Facebook className="w-5 h-5" />
-                </a>
-              </div>
-            </div>
-          </nav>
-        )}
       </div>
+      {open && (
+        <nav aria-label="Mobile navigation" id="directory" onClick={() => setOpen(false)}>
+          <Link to="/home">Home</Link>
+          {nav}
+          <Link to="/plan">Stream planner</Link>
+          <Link to="/guest-kit">Guest invitations</Link>
+          <Link to="/contact">Contact</Link>
+          <a href="tel:+16478329775">647-832-9775</a>
+        </nav>
+      )}
     </header>
   );
 };

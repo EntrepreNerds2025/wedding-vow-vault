@@ -1,24 +1,11 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import {
-  Briefcase,
-  Users,
-  Heart,
-  Camera,
-  Mic,
-  Wifi,
-  Lock,
-  PlayCircle,
-  Check,
-} from "lucide-react";
+import { Briefcase, Users, Heart, Camera, Mic, Wifi, Lock, PlayCircle, ArrowUpRight } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { Button } from "@/components/ui/button";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { ServiceIntro, NextStep } from "@/components/studio/Series";
+import { Director } from "@/components/studio/Director";
 import { ProofReel } from "@/components/ProofReel";
-
-import heroImg from "@/assets/corporate/corporate-hero.webp";
-import communityImg from "@/assets/corporate/community-hall.webp";
 import clipsImg from "@/assets/corporate/same-day-clips.webp";
 
 // New offer: "Pricing on request" only. No dollar amounts anywhere on this page, its meta or JSON-LD.
@@ -104,7 +91,10 @@ const faqs = [
     q: "Do you handle ticketing?",
     a: "No. We work with your own Eventbrite or Vimeo account. Dream Streams never holds ticket money.",
   },
-  { q: "Can speakers approve their clips?", a: "Yes, always. Each clip goes to the speaker for approval before it is released." },
+  {
+    q: "Can speakers approve their clips?",
+    a: "Yes, always. Each clip goes to the speaker for approval before it is released.",
+  },
   {
     q: "Do you need our Wi-Fi?",
     a: "We bring our own backup internet, so the stream does not rely on venue Wi-Fi alone.",
@@ -165,227 +155,122 @@ const CorporateEvents = () => {
 
       <div className="min-h-screen flex flex-col">
         <Header />
-        <main className="flex-1">
-          {/* 1. Hero */}
-          <section className="relative min-h-[620px] md:min-h-[78vh] overflow-hidden flex items-end">
-            <img
-              src={heroImg}
-              alt="Livestream production desk at the back of a conference ballroom, with a speaker on stage"
-              className="absolute inset-0 w-full h-full object-cover"
-              loading="eager"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/70 to-primary/20" />
-            <div className="relative z-10 container mx-auto px-4 pb-14 md:pb-20 pt-32">
-              <div className="max-w-3xl text-primary-foreground">
-                <p className="font-body text-sm tracking-[0.25em] uppercase text-accent-foreground/90 mb-4">
-                  Corporate &amp; Community Events
-                </p>
-                <h1 className="font-display text-3xl md:text-5xl leading-tight mb-6">
-                  AGM, conference and gala livestreaming
-                </h1>
-                <p className="font-body text-base md:text-lg text-primary-foreground/85 leading-relaxed mb-8">
-                  Private livestreams for nonprofit, co-op, union and condo annual general meetings,
-                  conferences and galas across Toronto, the GTA and Durham Region.
-                  Clear audio, presentations and a full recording keep members and supporters connected,
-                  even when they cannot be in the room.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-3">
-                  <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-body px-8">
-                    <Link to="/contact/corporate">Request a quote</Link>
-                  </Button>
-                  <Button
-                    asChild
-                    size="lg"
-                    variant="outline"
-                    className="bg-transparent border-primary-foreground/70 text-primary-foreground hover:bg-primary-foreground hover:text-primary font-body px-8"
-                  >
-                    <a href="#included">See what is included</a>
-                  </Button>
-                </div>
-              </div>
+        <main>
+          <ServiceIntro service="corporate" headline="Your event," accent="beyond the room.">
+            From the first speaker to the closing remarks, we direct your livestream and deliver a full recording.
+            Pricing on request, plus HST.
+          </ServiceIntro>
+          <section className="wrap section" id="coverage">
+            <div className="kicker">
+              <i className="dash" />
+              Community events
             </div>
-          </section>
-
-          {/* 2. Who it is for */}
-          <section className="py-20 bg-background">
-            <div className="container mx-auto px-4">
-              <div className="text-center mb-12">
-                <h2 className="font-display text-3xl md:text-4xl text-primary mb-4">Who it is for</h2>
-                <p className="font-body text-muted-foreground max-w-2xl mx-auto">
-                  Annual meetings, conferences and fundraising gatherings that bring members and supporters together.
-                </p>
-              </div>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {audiences.map((a) => (
-                  <div key={a.title} className="bg-secondary rounded-lg p-6 hover:shadow-lg transition-shadow">
-                    <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-accent/10 text-accent mb-4">
-                      <a.icon className="w-6 h-6" aria-hidden="true" />
-                    </div>
-                    <h3 className="font-display text-lg text-primary mb-2">{a.title}</h3>
-                    <p className="font-body text-sm text-muted-foreground leading-relaxed">{a.text}</p>
-                  </div>
+            <h2 className="display">
+              Built for <em>your audience.</em>
+            </h2>
+            <div className="audiences">
+              {audiences.map((row) => (
+                <article key={row.title}>
+                  <row.icon />
+                  <h3>{row.title}</h3>
+                  <p>{row.text}</p>
+                </article>
+              ))}
+            </div>
+            <div className="options" id="included">
+              <h3 className="display">In every stream</h3>
+              <div>
+                {whatYouGet.map((x) => (
+                  <details key={x.title}>
+                    <summary>
+                      <x.icon size={20} />
+                      {x.title}
+                    </summary>
+                    <p>{x.text}</p>
+                  </details>
                 ))}
               </div>
             </div>
           </section>
-
-          {/* 3. What you get */}
-          <section id="included" className="py-20 bg-secondary scroll-mt-24">
-            <div className="container mx-auto px-4">
-              <div className="grid lg:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
-                <div className="relative order-2 lg:order-1">
-                  <div
-                    className="absolute -bottom-6 -right-6 w-40 h-40 bg-accent/20 hidden md:block"
-                    style={{ borderRadius: "60% 40% 30% 70% / 50% 60% 40% 50%" }}
-                  />
-                  <img
-                    src={communityImg}
-                    alt="Camera operator filming a speaker at a community hall event"
-                    className="relative rounded-lg shadow-lg w-full h-auto object-cover aspect-[4/3]"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="order-1 lg:order-2">
-                  <h2 className="font-display text-3xl md:text-4xl text-primary mb-8">What you get</h2>
-                  <ul className="space-y-5">
-                    {whatYouGet.map((item) => (
-                      <li key={item.title} className="flex gap-4">
-                        <span className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-accent text-accent-foreground flex-shrink-0">
-                          <item.icon className="w-5 h-5" aria-hidden="true" />
-                        </span>
-                        <span>
-                          <span className="block font-display text-lg text-primary">{item.title}</span>
-                          <span className="block font-body text-sm text-muted-foreground">{item.text}</span>
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+          <Director />
+          <section className="wrap section production">
+            <div className="editorial">
+              <div className="kicker">
+                <i className="dash" />
+                Beyond the broadcast
               </div>
+              <h2 className="display">
+                Make every talk <em>last.</em>
+              </h2>
+              <p>
+                Give attendees a replay and speakers something to share. We agree on optional edits with you
+                before the event.
+              </p>
             </div>
-          </section>
-
-          {/* 4. The four things we do */}
-          <section className="py-20 bg-primary text-primary-foreground">
-            <div className="container mx-auto px-4">
-              <div className="text-center mb-12">
-                <h2 className="font-display text-3xl md:text-4xl mb-4">The four things we do</h2>
-                <p className="font-body text-primary-foreground/80 max-w-2xl mx-auto">
-                  Pick what your event needs. Each piece is scoped and confirmed in your quote.
-                </p>
-              </div>
-              <div className="grid lg:grid-cols-2 gap-10 items-center max-w-6xl mx-auto">
-                <div className="grid sm:grid-cols-2 gap-5">
-                  {fourThings.map((t, i) => (
-                    <div key={t.title} className="bg-primary-foreground/10 rounded-lg p-6">
-                      <span className="font-display text-3xl text-accent block mb-2">0{i + 1}</span>
-                      <h3 className="font-display text-lg mb-2">{t.title}</h3>
-                      <p className="font-body text-sm text-primary-foreground/75 leading-relaxed">{t.body}</p>
-                    </div>
-                  ))}
-                </div>
-                <img
-                  src={clipsImg}
-                  alt="Editor cutting a vertical speaker clip on a laptop at the side of a conference room"
-                  className="rounded-lg shadow-2xl w-full h-auto object-cover aspect-[4/3]"
-                  loading="lazy"
-                />
-              </div>
-            </div>
-          </section>
-
-          {/* 5. Sponsor line */}
-          <section className="py-20 bg-background">
-            <div className="container mx-auto px-4">
-              <div className="max-w-3xl mx-auto bg-accent/10 border-l-4 border-accent rounded-r-xl p-8 md:p-10">
-                <h2 className="font-display text-2xl md:text-3xl text-primary mb-4">Offer the stream as a sponsor line</h2>
-                <p className="font-body text-muted-foreground leading-relaxed mb-4">
-                  Organizers can offer the livestream as a sponsored line item: a sponsor title card at the start, a
-                  mention from the host, and a logo with the replay.
-                </p>
-                <ul className="space-y-2">
-                  {["You decide who sponsors and what you charge.", "We never contact your sponsors."].map((line) => (
-                    <li key={line} className="flex items-start gap-2 font-body text-sm text-primary">
-                      <Check className="w-4 h-4 text-accent mt-0.5 flex-shrink-0" aria-hidden="true" />
-                      {line}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </section>
-
-          {/* 6. Proof reel */}
-          <section className="py-20 bg-secondary">
-            <div className="container mx-auto px-4">
-              <div className="text-center mb-10">
-                <h2 className="font-display text-3xl md:text-4xl text-primary mb-4">A look at the work</h2>
-              </div>
-              <ProofReel />
-            </div>
-          </section>
-
-          {/* 7. How it works */}
-          <section className="py-20 bg-background">
-            <div className="container mx-auto px-4">
-              <div className="text-center mb-12">
-                <h2 className="font-display text-3xl md:text-4xl text-primary">How it works</h2>
-              </div>
-              <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-                {steps.map((s) => (
-                  <li key={s.n} className="relative bg-secondary rounded-lg p-6 pt-10">
-                    <span className="absolute -top-5 left-6 inline-flex items-center justify-center w-10 h-10 rounded-full bg-accent text-accent-foreground font-display text-lg">
-                      {s.n}
-                    </span>
-                    <h3 className="font-display text-xl text-primary mb-2">{s.title}</h3>
-                    <p className="font-body text-sm text-muted-foreground leading-relaxed">{s.text}</p>
-                  </li>
+            <img src={clipsImg} alt="Video editor at a conference" loading="lazy" />
+            <div className="options">
+              <h3 className="display">Your production</h3>
+              <div>
+                {fourThings.map((x) => (
+                  <details key={x.title}>
+                    <summary>{x.title}</summary>
+                    <p>{x.body}</p>
+                  </details>
                 ))}
-              </ol>
+                <details>
+                  <summary>Sponsor recognition</summary>
+                  <p>
+                    Offer a sponsor title card, a mention from the host and a logo on the replay. You choose the
+                    sponsor and fee. We never contact sponsors.
+                  </p>
+                </details>
+              </div>
             </div>
+            <Link className="pill dark" to="/plan?service=corporate">
+              Build an event plan <ArrowUpRight size={17} />
+            </Link>
           </section>
-
-          {/* 8. Where and how to start */}
-          <section className="py-20 bg-primary text-primary-foreground">
-            <div className="container mx-auto px-4">
-              <div className="max-w-3xl mx-auto text-center">
-                <h2 className="font-display text-3xl md:text-4xl mb-4">Where and how to start</h2>
-                <p className="font-body text-primary-foreground/85 mb-2">Toronto, the GTA and Durham Region.</p>
-                <p className="font-body text-primary-foreground/85 mb-2">Pricing on request. All quotes are plus HST.</p>
-                <p className="font-body text-primary-foreground/85 mb-8">
-                  Email{" "}
-                  <a href="mailto:info@dreamstreams.ca" className="text-accent-foreground underline underline-offset-4">
-                    info@dreamstreams.ca
-                  </a>
-                </p>
-                <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-body px-8">
-                  <Link to="/contact/corporate">Request a quote</Link>
-                </Button>
+          <section className="showcase section">
+            <div className="wrap">
+              <div className="kicker">
+                <i className="dash" />
+                How we work
+              </div>
+              <h2 className="display">
+                From brief to <em>replay.</em>
+              </h2>
+              <div className="audiences process">
+                {steps.map((x) => (
+                  <article key={x.n}>
+                    0{x.n}
+                    <h3>{x.title}</h3>
+                    <p>{x.text}</p>
+                  </article>
+                ))}
+              </div>
+              <div className="sample">
+                <ProofReel />
               </div>
             </div>
           </section>
-
-          {/* 9. FAQ */}
-          <section className="py-20 bg-background">
-            <div className="container mx-auto px-4">
-              <div className="max-w-3xl mx-auto">
-                <h2 className="font-display text-3xl md:text-4xl text-primary text-center mb-10">Questions organizers ask</h2>
-                <Accordion type="single" collapsible className="w-full">
-                  {faqs.map((f, i) => (
-                    <AccordionItem key={f.q} value={`faq-${i}`}>
-                      <AccordionTrigger className="font-display text-lg text-primary text-left">{f.q}</AccordionTrigger>
-                      <AccordionContent className="font-body text-muted-foreground leading-relaxed">{f.a}</AccordionContent>
-                    </AccordionItem>
-                  ))}
-                </Accordion>
+          <section className="wrap section">
+            <div className="options">
+              <h2 className="display">Event FAQs</h2>
+              <div>
+                {faqs.map((x) => (
+                  <details key={x.q}>
+                    <summary>{x.q}</summary>
+                    <p>{x.a}</p>
+                  </details>
+                ))}
               </div>
             </div>
           </section>
+          <NextStep service="corporate" />
         </main>
         <Footer />
       </div>
     </>
   );
 };
-
 export default CorporateEvents;

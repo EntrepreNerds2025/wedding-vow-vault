@@ -3,7 +3,7 @@ import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 
 const LABELS: Record<string, [string, string][]> = {
   wedding: [
-    ['bride_name', "Bride's Name"], ['groom_name', "Groom's Name"], ['email', 'Email'], ['phone', 'Phone'],
+    ['bride_name', 'Contact Name'], ['groom_name', 'Partner Name'], ['email', 'Email'], ['phone', 'Phone'],
     ['wedding_date', 'Wedding Date'], ['ceremony_time', 'Ceremony Time'], ['venue_address', 'Venue Address'],
     ['package_interest', 'Package Interest'], ['add_ons', 'Add-Ons'], ['internet_situation', 'Internet Situation'],
     ['how_heard', 'How They Heard'], ['promo_code', 'Promo Code'], ['message', 'Message'],
@@ -50,7 +50,7 @@ Deno.serve(async (req) => {
     if (!str(body.phone)) return json({ error: 'Phone is required' }, 400)
 
     const fields = labels.map(([k, label]) => ({ label, value: str(body[k]) })).filter((f) => f.value || f.label.includes('Time'))
-    const name = type === 'wedding' ? `${str(body.bride_name)} & ${str(body.groom_name)}` : str(body.full_name)
+    const name = type === 'wedding' ? [str(body.bride_name), str(body.groom_name)].filter(Boolean).join(' & ') : str(body.full_name)
     if (!name.replace('&', '').trim()) return json({ error: 'Name is required' }, 400)
     const typeLabel =
       type === 'wedding' ? 'Wedding' : type === 'funeral' ? 'Funeral' : type === 'corporate' ? 'Corporate & Community' : 'Other'
