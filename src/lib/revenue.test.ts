@@ -81,6 +81,19 @@ describe("event sales scenarios", () => {
     );
     expect(pitch).toContain("$750 CAD");
     expect(pitch).not.toMatch(/replay|120|4,650/);
-    expect(offerCopy({ ...example, live: { ...example.live, price: 0 } }, "live", "Sample")).toContain("free");
+    expect(offerCopy({ ...example, live: { ...example.live, price: 0 } }, "live", "Sample")).toContain(
+      "free",
+    );
   });
+});
+
+it("preserves the trailer when adding replay sales to a plan", () => {
+  const existing = readPlan(new URLSearchParams("service=corporate&add=trailer"));
+  const plan = planWithSales(existing, example);
+  expect(readPlan(new URLSearchParams(planQuery(plan))).items).toEqual([
+    "trailer",
+    "tickets",
+    "replay",
+    "sponsor",
+  ]);
 });

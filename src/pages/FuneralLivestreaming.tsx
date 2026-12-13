@@ -1,3 +1,4 @@
+import { FilmOffers } from "@/components/films/FilmOffers";
 import { Helmet } from "react-helmet-async";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -121,6 +122,7 @@ const FuneralLivestreaming = () => {
               <Film id="1169120409" title="Memorial livestream example" poster={preachingImg} />
             </div>
           </section>
+          <FilmOffers only="funerals"/>
           <Packages service="funerals" />
           <NextStep service="funerals" />
         </main>

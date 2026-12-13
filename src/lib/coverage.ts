@@ -34,6 +34,19 @@ export const features = {
 };
 
 export type Extra = { id: string; title: string; note: string; price?: number; group?: string };
+export const filmExtras = {
+  corporate: {
+    id: "trailer",
+    title: "Event Story Trailer",
+    note: "A vertical ad to promote your event and a widescreen film to tell your story before you go live.",
+  },
+  funerals: {
+    id: "remembrance",
+    title: "Family Remembrance Film",
+    note: "A private keepsake made after the service from family photos, home videos and shared memories.",
+  },
+} as const;
+
 const hour = {
   id: "hour",
   title: "One additional hour",
@@ -42,6 +55,7 @@ const hour = {
 };
 export const extras: Record<Service, Extra[]> = {
   corporate: [
+    filmExtras.corporate,
     {
       id: "clips",
       title: "Same-day clips, reels and stories",
@@ -65,6 +79,7 @@ export const extras: Record<Service, Extra[]> = {
     },
   ],
   funerals: [
+    filmExtras.funerals,
     {
       id: "burial",
       title: "Burial livestream",
@@ -194,6 +209,9 @@ export function summarize(p: Plan) {
   const tier = upgrade ? "Silver" : p.tier;
   const base = service === "corporate" ? null : rates[service][tier];
   const total = base === null ? null : base + selected.reduce((sum, x) => sum + (x.price ?? 0), 0);
+  const quoted = selected.filter((x) => x.price === undefined);
+  const estimate =
+    total === null ? "Custom quote" : money(total) + " CAD" + (quoted.length ? " + quote" : "");
   const scope =
     service === "corporate"
       ? [p.format, p.duration, p.access + " stream", "Live direction and full recording"]
@@ -214,10 +232,11 @@ export function summarize(p: Plan) {
   const summary = [
     labels[service],
     ...scope,
-    ...selected.map((x) => x.title),
+    ...selected.map((x) => x.title + (quoted.includes(x) ? " · By quote" : "")),
     total !== null ? "Estimated subtotal · " + money(total) + " CAD" : "Quote requested",
+    ...(total !== null && quoted.length ? ["Subtotal excludes add-ons priced by quote."] : []),
   ].join("\n");
-  return { selected, base, total, tier, scope, note, summary };
+  return { selected, base, total, tier, scope, note, summary, quoted, estimate };
 }
 
 // The checklist is generated locally. No attendee names or credentials are requested.
@@ -238,8 +257,14 @@ export function checklist(p: Plan): string[] {
     );
     if (p.format === "AGM")
       tasks.push("Agree how remote members will ask questions and how your organization will handle votes.");
+    if (p.items.includes(filmExtras.corporate.id))
+      tasks.push(
+        "Share approved photos, your story and a registration link. Set dates to review the ad and test the opener before going live.",
+      );
     if (p.items.includes("tickets"))
-      tasks.push("Test paid registration, confirmation emails and ticket-holder access using your own account.");
+      tasks.push(
+        "Test paid registration, confirmation emails and ticket-holder access using your own account.",
+      );
     if (p.items.includes("replay"))
       tasks.push(
         "Clear speaker and music rights for paid replay. Confirm the viewing window, price and access test.",
@@ -248,7 +273,8 @@ export function checklist(p: Plan): string[] {
       tasks.push("Decide if live ticket holders also receive the replay and explain it at checkout.");
     if (p.items.includes("sponsor")) tasks.push("Gather approved sponsor logos and host wording.");
     if (p.items.includes("speakers")) tasks.push("Identify who will approve each speaker’s clips.");
-    if (p.items.includes("clips")) tasks.push("Agree which moments to edit on site and when to deliver them.");
+    if (p.items.includes("clips"))
+      tasks.push("Agree which moments to edit on site and when to deliver them.");
   } else {
     tasks.push(
       tier === "Bronze"
@@ -263,6 +289,10 @@ export function checklist(p: Plan): string[] {
       tasks.push(
         "Confirm recording consent, replay recipients and access duration with the family and funeral director.",
       );
+      if (p.items.includes(filmExtras.funerals.id))
+        tasks.push(
+          "When ready, choose family photos and memories, who will review the film and who may receive a copy.",
+        );
       if (p.items.includes("burial"))
         tasks.push("Check burial-site permission, power and timing with the funeral director.");
     }

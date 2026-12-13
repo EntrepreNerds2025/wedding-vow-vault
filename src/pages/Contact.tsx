@@ -4,7 +4,7 @@ import { Footer } from "@/components/layout/Footer";
 import { FormEvent, useState } from "react";
 import { ArrowUpRight, Check, Phone, Mail } from "lucide-react";
 import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
-import { Plan, planQuery, readPlan, summarize, extras, tiers, wifi } from "@/lib/coverage";
+import { Plan, planQuery, readPlan, summarize, extras, filmExtras, tiers, wifi } from "@/lib/coverage";
 import { submitContactInquiry, CONTACT_SEND_ERROR } from "@/lib/contact-inquiry";
 import { trackAction } from "@/lib/track";
 
@@ -49,7 +49,8 @@ const contactMetadata: Record<ServiceType, { title: string; description: string 
   },
   other: {
     title: "Contact Us | Dream Streams",
-    description: "Contact Dream Streams about your livestreaming project in Toronto, the GTA and Durham Region.",
+    description:
+      "Contact Dream Streams about your livestreaming project in Toronto, the GTA and Durham Region.",
   },
 };
 
@@ -59,6 +60,9 @@ function Enquiry({ service, plan }: { service: ServiceType; plan: Plan | null })
     wedding = service === "weddings";
   const { type, title, hint } = purpose[service];
   const brief = plan && summarize(plan);
+  const [remembrance, setRemembrance] = useState(false);
+  const filmRequest =
+    service === "funerals" && !brief && remembrance ? filmExtras.funerals.title + " · By quote" : "";
   const [film, setFilm] = useState("");
   const [packageName, setPackageName] = useState("Undecided");
   const [connection, setConnection] = useState<(typeof wifi)[number]>(wifi[0]);
@@ -88,10 +92,14 @@ function Enquiry({ service, plan }: { service: ServiceType; plan: Plan | null })
         data.internet_situation = plan.wifi;
       }
       if (wedding || corporate)
-        data[key] = [...(corporate ? ["Livestream", "Recording"] : []), ...brief.selected.map((x) => x.title)];
+        data[key] = [
+          ...(corporate ? ["Livestream", "Recording"] : []),
+          ...brief.selected.map((x) => x.title),
+        ];
     } else if (wedding || corporate) {
       data[key] = [...fields.getAll(key), ...(film ? [film] : [])];
     }
+    if (filmRequest) data.message = [filmRequest, data.message].filter(Boolean).join("\n\n");
     setStatus("sending");
     try {
       await submitContactInquiry(type, data);
@@ -162,7 +170,13 @@ function Enquiry({ service, plan }: { service: ServiceType; plan: Plan | null })
           {corporate && (
             <label>
               Organization *
-              <input name="organization" pattern=".*\S.*" required maxLength={150} autoComplete="organization" />
+              <input
+                name="organization"
+                pattern=".*\S.*"
+                required
+                maxLength={150}
+                autoComplete="organization"
+              />
             </label>
           )}
           <div>
@@ -255,6 +269,18 @@ function Enquiry({ service, plan }: { service: ServiceType; plan: Plan | null })
               {connection === wifi[2] ? "Ask about Silver or Gold if you need internet provided." : ""}
             </p>
           )}
+          {!brief && service === "funerals" && (
+            <div className="requests">
+              <label className="wide">
+                <input
+                  type="checkbox"
+                  checked={remembrance}
+                  onChange={(event) => setRemembrance(event.target.checked)}
+                />
+                Include a quote for a {filmExtras.funerals.title}
+              </label>
+            </div>
+          )}
           {!brief && (corporate || wedding) && (
             <details className="requests">
               <summary>{corporate ? "Production needs" : "Wedding extras"}</summary>
@@ -297,7 +323,16 @@ function Enquiry({ service, plan }: { service: ServiceType; plan: Plan | null })
           </label>
           <label>
             Anything else we should know?
-            <textarea name="message" maxLength={2000 - (brief?.summary.length ?? 0) - 2} rows={4} />
+            <textarea
+              name="message"
+              maxLength={
+                2000 -
+                (brief?.summary.length ??
+                  (service === "funerals" ? filmExtras.funerals.title.length + " · By quote".length : 0)) -
+                2
+              }
+              rows={4}
+            />
           </label>
           {status === "error" && (
             <p className="send-error" role="alert">

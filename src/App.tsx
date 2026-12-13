@@ -1,4 +1,4 @@
-import { useLayoutEffect } from "react";
+import { lazy, Suspense, useLayoutEffect } from "react";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import Home from "./pages/Home";
@@ -21,6 +21,8 @@ import EventRevenue from "./pages/EventRevenue";
 import GuestKit from "./pages/GuestKit";
 import { trackAction } from "./lib/track";
 
+const Films = lazy(() => import("./pages/Films"));
+
 function RouteEffects() {
   const { pathname, hash } = useLocation();
   useLayoutEffect(() => {
@@ -30,7 +32,8 @@ function RouteEffects() {
   }, [pathname, hash]);
   useLayoutEffect(() => {
     const click = (event: MouseEvent) => {
-      if (event.target instanceof Element && event.target.closest('a[href^="tel:"]')) trackAction("phone_tap");
+      if (event.target instanceof Element && event.target.closest('a[href^="tel:"]'))
+        trackAction("phone_tap");
     };
     document.addEventListener("click", click);
     return () => document.removeEventListener("click", click);
@@ -43,6 +46,14 @@ const App = () => (
     <BrowserRouter>
       <RouteEffects />
       <Routes>
+        <Route
+          path="/films"
+          element={
+            <Suspense fallback={<p role="status">Loading films…</p>}>
+              <Films />
+            </Suspense>
+          }
+        />
         <Route path="/plan" element={<Planner />} />
         <Route path="/event-revenue" element={<EventRevenue />} />
         <Route path="/guest-kit" element={<GuestKit />} />

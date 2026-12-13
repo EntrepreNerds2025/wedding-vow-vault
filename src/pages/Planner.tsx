@@ -17,6 +17,7 @@ import {
   access,
   wifi,
   extras,
+  filmExtras,
   Plan,
   planQuery,
   readPlan,
@@ -57,7 +58,8 @@ export default function Planner() {
   const [params, setParams] = useSearchParams();
   const plan = readPlan(params);
   const { service, items } = plan;
-  const { selected, total, base, tier, scope, note } = summarize(plan);
+  const { selected, total, base, tier, scope, note, quoted, estimate } = summarize(plan);
+  const feature = service !== "weddings" ? filmExtras[service] : null;
   const search = planQuery(plan);
   const url = useHref("/plan" + search);
   const [share, setShare] = useState("");
@@ -103,7 +105,9 @@ export default function Planner() {
           <h1 className="display">
             Plan your <em>stream.</em>
           </h1>
-          <p className="lead">Build a brief you can share with your team or family before requesting a quote.</p>
+          <p className="lead">
+            Build a brief you can share with your team or family before requesting a quote.
+          </p>
         </div>
         <div className="workbench">
           <div className="settings">
@@ -135,7 +139,10 @@ export default function Planner() {
                   options={access}
                   selected={plan.access}
                   choose={(access) =>
-                    update({ access, items: access === "Private" ? items : items.filter((x) => x !== "tickets") })
+                    update({
+                      access,
+                      items: access === "Private" ? items : items.filter((x) => x !== "tickets"),
+                    })
                   }
                 />
                 <p className="hint">
@@ -190,10 +197,17 @@ export default function Planner() {
                     {x.title}
                     <small>{x.note}</small>
                   </span>
-                  {x.price && <b>+{money(x.price)}</b>}
+                  {x.price !== undefined ? <b>+{money(x.price)}</b> : feature?.id === x.id && <b>By quote</b>}
                 </button>
               ))}
             </fieldset>
+            {feature && (
+              <p style={{ marginBottom: 20 }}>
+                <Link className="quiet" to={"/films" + search}>
+                  Preview the {feature.title} <ArrowUpRight size={16} />
+                </Link>
+              </p>
+            )}
             {service === "corporate" && (
               <p style={{ marginBottom: 20 }}>
                 <Link className="quiet" to={"/event-revenue" + search}>
@@ -201,7 +215,10 @@ export default function Planner() {
                 </Link>
               </p>
             )}
-            <Link className="quiet" to={routes[service] + (service === "corporate" ? "#coverage" : "#packages")}>
+            <Link
+              className="quiet"
+              to={routes[service] + (service === "corporate" ? "#coverage" : "#packages")}
+            >
               See everything included <ArrowUpRight size={16} />
             </Link>
           </div>
@@ -223,16 +240,21 @@ export default function Planner() {
                   {selected.map((x) => (
                     <li key={x.id}>
                       + {x.title}
-                      {x.price && <b>{money(x.price)}</b>}
+                      {x.price !== undefined ? (
+                        <b>{money(x.price)}</b>
+                      ) : (
+                        service !== "corporate" && <b>By quote</b>
+                      )}
                     </li>
                   ))}
                 </ul>
-                <strong>{total === null ? "Custom quote" : money(total) + " CAD"}</strong>
+                <strong>{estimate}</strong>
                 <p>{note}</p>
                 {total !== null && (
                   <p>
-                    Estimated subtotal for {tier} and selected extras. Travel and final terms are confirmed in
-                    your quote.
+                    Estimated subtotal for {tier} and priced extras.{" "}
+                    {quoted.length > 0 && "The remembrance film is quoted separately. "}Travel and final terms
+                    are confirmed in your quote.
                   </p>
                 )}
               </div>
@@ -282,7 +304,7 @@ export default function Planner() {
         </section>
         {jump && (
           <a href="#brief" className="jump">
-            Review plan <span>{total === null ? "Custom quote" : money(total) + " CAD"} ↓</span>
+            Review plan <span>{estimate} ↓</span>
           </a>
         )}
       </main>

@@ -436,6 +436,9 @@ export default function EventRevenue() {
             </p>
             <p>Dream Streams · dreamstreams.ca · 647-832-9775</p>
           </div>
+          <Link className="quiet ad-link" to={"/films" + planQuery(next) + "&cut=ad"}>
+            Create a video ad for your event <ArrowUpRight size={17} />
+          </Link>
           <p className="sales-terms">
             Examples are for planning only. Actual sales vary. Estimates exclude tax, refunds and any costs you
             haven’t entered. Dream Streams quotes production separately. You collect payments in your own

@@ -51,7 +51,7 @@ export function Packages({ service }: { service: FamilyService }) {
             <details key={x.id}>
               <summary>
                 {x.title}
-                <span>{money(x.price)}</span>
+                <span>{x.price === undefined ? "By quote" : money(x.price)}</span>
               </summary>
               <p>{x.note}</p>
             </details>

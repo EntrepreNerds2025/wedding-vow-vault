@@ -703,3 +703,15 @@ body:has(.offer-drawer[open]) {
     line-height: 1.25;
   }
 }
+
+@media screen {
+  .sales-studio .ad-link {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+@media print {
+  .sales-studio .ad-link {
+    display: none;
+  }
+}

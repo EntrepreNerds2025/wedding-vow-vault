@@ -1,3 +1,4 @@
+import { FilmOffers } from "@/components/films/FilmOffers";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { Briefcase, Users, Heart, Camera, Mic, Wifi, Lock, PlayCircle, ArrowUpRight } from "lucide-react";
@@ -154,6 +155,7 @@ const CorporateEvents = () => {
             Pricing on request, plus HST.
           </ServiceIntro>
           <Director />
+          <FilmOffers only="corporate"/>
           <section className="wrap section" id="coverage">
             <div className="kicker">
               <i className="dash" />

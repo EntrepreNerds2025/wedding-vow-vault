@@ -23,6 +23,11 @@ export const routeHeads: Record<string, HeadMetadata> = {
     description: "Estimate virtual ticket, paid replay and sponsorship revenue in Canadian dollars. Compare sales, fees and event costs, then plan your livestream.",
     canonical: "https://dreamstreams.ca/event-revenue",
   },
+  "/films": {
+    title: "Event Trailers & Family Remembrance Films | Dream Streams",
+    description: "Personalize a sample video ad, livestream opener or private remembrance film. Add a professionally edited film to your Dream Streams coverage.",
+    canonical: "https://dreamstreams.ca/films",
+  },
   "/plan": {
     title: "Livestream Planner | Dream Streams",
     description: "Compare Ontario livestream packages, plan camera coverage and prepare a quote request for your event, memorial or wedding.",

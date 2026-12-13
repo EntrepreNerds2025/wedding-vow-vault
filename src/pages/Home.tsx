@@ -1,3 +1,4 @@
+import { FilmOffers } from "@/components/films/FilmOffers";
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link, useSearchParams } from "react-router-dom";
@@ -61,7 +62,10 @@ const Home = () => {
 
       <Header channel={service} />
       <main>
-        <section className={"cinema " + service + (paused ? " still" : "")} aria-label="Livestreaming services">
+        <section
+          className={"cinema " + service + (paused ? " still" : "")}
+          aria-label="Livestreaming services"
+        >
           <div className="backplate" key={service}>
             <img src={scene.image} alt="" loading="eager" />
           </div>
@@ -150,10 +154,15 @@ const Home = () => {
                 Find your <em>coverage.</em>
               </h2>
             </div>
-            <p>Choose the occasion to explore what’s included, how guests join and how to request your date.</p>
+            <p>
+              Choose the occasion to explore what’s included, how guests join and how to request your date.
+            </p>
           </div>
           <Series />
         </section>
+        <div className="home-offers">
+          <FilmOffers only={service === "funerals" ? "funerals" : undefined} />
+        </div>
         <section className="story section">
           <div className="wrap">
             <img src={founders} alt="Dream Streams founders on their wedding day" loading="lazy" />

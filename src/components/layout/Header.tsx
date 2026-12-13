@@ -10,9 +10,16 @@ export const Header = ({ channel }: { channel?: Service }) => {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const isForm = pathname.startsWith("/contact");
-  const destination = channel
-    ? "/contact/" + channel + (pathname === "/plan" ? planQuery(readPlan(new URLSearchParams(search))) : "")
-    : getContactPath(pathname);
+  const query = new URLSearchParams(search);
+  const brief =
+    pathname === "/plan" || (pathname === "/films" && query.get("service") === channel && query.has("add"))
+      ? planQuery(readPlan(query))
+      : "";
+  const filmSearch =
+    channel === "weddings"
+      ? ""
+      : brief || (channel === "funerals" || pathname === routes.funerals ? "?service=funerals" : "");
+  const destination = channel ? "/contact/" + channel + brief : getContactPath(pathname);
   const plannerService = services.find((s) => pathname === "/contact/" + s);
   const plannerPath = plannerService ? "/plan" + (search || "?service=" + plannerService) : "/plan";
   const nav = (
@@ -23,12 +30,9 @@ export const Header = ({ channel }: { channel?: Service }) => {
         </NavLink>
       ))}
       {(channel === "corporate" || pathname === "/corporate-events") && (
-        <NavLink
-          to={"/event-revenue" + (pathname === "/plan" ? planQuery(readPlan(new URLSearchParams(search))) : "")}
-        >
-          Event revenue
-        </NavLink>
+        <NavLink to={"/event-revenue" + brief}>Event revenue</NavLink>
       )}
+      <NavLink to={"/films" + filmSearch}>Films</NavLink>
       <NavLink to="/about">About</NavLink>
     </>
   );

@@ -1,3 +1,14 @@
+@media (min-width: 1161px) and (max-width: 1340px) {
+  .mast nav {
+    gap: 18px;
+  }
+  .mast-right {
+    gap: 16px;
+  }
+  .hotline span {
+    display: none;
+  }
+}
 @media (max-width: 1160px) {
   :root {
     --gutter: 4vw;

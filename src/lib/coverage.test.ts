@@ -48,3 +48,38 @@ describe("livestream planner", () => {
     expect(planQuery(p)).not.toMatch(/secret|email|AGM|burial|sponsor/);
   });
 });
+
+describe("film add-ons", () => {
+  it("keeps both trailer formats in one quote and excludes draft content", () => {
+    const p = read(
+      "service=corporate&add=trailer&add=trailer&add=remembrance&add=tickets&story=private&title=name",
+    );
+    expect(p.items).toEqual(["trailer", "tickets"]);
+    expect(p.access).toBe("Private");
+    expect(summarize(p).summary).toContain("Event Story Trailer · By quote");
+    expect(summarize(p).estimate).toBe("Custom quote");
+    expect(checklist(p).join(" ")).toContain("test the opener");
+    expect(planQuery(p)).not.toMatch(/private|name|story|title|remembrance/);
+    expect(read(planQuery(p))).toEqual(p);
+  });
+  it("separates a life story quote from priced service footage", () => {
+    const p = read("service=funerals&tier=Gold&add=tribute&add=remembrance&add=trailer");
+    expect(summarize(p)).toMatchObject({ total: 1700, estimate: "$1,700 CAD + quote" });
+    expect(summarize(p).summary).toContain("Subtotal excludes add-ons priced by quote");
+    expect(summarize(p).summary).toContain("Family Remembrance Film · By quote");
+    expect(checklist(p).join(" ")).toContain("who may receive a copy");
+    expect(read(planQuery(p))).toEqual(p);
+    const simpler = toggleExtra(
+      p,
+      extras.funerals.find((item) => item.id === "remembrance"),
+    );
+    expect(simpler.items).toEqual(["tribute"]);
+    expect(summarize(simpler).estimate).toBe("$1,700 CAD");
+    expect(checklist(simpler).join(" ")).not.toContain("who may receive a copy");
+  });
+  it("leaves wedding plans unchanged", () => {
+    const p = read("service=weddings&add=story&add=trailer&add=remembrance");
+    expect(p.items).toEqual(["story"]);
+    expect(summarize(p).total).toBe(1400);
+  });
+});
