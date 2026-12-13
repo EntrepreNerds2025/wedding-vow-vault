@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Check } from "lucide-react";
-import { angles, extras, FamilyService, features, money, rates, tiers } from "@/lib/coverage";
+import { angles, extras, filmExtras, FamilyService, features, money, rates, tiers } from "@/lib/coverage";
 
 export function Packages({ service }: { service: FamilyService }) {
   return (
@@ -53,7 +53,17 @@ export function Packages({ service }: { service: FamilyService }) {
                 {x.title}
                 <span>{x.price === undefined ? "By quote" : money(x.price)}</span>
               </summary>
-              <p>{x.note}</p>
+              <p>
+                {x.note}
+                {x.id === filmExtras[service].id && (
+                  <>
+                    {" "}
+                    <Link to={"/films?service=" + service} className="underline">
+                      Preview {x.title}
+                    </Link>
+                  </>
+                )}
+              </p>
             </details>
           ))}
         </div>

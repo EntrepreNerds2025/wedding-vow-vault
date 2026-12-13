@@ -38,14 +38,20 @@ export const filmExtras = {
   corporate: {
     id: "trailer",
     title: "Event Story Trailer",
-    note: "A vertical ad to promote your event and a widescreen film to tell your story before you go live.",
+    note: "AI-generated scenes introduce your event in a vertical ad and a widescreen film before the stream.",
   },
   funerals: {
     id: "remembrance",
     title: "Family Remembrance Film",
-    note: "A private keepsake made after the service from family photos, home videos and shared memories.",
+    note: "A private keepsake combining family photos and memories with AI-generated scenes your family approves.",
   },
-} as const;
+  weddings: {
+    id: "story",
+    title: "Dream Story",
+    note: "An AI-generated film about how you met and fell in love, edited for guests to watch before your ceremony.",
+    price: 550,
+  },
+} as const satisfies Record<Service, Extra>;
 
 const hour = {
   id: "hour",
@@ -121,12 +127,7 @@ export const extras: Record<Service, Extra[]> = {
       note: "An edited film of both celebrations. Reception streaming is separate.",
       price: 1400,
     },
-    {
-      id: "story",
-      title: "Dream Story",
-      note: "A short film about how you met, played before the ceremony.",
-      price: 550,
-    },
+    filmExtras.weddings,
     {
       id: "invite",
       title: "Dream Invite + Dream Thank You",
@@ -246,6 +247,10 @@ export function checklist(p: Plan): string[] {
     "Confirm the venue address, access time and on-site contact.",
     "Mark camera positions, available power and any areas to keep off camera.",
   ];
+  if (p.items.includes(filmExtras[p.service].id))
+    tasks.push(
+      "Agree on which scenes may use AI video generation and who approves the final film before sharing.",
+    );
   if (p.service === "corporate") {
     tasks.push(
       "Share the run of show, speaker list, slides and audio contact.",
@@ -283,6 +288,10 @@ export function checklist(p: Plan): string[] {
     );
     if (p.service === "weddings") {
       tasks.push("Agree on microphone placement with your officiant and venue.");
+      if (p.items.includes(filmExtras.weddings.id))
+        tasks.push(
+          "Choose three memories together, approve your Dream Story and test playback before the ceremony.",
+        );
       if (p.items.includes("reception"))
         tasks.push("Check the ceremony-to-reception gap is no more than 90 minutes.");
     } else {

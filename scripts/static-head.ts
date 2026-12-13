@@ -24,8 +24,8 @@ export const routeHeads: Record<string, HeadMetadata> = {
     canonical: "https://dreamstreams.ca/event-revenue",
   },
   "/films": {
-    title: "Event Trailers & Family Remembrance Films | Dream Streams",
-    description: "Personalize a sample video ad, livestream opener or private remembrance film. Add a professionally edited film to your Dream Streams coverage.",
+    title: "AI Wedding Stories, Event Trailers & Remembrance Films | Dream Streams",
+    description: "Explore AI-generated wedding stories, event trailers and family remembrance films. Personalize a short storyboard and add a film to your livestream package.",
     canonical: "https://dreamstreams.ca/films",
   },
   "/plan": {

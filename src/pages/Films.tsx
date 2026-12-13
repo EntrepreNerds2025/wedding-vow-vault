@@ -1,70 +1,45 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { ArrowUpRight, Check, Clapperboard, Flower2, ImagePlus, PencilLine, Plus, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  Check,
+  Clapperboard,
+  Flower2,
+  Heart,
+  FileText,
+  ImagePlus,
+  PencilLine,
+  Plus,
+  X,
+} from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { filmExtras, Plan, planQuery, readPlan, toggleExtra } from "@/lib/coverage";
+import { filmExtras, money, Plan, planQuery, readPlan, toggleExtra } from "@/lib/coverage";
 import Player from "@/components/films/Player";
 import { Cut, Photo, Script } from "@/components/films/frames";
 import { localPhotos, samplePhotos } from "@/components/films/photos";
+import { stories, storyBrief } from "@/components/films/stories";
 import "./films.css";
 
-const eventSample = {
-  title: "City Lights Live",
-  detail: "June 14  ·  Toronto",
-  story: "One night to keep music in our schools.",
-  closing: "Get your virtual pass",
-  welcome: "Thank you for being here.",
-};
-const familySample = {
-  title: "Our Nana",
-  detail: "With us always",
-  story: "You always saved us the first slice.",
-  closing: "Your grandchildren",
-  welcome: "",
-};
-
-const steps = {
-  corporate: [
-    [
-      "Start with the story",
-      "Tell us who you want in the room and why this event matters. Share approved photos, clips and the registration link.",
-    ],
-    [
-      "Invite your audience",
-      "We edit a vertical video ad that gives people a feel for the event. Review the cut before you post it to stories, reels or a paid campaign.",
-    ],
-    [
-      "Open the stream",
-      "As guests join, play a widescreen version that introduces your hosts, the cause and what’s about to happen.",
-    ],
-  ],
-  funerals: [
-    [
-      "Gather memories",
-      "When your family is ready, choose a few photographs, home movies or voice notes. One relative can coordinate contributions.",
-    ],
-    [
-      "Review it together",
-      "We edit a portrait of the person you remember. Your family checks the names, music, photographs and words before we finish.",
-    ],
-    [
-      "Keep a family copy",
-      "Receive a digital film to keep and share privately with relatives. Even relatives who missed the service can have a copy.",
-    ],
-  ],
-};
+const filmTabs = [
+  { service: "corporate", icon: Clapperboard },
+  { service: "weddings", icon: Heart },
+  { service: "funerals", icon: Flower2 },
+] as const;
 
 type Occasion = keyof typeof filmExtras;
 
 function Studio({ service, plan, ad }: { service: Occasion; plan: Plan; ad: boolean }) {
-  const family = service === "funerals";
+  const wedding = service === "weddings";
+  const product = stories[service];
   const extra = filmExtras[service];
   const added = plan.items.includes(extra.id);
-  const sample = family ? familySample : eventSample;
-  const [fields, setFields] = useState(sample);
-  const [cut, setCut] = useState<Cut>(family ? "keepsake" : ad ? "ad" : "opener");
+  const sample = product.sample;
+  const [fields, setFields] = useState<Script & { welcome: string }>(sample);
+  const [cut, setCut] = useState<Cut>(
+    wedding ? "story" : service === "funerals" ? "keepsake" : ad ? "ad" : "opener",
+  );
   const [edit, setEdit] = useState(false);
   const [seek, setSeek] = useState({ time: 0 });
   const [photos, setPhotos] = useState<Photo[]>([]);
@@ -87,20 +62,25 @@ function Studio({ service, plan, ad }: { service: Occasion; plan: Plan; ad: bool
   );
   const next = added ? plan : toggleExtra(plan, extra);
   const inputs = [
-    ["title", family ? "Name or dedication" : "Event name", 0, 44],
-    ["detail", family ? "Dates or short line" : "Date and place", 0, 42],
-    ["story", family ? "A favourite memory" : "What brings people together?", 5, 76],
-    [
-      opener ? "welcome" : "closing",
-      family ? "From the family" : opener ? "Welcome message" : "Call to action or short link",
-      9,
-      50,
-    ],
+    ["title", product.fields[0], 0, 44],
+    ["detail", product.fields[1], 0, wedding ? 60 : 42],
+    ["story", product.fields[2], 5, 76],
+    [opener ? "welcome" : "closing", opener ? "Welcome message" : product.fields[3], 9, wedding ? 64 : 50],
   ] as const;
+  function downloadBrief() {
+    const url = URL.createObjectURL(
+      new Blob([storyBrief(service, cut, script)], { type: "text/plain;charset=utf-8" }),
+    );
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "dream-streams-" + cut + "-brief.txt";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
   useEffect(() => {
     let alive = true;
     Promise.all([
-      samplePhotos(family),
+      samplePhotos(service),
       document.fonts.load('italic 400 80px "Instrument Serif"'),
       document.fonts.load('750 80px "DM Sans"'),
     ])
@@ -113,7 +93,7 @@ function Studio({ service, plan, ad }: { service: Occasion; plan: Plan; ad: bool
     return () => {
       alive = false;
     };
-  }, [family]);
+  }, [service]);
 
   async function choosePhotos(files: File[]) {
     if (!files.length) return;
@@ -140,19 +120,36 @@ function Studio({ service, plan, ad }: { service: Occasion; plan: Plan; ad: bool
         <div className="cut-heading">
           <div className="kicker">
             <i className="dash" />
-            {family ? "After the service" : "Before the stream"}
+            {product.kicker}
           </div>
           <h1 className="display">
-            {family ? "Family" : "Event Story"} <em>{family ? "Remembrance Film." : "Trailer."}</em>
+            {product.headline[0]} <em>{product.headline[1]}</em>
           </h1>
         </div>
         <div className="cut-view">
           <Player
-            name={family ? "family-remembrance" : opener ? "event-opener" : "event-ad"}
+            name={
+              {
+                story: "dream-story",
+                keepsake: "family-remembrance",
+                opener: "event-opener",
+                ad: "event-ad",
+              }[cut]
+            }
             reel={reel}
             seek={seek}
           />
-          {!family && (
+          {wedding && (
+            <div className="cut-chapters" role="group" aria-label="Story chapters">
+              {["How we met", "When we knew", "Our wedding"].map((label, index) => (
+                <button key={label} onClick={() => setSeek({ time: [0, 5, 9][index] })}>
+                  <span>0{index + 1}</span>
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
+          {service === "corporate" && (
             <div className="cut-format" role="group" aria-label="Event film format">
               {(["opener", "ad"] as const).map((format) => (
                 <button
@@ -173,11 +170,7 @@ function Studio({ service, plan, ad }: { service: Occasion; plan: Plan; ad: bool
         <div className="cut-info">
           {!edit ? (
             <>
-              <p>
-                {family
-                  ? "Keep their laugh, their stories and the little things your family remembers. After the service, we weave photographs, home movies and voice notes into a private film for everyone you choose."
-                  : "Give people a feel for the night before they buy a ticket. We turn your story into a vertical video ad and a widescreen opener guests see as they join the livestream."}
-              </p>
+              <p>{product.intro}</p>
               <div className="actions">
                 {planAction}
                 <button className="quiet" onClick={() => setEdit(true)}>
@@ -185,12 +178,14 @@ function Studio({ service, plan, ad }: { service: Occasion; plan: Plan; ad: bool
                   Personalize
                 </button>
               </div>
-              <p className="cut-fine">Optional add-on · Priced by quote</p>
+              <p className="cut-fine">
+                Optional add-on · {"price" in extra ? money(extra.price) + " CAD" : "Priced by quote"}
+              </p>
             </>
           ) : (
             <div className="cut-editor">
               <div>
-                <b>Personalize the sample</b>
+                <b>Personalize the storyboard</b>
                 <button
                   aria-label="Finish editing"
                   onClick={() => {
@@ -252,6 +247,16 @@ function Studio({ service, plan, ad }: { service: Occasion; plan: Plan; ad: bool
               </p>
             </div>
           )}
+          <div className="draft-note">
+            <p>
+              {wedding && !photos.length ? "Fictional couple · AI illustrations. " : ""}The 12-second MP4 is
+              an animated storyboard. Dream Streams generates the full video after you approve the scenes.
+            </p>
+            <button className="quiet" type="button" onClick={downloadBrief}>
+              <FileText size={16} />
+              Save story brief
+            </button>
+          </div>
           {error && (
             <p className="cut-notice" role="alert">
               {error}
@@ -265,20 +270,19 @@ function Studio({ service, plan, ad }: { service: Occasion; plan: Plan; ad: bool
             <div>
               <div className="kicker">
                 <i className="dash" />
-                Professional edit
+                AI video production
               </div>
               <h2 className="display">
-                {family ? "A life in" : "From invitation to"}{" "}
-                <em>{family ? "little moments." : "opening night."}</em>
+                {product.process[0]} <em>{product.process[1]}</em>
               </h2>
             </div>
             <p>
-              The 12-second sample is yours to try. For the full film, we agree on length, timing and price
-              with you first. Only the add-on name goes into your plan.
+              We agree on the story, references and timing with you first. Your draft stays on your device.
+              Only the film selection goes into your plan.
             </p>
           </div>
           <div className="audiences">
-            {steps[service].map(([title, description], index) => (
+            {product.steps.map(([title, description], index) => (
               <article key={title}>
                 <span className="kicker">0{index + 1}</span>
                 <h3>{title}</h3>
@@ -290,16 +294,23 @@ function Studio({ service, plan, ad }: { service: Occasion; plan: Plan; ad: bool
             {planAction}
             <Link
               className="quiet"
-              to={family ? "/funerallivestreaming#packages" : "/event-revenue" + planQuery(plan)}
+              to={
+                service === "corporate"
+                  ? "/event-revenue" + planQuery(plan)
+                  : wedding
+                    ? "/weddings#packages"
+                    : "/funerallivestreaming#packages"
+              }
             >
-              {family ? "See memorial packages" : "Estimate event revenue"} <ArrowUpRight size={17} />
+              {service === "corporate"
+                ? "Estimate event revenue"
+                : wedding
+                  ? "See wedding packages"
+                  : "See memorial packages"}{" "}
+              <ArrowUpRight size={17} />
             </Link>
           </div>
-          <p className="cut-fine">
-            {family
-              ? "This optional life story is separate from the service highlight edit and the Dream Story included with Gold."
-              : "You decide when to publish. Ad placement, ad spend and ticket processing stay with your team."}
-          </p>
+          <p className="cut-fine">{product.footnote}</p>
         </div>
       </section>
     </>
@@ -308,39 +319,34 @@ function Studio({ service, plan, ad }: { service: Occasion; plan: Plan; ad: bool
 
 export default function Films() {
   const [query] = useSearchParams();
-  const original = readPlan(query);
-  const service = original.service === "funerals" ? "funerals" : "corporate";
-  const plan = original.service === service ? original : readPlan(new URLSearchParams({ service }));
+  const plan = readPlan(query);
+  const { service } = plan;
   return (
     <>
       <Helmet>
-        <title>Event Trailers &amp; Family Remembrance Films | Dream Streams</title>
+        <title>AI Wedding Stories, Event Trailers &amp; Remembrance Films | Dream Streams</title>
         <link rel="canonical" href="https://dreamstreams.ca/films" />
         <meta
           name="description"
-          content="Personalize a sample video ad, livestream opener or private remembrance film. Add a professionally edited film to your Dream Streams coverage."
+          content="Explore AI-generated wedding stories, event trailers and family remembrance films. Personalize a short storyboard and add a film to your livestream package."
         />
       </Helmet>
       <Header channel={service} />
       <main className="cut-studio">
         <div className="wrap cut-nav">
           <nav aria-label="Film add-ons">
-            <Link
-              aria-current={service === "corporate" ? "page" : undefined}
-              to={service === "corporate" ? "/films" + planQuery(plan) : "/films?service=corporate"}
-            >
-              <Clapperboard size={18} />
-              Event trailer
-            </Link>
-            <Link
-              aria-current={service === "funerals" ? "page" : undefined}
-              to={service === "funerals" ? "/films" + planQuery(plan) : "/films?service=funerals"}
-            >
-              <Flower2 size={18} />
-              Remembrance film
-            </Link>
+            {filmTabs.map(({ service: tab, icon: Icon }) => (
+              <Link
+                key={tab}
+                aria-current={service === tab ? "page" : undefined}
+                to={service === tab ? "/films" + planQuery(plan) : "/films?service=" + tab}
+              >
+                <Icon size={18} />
+                {stories[tab].label}
+              </Link>
+            ))}
           </nav>
-          <span className="kicker">Film add-ons</span>
+          <span className="kicker">AI film add-ons</span>
         </div>
         <Studio key={service} service={service} plan={plan} ad={query.get("cut") === "ad"} />
       </main>

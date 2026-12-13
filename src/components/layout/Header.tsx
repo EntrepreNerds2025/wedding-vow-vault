@@ -12,13 +12,15 @@ export const Header = ({ channel }: { channel?: Service }) => {
   const isForm = pathname.startsWith("/contact");
   const query = new URLSearchParams(search);
   const brief =
-    pathname === "/plan" || (pathname === "/films" && query.get("service") === channel && query.has("add"))
+    pathname === "/plan" ||
+    (pathname === "/films" && query.get("service") === channel && (query.has("add") || query.has("tier")))
       ? planQuery(readPlan(query))
       : "";
-  const filmSearch =
-    channel === "weddings"
-      ? ""
-      : brief || (channel === "funerals" || pathname === routes.funerals ? "?service=funerals" : "");
+  const filmService =
+    channel ??
+    services.find((s) => pathname === routes[s] || pathname === "/contact/" + s) ??
+    (pathname === "/pricing" || pathname === "/services/weddings" ? "weddings" : "corporate");
+  const filmSearch = brief || "?service=" + filmService;
   const destination = channel ? "/contact/" + channel + brief : getContactPath(pathname);
   const plannerService = services.find((s) => pathname === "/contact/" + s);
   const plannerPath = plannerService ? "/plan" + (search || "?service=" + plannerService) : "/plan";

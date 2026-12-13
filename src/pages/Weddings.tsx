@@ -1,3 +1,4 @@
+import { FilmOffers } from "@/components/films/FilmOffers";
 import { Helmet } from "react-helmet-async";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -46,12 +47,13 @@ const Weddings = () => {
       </Helmet>
 
       <div className="min-h-screen flex flex-col">
-        <Header />
+        <Header channel="weddings" />
         <main className="flex-1">
           <ServiceIntro service="weddings" headline="Wedding vows," accent="shared live.">
             Bring loved ones to your ceremony with a private viewing link, clear audio and an HD recording to
             keep. Packages start at $850.
           </ServiceIntro>
+          <FilmOffers only="weddings" />
           <WeddingPackages />
           <WeddingPortfolio heading="Watch the celebrations." />
           <WeddingTestimonials heading="Letters from couples." />

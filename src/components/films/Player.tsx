@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Download, Pause, Play, Volume2, VolumeX, X } from "lucide-react";
 import { drawFrame, Reel, seconds, size } from "./frames";
 import keepsake from "@/assets/films/keepsake.m4a";
+import weddingScore from "@/assets/films/dream-story.m4a";
 import pulse from "@/assets/films/pulse.m4a";
 
 type Props = {
@@ -21,7 +22,7 @@ export default function Player({ reel, seek, name }: Props) {
   const [percent, setPercent] = useState<number | null>(null);
   const job = useRef<AbortController | null>(null);
   const [width, height] = size(reel.cut);
-  const score = reel.cut === "keepsake" ? keepsake : pulse;
+  const score = reel.cut === "story" ? weddingScore : reel.cut === "keepsake" ? keepsake : pulse;
   const ready = reel.photos.length > 0;
   const clock = useRef(0);
   const [supported, setSupported] = useState<boolean | null>(null);

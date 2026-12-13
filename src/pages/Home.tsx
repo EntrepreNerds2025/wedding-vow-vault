@@ -161,7 +161,7 @@ const Home = () => {
           <Series />
         </section>
         <div className="home-offers">
-          <FilmOffers only={service === "funerals" ? "funerals" : undefined} />
+          <FilmOffers only={service === "corporate" ? undefined : service} />
         </div>
         <section className="story section">
           <div className="wrap">

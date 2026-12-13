@@ -1,4 +1,4 @@
-export type Cut = "ad" | "opener" | "keepsake";
+export type Cut = "ad" | "opener" | "keepsake" | "story";
 export type Script = { title: string; detail: string; story: string; closing: string };
 export type Photo = HTMLImageElement | HTMLCanvasElement;
 export type Reel = { cut: Cut; photos: Photo[]; script: Script; sample: boolean };
@@ -208,6 +208,92 @@ function album(ctx: Brush, photo: Photo, reel: Reel, shot: number, t: number) {
   caption(ctx, shot === 0 ? script.detail : script.title, x, 582, 515, 78, 29);
 }
 
+// The wedding storyboard uses three panels from one contact sheet. For a personal
+// draft, give the couple's own photographs the entire right side without cropping.
+function wedding(ctx: Brush, photo: Photo, reel: Reel, shot: number, t: number) {
+  const { script, sample } = reel;
+  const gold = "#ffcf98";
+  ctx.fillStyle = "#18121a";
+  ctx.fillRect(0, 0, 1280, 720);
+  if (sample) {
+    const [top, bottom] = [
+      [0, 555],
+      [558, 1147],
+      [1151, 1671],
+    ][shot];
+    const h = (photo.width * 9) / 16;
+    const scale = Math.max(1, h / (bottom - top));
+    const height = h / scale;
+    const y = top + (bottom - top - height) * (shot === 1 ? 0.75 : 0.34);
+    ctx.drawImage(photo, 0, y, photo.width, height, 0, 0, 1280, 720);
+  } else {
+    const scale = Math.min(672 / photo.width, 612 / photo.height);
+    const w = photo.width * scale,
+      h = photo.height * scale;
+    ctx.fillStyle = "#f5e3c6";
+    ctx.fillRect(881 - w / 2 - 6, 360 - h / 2 - 6, w + 12, h + 12);
+    ctx.drawImage(photo, 881 - w / 2, 360 - h / 2, w, h);
+  }
+
+  const shade = ctx.createLinearGradient(0, 0, 760, 0);
+  shade.addColorStop(0, "#0a0815e8");
+  shade.addColorStop(0.56, "#0e0c16a1");
+  shade.addColorStop(1, "#160f1500");
+  ctx.fillStyle = shade;
+  ctx.fillRect(0, 0, 1280, 720);
+
+  // Atmospheric layers move independently of the stills, with rain on the first
+  // frame and a soft pool of light that travels across the skyline and dance floor.
+  if (sample && shot === 0) {
+    ctx.strokeStyle = "#e9f8ff66";
+    for (let i = 1; i < 115; i++) {
+      const depth = (i % 7) / 7;
+      const y = ((i * 97 + t * (260 + depth * 400)) % 780) - 40;
+      const x = (i * 173 + 1280 - 27 * t) % 1280;
+      if (x > 545 && x < 1190 && y < 540) continue;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x - 1, y + 7 + depth * 17);
+      ctx.lineWidth = 0.55 + depth;
+      ctx.stroke();
+    }
+  } else {
+    const x = 815 + Math.sin(0.6 * t) * 132;
+    const glow = ctx.createRadialGradient(x, shot === 1 ? 355 : 77, 0, x, shot === 1 ? 355 : 77, 380);
+    glow.addColorStop(0, "#ffc07b38");
+    glow.addColorStop(1, "#f7bc6d00");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, 1280, 720);
+    for (let i = 0; i < 30; i++) {
+      ctx.beginPath();
+      ctx.fillStyle = "rgba(255,220,160," + (0.13 + 0.12 * Math.sin(t + i)) + ")";
+      ctx.arc((83 * i + 15 * t) % 1280, (157 * i + 720 - 16 * t) % 720, 1 + (i % 5), 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  const x = 286;
+  ctx.fillStyle = gold;
+  label(ctx, ["How we met", "When we knew", "Our wedding"][shot], x, 146);
+  ctx.lineWidth = 1.7;
+  ctx.strokeStyle = gold;
+  for (const side of [-1, 1]) {
+    ctx.beginPath();
+    ctx.arc(x + side * 9, 210, 15, 0, Math.PI * 2 * ease(0.38 + t * 0.62));
+    ctx.stroke();
+  }
+  ctx.fillStyle = "#fff9f1";
+  const first = shot === 0;
+  const words = [script.detail, script.story, script.closing][shot];
+  const rise = 15 * (1 - ease(t / 0.95));
+  caption(ctx, first ? script.title : words, x, 346 + rise, 454, 185, first ? 100 : 72, true);
+  const half = 28 + 44 * ease(t * 0.68);
+  ctx.fillStyle = gold;
+  ctx.fillRect(x - half, 473, half * 2, 1.3);
+  ctx.fillStyle = "#fff4e4";
+  caption(ctx, first ? words : script.title, x, 556 + rise, 428, 114, first ? 36 : 47, !first);
+}
+
 // Playback, scrubbing and downloaded frames share one clock and composition.
 export function drawFrame(ctx: Brush, reel: Reel, elapsed: number) {
   const shot = Math.min(2, Math.floor(elapsed / 4));
@@ -216,15 +302,16 @@ export function drawFrame(ctx: Brush, reel: Reel, elapsed: number) {
   function draw(index: number, t: number) {
     const photo = reel.photos[index % reel.photos.length];
     ctx.save();
-    if (family) album(ctx, photo, reel, index, t);
+    if (reel.cut === "story") wedding(ctx, photo, reel, index, t);
+    else if (family) album(ctx, photo, reel, index, t);
     else stage(ctx, photo, reel, index, t);
     ctx.restore();
   }
-  const duration = family ? 0.85 : 0.38;
+  const duration = family || reel.cut === "story" ? 0.85 : 0.38;
   if (shot && time < duration) {
     draw(shot - 1, time + 4);
     ctx.save();
-    if (family) ctx.globalAlpha = (1 - Math.cos((time / duration) * Math.PI)) / 2;
+    if (family || reel.cut === "story") ctx.globalAlpha = (1 - Math.cos((time / duration) * Math.PI)) / 2;
     else {
       const { width: w, height: h } = ctx.canvas;
       const edge = ease(time / duration) * (w + h * 0.22);

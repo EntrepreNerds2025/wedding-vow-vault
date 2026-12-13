@@ -1,3 +1,5 @@
+import type { Service } from "@/lib/coverage";
+import umbrella from "@/assets/films/umbrella.webp";
 import concert from "@/assets/additional/concerts.webp";
 import speaker from "@/assets/additional/banner.webp";
 import grandma from "@/assets/funeral/grandma-names-we-love-jpg.webp";
@@ -10,8 +12,11 @@ async function load(url: string) {
   return image;
 }
 
-export async function samplePhotos(family: boolean) {
-  const [first, second] = await Promise.all((family ? [grandma, lights] : [concert, speaker]).map(load));
+export async function samplePhotos(service: Service) {
+  if (service === "weddings") return [await load(umbrella)];
+  const [first, second] = await Promise.all(
+    (service === "funerals" ? [grandma, lights] : [concert, speaker]).map(load),
+  );
   return [first, second, first];
 }
 

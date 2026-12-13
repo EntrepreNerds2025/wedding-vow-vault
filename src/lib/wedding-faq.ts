@@ -10,6 +10,11 @@ export const weddingFaqItems = [
       "A recording of your live stream is available within 7-10 business days of your ceremony. If you've purchased a USB you will receive your drive in the mail following your ceremony.",
   },
   {
+    question: "What is Dream Story?",
+    answer:
+      "Dream Story is an optional $550 CAD film for the start of your wedding stream. You tell us how you met, the moment you knew and what you want to say to your guests. We use AI video generation to illustrate the scenes you choose. You both review the film before we play it. Your ceremony recording is separate.",
+  },
+  {
     question: "What platforms do you use?",
     answer:
       "We provide various platforms to support our couple's preferences. We can use Youtube or Zoom. Our Youtube options are the most popular option for our couples. This platform allows guests to be free from distractions so they can sit back, relax and enjoy the beautiful ceremony.",

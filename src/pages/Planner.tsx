@@ -59,7 +59,7 @@ export default function Planner() {
   const plan = readPlan(params);
   const { service, items } = plan;
   const { selected, total, base, tier, scope, note, quoted, estimate } = summarize(plan);
-  const feature = service !== "weddings" ? filmExtras[service] : null;
+  const feature = filmExtras[service];
   const search = planQuery(plan);
   const url = useHref("/plan" + search);
   const [share, setShare] = useState("");
@@ -197,17 +197,15 @@ export default function Planner() {
                     {x.title}
                     <small>{x.note}</small>
                   </span>
-                  {x.price !== undefined ? <b>+{money(x.price)}</b> : feature?.id === x.id && <b>By quote</b>}
+                  {x.price !== undefined ? <b>+{money(x.price)}</b> : feature.id === x.id && <b>By quote</b>}
                 </button>
               ))}
             </fieldset>
-            {feature && (
-              <p style={{ marginBottom: 20 }}>
-                <Link className="quiet" to={"/films" + search}>
-                  Preview the {feature.title} <ArrowUpRight size={16} />
-                </Link>
-              </p>
-            )}
+            <p style={{ marginBottom: 20 }}>
+              <Link className="quiet" to={"/films" + search}>
+                Preview {feature.title} <ArrowUpRight size={16} />
+              </Link>
+            </p>
             {service === "corporate" && (
               <p style={{ marginBottom: 20 }}>
                 <Link className="quiet" to={"/event-revenue" + search}>

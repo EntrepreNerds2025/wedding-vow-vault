@@ -1,6 +1,6 @@
 .film-offers {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
   margin-top: clamp(45px, 6vw, 104px);
 }
@@ -67,14 +67,53 @@
   }
 }
 @media (max-width: 760px) {
-  .film-offers {
-    grid-template-columns: 1fr;
-  }
   .film-offer:only-child img {
     width: 100%;
     mask-image: none;
   }
   .film-offer:only-child:after {
     background: linear-gradient(#060f20c9, #060f207d 25%, #06101ff5);
+  }
+}
+/* The top panel of the contact sheet is the poster. */
+.film-offer.film-weddings img {
+  object-position: center top;
+  aspect-ratio: 941/550;
+  height: auto;
+  mask-image: linear-gradient(black 65%, transparent);
+}
+@media (min-width: 761px) {
+  .film-offer.film-weddings:only-child img {
+    mask-image: linear-gradient(90deg, transparent, black 35%), linear-gradient(black 76%, transparent);
+    mask-composite: intersect;
+  }
+}
+.film-offer:not(:only-child) {
+  padding: clamp(22px, 2.3vw, 42px);
+  gap: clamp(105px, 9vw, 165px);
+}
+.film-offer:not(:only-child) h2.display {
+  font-size: clamp(32px, 2.65vw, 50px);
+}
+.film-offer:not(:only-child):after {
+  background: linear-gradient(#020c1ed9, transparent 24%, #040e20df 49%, #06101f 68%);
+}
+@media (max-width: 1050px) {
+  .film-offers {
+    grid-template-columns: 1fr;
+  }
+  .film-offer:not(:only-child) {
+    gap: 68px;
+  }
+  .film-offer:not(:only-child):after {
+    background:
+      linear-gradient(90deg, #06101fec, transparent),
+      linear-gradient(#06101f70, #06101f38 24%, #06101fac 51%, #06101fee 80%);
+  }
+}
+@media (max-width: 570px) {
+  .film-offer.film-weddings:after,
+  .film-offer.film-weddings:not(:only-child):after {
+    background: linear-gradient(#040b1daa, transparent 25%, #06101fec 50%, #06101f 66%);
   }
 }

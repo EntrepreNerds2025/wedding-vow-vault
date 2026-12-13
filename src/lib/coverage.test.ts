@@ -77,9 +77,29 @@ describe("film add-ons", () => {
     expect(summarize(simpler).estimate).toBe("$1,700 CAD");
     expect(checklist(simpler).join(" ")).not.toContain("who may receive a copy");
   });
-  it("leaves wedding plans unchanged", () => {
+  it("keeps the original wedding price and ignores other film types", () => {
     const p = read("service=weddings&add=story&add=trailer&add=remembrance");
     expect(p.items).toEqual(["story"]);
     expect(summarize(p).total).toBe(1400);
+    expect(summarize(p).quoted).toEqual([]);
+  });
+  it("charges once for the couple’s story and preserves package choices when shared", () => {
+    const p = read(
+      "service=weddings&tier=Silver&add=story&add=reception&add=story&title=Private&detail=Private",
+    );
+    const quoted = summarize(p);
+    expect(quoted.total).toBe(2550);
+    expect(quoted.summary.match(/Dream Story/g)).toHaveLength(1);
+    expect(checklist(p).join(" ")).toContain("before the ceremony");
+    expect(planQuery(p)).not.toContain("Private");
+    expect(read(planQuery(p))).toEqual(p);
+  });
+  it.each([
+    "service=weddings&add=story",
+    "service=funerals&add=remembrance",
+    "service=corporate&add=trailer",
+  ])("includes AI approval only for a selected film in %s", (query) => {
+    expect(checklist(read(query)).join(" ")).toContain("AI video generation");
+    expect(checklist(read(query.split("&")[0])).join(" ")).not.toContain("AI video generation");
   });
 });
