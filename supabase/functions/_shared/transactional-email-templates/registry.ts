@@ -1,3 +1,4 @@
+import { template as receipt } from './inquiry-receipt.tsx'
 import { template as contactInquiry } from './contact-inquiry.tsx'
 import type { ComponentType } from 'npm:react@18.3.1'
 
@@ -20,6 +21,7 @@ export interface TemplateEntry {
  */
 export const TEMPLATES: Record<string, TemplateEntry> = {
   'contact-inquiry': contactInquiry,
+  'inquiry-receipt': receipt,
   // Add templates here as they are created, e.g.:
   // 'welcome': welcomeTemplate,
 }

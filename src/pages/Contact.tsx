@@ -190,7 +190,7 @@ function FuneralForm({ inquiryType }: { inquiryType: "funeral" | "other" }) {
       const description = inquiryType === "funeral"
         ? "We'll be in touch soon to help honour your loved one."
         : "We'll be in touch soon about your project.";
-      toast({ title: "Inquiry sent!", description });
+      toast({ title: "Inquiry received.", description });
       reset();
     } catch (e: any) {
       toast({ title: "Something went wrong", description: e.message, variant: "destructive" });
@@ -509,7 +509,7 @@ function WeddingForm() {
         last_name: data.groom_name,
       };
       await submitContactInquiry("wedding", payload);
-      toast({ title: "Inquiry sent!", description: "We'll be in touch soon about your big day!" });
+      toast({ title: "Inquiry received.", description: "We'll be in touch soon about your big day!" });
       reset();
     } catch (e: any) {
       toast({ title: "Something went wrong", description: e.message, variant: "destructive" });

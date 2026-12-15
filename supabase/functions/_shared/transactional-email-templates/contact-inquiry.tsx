@@ -30,7 +30,6 @@ export const template = {
   component: Email,
   subject: (d: Record<string, any>) => `New ${d.inquiryType ?? 'Contact'} Inquiry${d.name ? ` – ${d.name}` : ''}`,
   displayName: 'Contact inquiry (to Dream Streams)',
-  to: 'info@dreamstreams.ca',
   previewData: {
     inquiryType: 'Funeral',
     name: 'Jane Doe',
