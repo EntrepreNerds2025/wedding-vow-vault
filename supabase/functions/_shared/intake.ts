@@ -2,7 +2,9 @@ import { createClient } from "npm:@supabase/supabase-js@2.95.3";
 import { corsHeaders } from "npm:@supabase/supabase-js@2.95.3/cors";
 import { syncToNerdSync } from "./nerdsync.ts";
 import { deliver } from "./inquiry-email.ts";
+import { independentConfig, inquiryProvider, mailbox } from "./independent-mail.ts";
 export interface Inquiry {
+  transport?: "resend";
   kind: string;
   name: string;
   email: string;
@@ -34,8 +36,9 @@ export async function drain(id: string | null) {
     try {
       if (j.job !== "crm" && env("INQUIRY_MAIL_ENABLED") !== "true") throw Error("email_config");
       if (j.job === "crm") {
+        const { transport: _transport, ...inquiry } = j.body;
         await syncToNerdSync(env("NERDSYNC_URL"), "dreamstreams", env("NERDSYNC_SECRET"), {
-          ...j.body,
+          ...inquiry,
           id: j.id,
           ref: j.id,
           at: j.created_at,
@@ -44,7 +47,7 @@ export async function drain(id: string | null) {
     } catch (err) {
       const msg = err instanceof Error ? err.message : "";
       failure =
-        /^(suppressed|email_config|integration_config|crm_\d{3}|mail_\d{3}|missing_receipt)$/.test(msg)
+        /^(suppressed|mail_review|email_config|integration_config|crm_\d{3}|mail_\d{3}|missing_receipt)$/.test(msg)
           ? msg
           : "delivery_unconfirmed";
       console.error("inquiry pending", j.id, j.job, failure);
@@ -75,6 +78,17 @@ export function intake(parse: (body: Record<string, unknown>) => Inquiry) {
       !req.headers.get("content-type")?.startsWith("application/json") ||
       Number(req.headers.get("content-length")) > 40000
     ) return json({ error: "Invalid request" }, 400);
+    let independent: boolean;
+    try {
+      independent = inquiryProvider(env) === "resend";
+      if (independent) {
+        const { origin } = independentConfig(env);
+        if ((env("INQUIRY_WORKER_KEY") || "").length < 32) throw Error();
+        if (req.headers.get("origin") !== origin) return json({ error: "Origin rejected" }, 403);
+      }
+    } catch {
+      return json({ error: "Inquiry service unavailable" }, 503);
+    }
     let id: string, body: Inquiry;
     try {
       const stream = req.body?.getReader();
@@ -92,12 +106,17 @@ export function intake(parse: (body: Record<string, unknown>) => Inquiry) {
         used += value.length;
       }
       const raw = JSON.parse(new TextDecoder().decode(bytes.subarray(0, used)));
+      if (independent ? raw.transport !== "resend" || !raw.request_id : raw.transport !== undefined) throw Error();
       id = raw.request_id ?? crypto.randomUUID();
       if (
         typeof id !== "string" || !/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(id) ||
         raw.company_fax
       ) throw Error();
       body = parse(raw);
+      if (independent) {
+        if (!mailbox(body.email)) throw Error();
+        body.transport = "resend";
+      }
       if (
         !body.name || body.name.length > 260 || body.email.length > 254 ||
         !/^[^\s,;@<>]+@[^\s,;@<>]+\.[^\s,;@<>]+$/.test(body.email) ||

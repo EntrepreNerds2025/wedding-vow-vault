@@ -2,6 +2,12 @@
 
 This branch changes contact forms only. It does not deploy or migrate records. Apply to a staging project first. Keep existing bookings, customer emails, live CRM routing and production data unchanged until approved.
 
+## Independent inquiry route under review
+
+The current production route stays unchanged. [Independent inquiry setup and DNS checks](INDEPENDENT-INQUIRIES.md) covers the proposed separate Supabase project and Resend sender. Do not combine these directions with the legacy Lovable setup below.
+
+## Existing Lovable branch procedure
+
 1. Review and apply the dated durable_inquiries migration to this site. The browser receives a matching receipt only after the site record and three delivery jobs commit together. Legacy callers may omit the UUID during release, so change the function before the frontend. Update the matching redesigned site helper too if a newer design ships.
 2. Configure server-only NERDSYNC_URL (the matching NerdSync /functions/v1/portfolio-intake endpoint) and NERDSYNC_SECRET (unique to this site, matching PORTFOLIO_SECRET_DREAMSTREAMS). The route is dreamstreams. Keep the built-in SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY inside the functions runtime.
 3. Configure INQUIRY_WORKER_KEY with an independent high-entropy value, at least 32 characters. Use the site project's Vault to create inquiry_worker_key with the same value and inquiry_worker_url pointing only to this project's /functions/v1/inquiry-retry. Enable pg_net and pg_cron if available. Review ops/schedule-inquiry-retries.sql before installing the two-minute job. If unavailable use an existing private scheduler with the same POST and bearer key. Never expose these keys to clients.

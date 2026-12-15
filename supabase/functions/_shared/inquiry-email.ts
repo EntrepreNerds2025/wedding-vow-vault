@@ -1,6 +1,12 @@
-import { sendTemplateEmail } from "./transactional-email-templates/send-email.ts";
+import { inquiryProvider, sendIndependent } from "./independent-mail.ts";
 import type { Job } from "./intake.ts";
-export async function deliver({ id, job, body: b }: Job) {
+export async function deliver(item: Job) {
+  const env = (k: string) => Deno.env.get(k);
+  const provider = inquiryProvider(env);
+  if ((item.body.transport ?? "lovable") !== provider) throw Error("mail_review");
+  if (provider === "resend") return await sendIndependent(item, env);
+  const { sendTemplateEmail } = await import("./transactional-email-templates/send-email.ts");
+  const { id, job, body: b } = item;
   const owner = Deno.env.get("INQUIRY_OWNER_EMAIL") || "rovonnrussell@gmail.com";
   const internal = job === "owner";
   const type = ({
