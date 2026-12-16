@@ -2,7 +2,7 @@ import { clearReceipt, inquiryReceipt } from "./inquiry-receipt";
 export const CONTACT_SEND_ERROR =
   "We couldn't confirm your inquiry. Your details are still here. Please try again, call 647-832-9775, or email info@dreamstreams.ca.";
 
-async function submit(body: Record<string, unknown>) {
+async function submit(body: Record<string, unknown>, challenge?: string) {
   const route = import.meta.env.VITE_INQUIRY_ROUTE ?? "lovable";
   if (route === "lovable") {
     const { supabase } = await import("@/integrations/supabase/client");
@@ -15,7 +15,7 @@ async function submit(body: Record<string, unknown>) {
     return { data, error, legacy: false };
   }
   const target = import.meta.env.VITE_INQUIRY_SUPABASE_URL;
-  if (route !== "independent" || !/^https:\/\/[a-z0-9]{20}\.supabase\.co$/.test(target) ||
+  if (route !== "independent" || !challenge?.trim() || !/^https:\/\/[a-z0-9]{20}\.supabase\.co$/.test(target) ||
       target === import.meta.env.VITE_SUPABASE_URL) throw Error("Invalid inquiry configuration");
   // Public function with verify_jwt=false. Never attach the old session or a service key.
   const controller = new AbortController();
@@ -24,7 +24,7 @@ async function submit(body: Record<string, unknown>) {
     const response = await fetch(target + "/functions/v1/submit-contact-inquiry", {
       method: "POST", credentials: "omit", redirect: "error", signal: controller.signal,
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ ...body, transport: "resend" }),
+      body: JSON.stringify({ ...body, transport: "resend", challenge }),
     });
     if (response.status !== 202) throw Error("Inquiry unavailable");
     return { data: await response.json(), error: null, legacy: false };
@@ -33,12 +33,13 @@ async function submit(body: Record<string, unknown>) {
   }
 }
 
-export async function submitContactInquiry(inquiryType: string, data: Record<string, unknown>) {
+export async function submitContactInquiry(inquiryType: string, data: Record<string, unknown>, challenge?: string) {
   try {
     if (data.company_fax) throw new Error(CONTACT_SEND_ERROR);
     const body = { ...data, inquiry_type: inquiryType };
     const request_id = await inquiryReceipt(body);
-    const { data: result, error, legacy } = await submit({ ...body, request_id });
+    // A fresh single-use proof must not change the idempotency key on a retry.
+    const { data: result, error, legacy } = await submit({ ...body, request_id }, challenge);
     if (legacy) {
       clearReceipt();
       return result;

@@ -6,6 +6,8 @@ const origin = "https://dreamstreams.ca";
 const testId = "b8415d27-9132-47b4-a389-31d2378fd209";
 const mode = Deno.env.get("INQUIRY_MODE");
 const testing = mode === "test";
+// In this mode serve() requires worker authorization and replaces the whole request.
+const privateFixture = testing;
 const digest = Deno.env.get("INQUIRY_WORKER_SHA256") ?? "";
 const settings: Record<string, string> = {
   INQUIRY_PROVIDER: "resend",

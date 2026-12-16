@@ -18,6 +18,8 @@ export type Job = {
   created_at: string;
 };
 const env = (k: string) => Deno.env.get(k);
+// Only the isolated dashboard wrapper supplies a private, authenticated fixture.
+const privateFixture = false;
 const db = createClient(env("SUPABASE_URL")!, env("SUPABASE_SERVICE_ROLE_KEY")!, {
   auth: { persistSession: false },
 });
@@ -80,18 +82,23 @@ export function intake(parse: (body: Record<string, unknown>) => Inquiry) {
       !req.headers.get("content-type")?.startsWith("application/json") ||
       Number(req.headers.get("content-length")) > 40000
     ) return json({ error: "Invalid request" }, 400);
-    let independent: boolean;
+    let independent: boolean, expectedHost = "", challengeSecret = "";
     try {
       independent = inquiryProvider(env) === "resend";
       if (independent) {
         const { origin } = independentConfig(env);
         if ((env("INQUIRY_WORKER_KEY") || "").length < 32) throw Error();
         if (req.headers.get("origin") !== origin) return json({ error: "Origin rejected" }, 403);
+        if (!privateFixture) {
+          expectedHost = new URL(origin).hostname;
+          challengeSecret = env("INQUIRY_TURNSTILE_SECRET")?.trim() ?? "";
+          if (!challengeSecret) throw Error();
+        }
       }
     } catch {
       return json({ error: "Inquiry service unavailable" }, 503);
     }
-    let id: string, body: Inquiry;
+    let id: string, body: Inquiry, challenge: unknown;
     try {
       const stream = req.body?.getReader();
       if (!stream) throw Error();
@@ -114,6 +121,8 @@ export function intake(parse: (body: Record<string, unknown>) => Inquiry) {
         typeof id !== "string" || !/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(id) ||
         raw.company_fax
       ) throw Error();
+      challenge = raw.challenge;
+      delete raw.challenge;
       body = parse(raw);
       if (independent) {
         if (!mailbox(body.email)) throw Error();
@@ -126,6 +135,24 @@ export function intake(parse: (body: Record<string, unknown>) => Inquiry) {
       ) throw Error();
     } catch {
       return json({ error: "Please check required fields." }, 400);
+    }
+    if (independent && !privateFixture) {
+      if (typeof challenge !== "string" || !challenge.trim() || challenge.length > 2048) {
+        return json({ error: "Please repeat the spam check." }, 400);
+      }
+      try {
+        const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+          method: "POST", redirect: "error", signal: AbortSignal.timeout(6000),
+          body: new URLSearchParams({ secret: challengeSecret, response: challenge }),
+        });
+        if (!response.ok) throw Error();
+        const proof = await response.json();
+        if (proof?.success !== true || proof?.hostname !== expectedHost || proof?.action !== "dreamstreams_inquiry") {
+          return json({ error: "Please repeat the spam check." }, 403);
+        }
+      } catch {
+        return json({ error: "Spam check unavailable." }, 503);
+      }
     }
     try {
       const ip = req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for")?.split(",")[0] ||

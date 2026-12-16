@@ -30,16 +30,32 @@ import { format } from "date-fns";
 import { CalendarIcon, Mail, Phone } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { submitContactInquiry } from "@/lib/contact-inquiry";
+import { useInquiryCheck } from "@/lib/use-inquiry-check";
 
-function InquiryFallback() {
+function InquiryFallback({ blocked = false }: { blocked?: boolean } = {}) {
   return (
     <div role="alert" className="space-y-2 rounded-lg border border-border p-4 font-body">
-      <p className="font-semibold">We couldn’t confirm your inquiry.</p>
+      <p className="font-semibold">{blocked ? "The spam check is unavailable." : "We couldn’t confirm your inquiry."}</p>
       <p>Your details are still here. Try again, or reach us directly.</p>
       <div className="flex flex-wrap gap-x-5 gap-y-2">
         <a href="mailto:info@dreamstreams.ca" className="underline underline-offset-4">info@dreamstreams.ca</a>
         <a href="tel:+16478329775" className="underline underline-offset-4">647-832-9775</a>
       </div>
+    </div>
+  );
+}
+
+function InquiryCheck({ check }: { check: ReturnType<typeof useInquiryCheck> }) {
+  if (!check.enabled) return null;
+  return (
+    <div className="space-y-2">
+      <div ref={check.ref} />
+      {check.failed && (
+        <>
+          <InquiryFallback blocked />
+          {check.canRetry && <button type="button" className="underline" onClick={check.reset}>Retry spam check</button>}
+        </>
+      )}
     </div>
   );
 }
@@ -188,6 +204,7 @@ const contactMetadata: Record<ServiceType, { title: string; description: string 
 function FuneralForm({ inquiryType }: { inquiryType: "funeral" | "other" }) {
   const { toast } = useToast();
   const [submitting, setSubmitting] = useState(false);
+  const check = useInquiryCheck();
   const { register, handleSubmit, control, reset, setError, formState: { errors } } = useForm<FuneralFormData>({
     resolver: zodResolver(funeralSchema),
     defaultValues: { start_time: "" },
@@ -202,7 +219,7 @@ function FuneralForm({ inquiryType }: { inquiryType: "funeral" | "other" }) {
         first_name: nameParts[0],
         last_name: nameParts.slice(1).join(" ") || nameParts[0],
       };
-      await submitContactInquiry(inquiryType, payload);
+      await submitContactInquiry(inquiryType, payload, check.token);
       const description = inquiryType === "funeral"
         ? "We'll be in touch soon to help honour your loved one."
         : "We'll be in touch soon about your project.";
@@ -211,6 +228,7 @@ function FuneralForm({ inquiryType }: { inquiryType: "funeral" | "other" }) {
     } catch {
       setError("root.submission", { type: "unconfirmed" });
     } finally {
+      check.reset();
       setSubmitting(false);
     }
   };
@@ -314,10 +332,11 @@ function FuneralForm({ inquiryType }: { inquiryType: "funeral" | "other" }) {
         <Textarea {...register("message")} placeholder="Share any details..." className={`${inputClass} min-h-[100px]`} />
       </div>
       <input type="text" {...register("company_fax")} autoComplete="off" tabIndex={-1} aria-hidden="true" className="hidden" />
-      {errors.root?.submission && <InquiryFallback />}
+      <InquiryCheck check={check} />
+      {!check.failed && errors.root?.submission && <InquiryFallback />}
       <Button
         type="submit"
-        disabled={submitting}
+        disabled={submitting || (check.enabled && !check.token)}
         className="bg-accent hover:bg-accent/90 text-accent-foreground font-body px-10"
       >
         {submitting ? "Sending..." : "Submit"}
@@ -330,6 +349,7 @@ function FuneralForm({ inquiryType }: { inquiryType: "funeral" | "other" }) {
 function CorporateForm() {
   const { toast } = useToast();
   const [submitting, setSubmitting] = useState(false);
+  const check = useInquiryCheck();
   const { register, handleSubmit, control, reset, setError, formState: { errors }, watch, setValue } = useForm<CorporateFormData>({
     resolver: zodResolver(corporateSchema),
     defaultValues: { needs: [], start_time: "" },
@@ -349,13 +369,14 @@ function CorporateForm() {
         first_name: nameParts[0],
         last_name: nameParts.slice(1).join(" ") || nameParts[0],
       };
-      await submitContactInquiry("corporate", payload);
+      await submitContactInquiry("corporate", payload, check.token);
       // TODO(Rovonn): confirm the reply window before launch, e.g. "within 2 business days".
       toast({ title: "Thank you.", description: "We will reply soon with next steps." });
       reset();
     } catch {
       setError("root.submission", { type: "unconfirmed" });
     } finally {
+      check.reset();
       setSubmitting(false);
     }
   };
@@ -483,10 +504,11 @@ function CorporateForm() {
       </div>
 
       <input type="text" {...register("company_fax")} autoComplete="off" tabIndex={-1} aria-hidden="true" className="hidden" />
-      {errors.root?.submission && <InquiryFallback />}
+      <InquiryCheck check={check} />
+      {!check.failed && errors.root?.submission && <InquiryFallback />}
       <Button
         type="submit"
-        disabled={submitting}
+        disabled={submitting || (check.enabled && !check.token)}
         className="bg-accent hover:bg-accent/90 text-accent-foreground font-body px-10"
       >
         {submitting ? "Sending..." : "Request a quote"}
@@ -499,6 +521,7 @@ function CorporateForm() {
 function WeddingForm() {
   const { toast } = useToast();
   const [submitting, setSubmitting] = useState(false);
+  const check = useInquiryCheck();
   const { register, handleSubmit, control, reset, setError, formState: { errors }, watch, setValue } = useForm<WeddingFormData>({
     resolver: zodResolver(weddingSchema),
     defaultValues: { add_ons: [], ceremony_time: "" },
@@ -527,12 +550,13 @@ function WeddingForm() {
         first_name: data.bride_name,
         last_name: data.groom_name,
       };
-      await submitContactInquiry("wedding", payload);
+      await submitContactInquiry("wedding", payload, check.token);
       toast({ title: "Inquiry received.", description: "We'll be in touch soon about your big day!" });
       reset();
     } catch {
       setError("root.submission", { type: "unconfirmed" });
     } finally {
+      check.reset();
       setSubmitting(false);
     }
   };
@@ -701,10 +725,11 @@ function WeddingForm() {
       </div>
 
       <input type="text" {...register("company_fax")} autoComplete="off" tabIndex={-1} aria-hidden="true" className="hidden" />
-      {errors.root?.submission && <InquiryFallback />}
+      <InquiryCheck check={check} />
+      {!check.failed && errors.root?.submission && <InquiryFallback />}
       <Button
         type="submit"
-        disabled={submitting}
+        disabled={submitting || (check.enabled && !check.token)}
         className="bg-accent hover:bg-accent/90 text-accent-foreground font-body px-10"
       >
         {submitting ? "Sending..." : "Submit"}

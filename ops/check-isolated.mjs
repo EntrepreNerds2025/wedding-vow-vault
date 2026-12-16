@@ -97,6 +97,20 @@ test("staged builds reject anonymous calls, restrict both messages, recover once
   env.INQUIRY_MODE = "live";
   const locked = await load("submit-contact-inquiry", "locked");
   assert.equal((await locked(auth())).status, 503);
+  env.INQUIRY_ROUTE_APPROVED = "true";
+  env.INQUIRY_MAIL_ENABLED = "true";
+  const live = await load("submit-contact-inquiry", "live");
+  const publicRequest = () => new Request("https://isolated.example.test", {
+    method: "POST", headers: { origin: "https://dreamstreams.ca", "content-type": "application/json" },
+    body: JSON.stringify({
+      privateFixture: true, transport: "resend", request_id: crypto.randomUUID(), inquiry_type: "corporate",
+      full_name: "Example", organization: "Demo", email: "mock@example.test", phone: "4165550142",
+      start_time: "10:00 AM", message: "Fictional",
+    }),
+  });
+  assert.equal((await live(publicRequest())).status, 503);
+  env.INQUIRY_TURNSTILE_SECRET = "mock-check";
+  assert.equal((await live(publicRequest())).status, 400);
   assert.equal(calls.length, 3);
   assert.deepEqual(unhandled, []);
 });

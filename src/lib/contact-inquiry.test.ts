@@ -107,9 +107,18 @@ describe("isolated inquiry routing", () => {
     vi.stubEnv("VITE_INQUIRY_ROUTE", "independent");
     vi.stubEnv("VITE_INQUIRY_SUPABASE_URL", target);
   });
+  it("requires a spam check before contacting either backend", async () => {
+    const send = vi.fn();
+    vi.stubGlobal("fetch", send);
+    await expect(submitContactInquiry("corporate", {})).rejects.toThrow(CONTACT_SEND_ERROR);
+    await expect(submitContactInquiry("corporate", {}, "  ")).rejects.toThrow(CONTACT_SEND_ERROR);
+    expect(invoke).not.toHaveBeenCalled();
+    expect(send).not.toHaveBeenCalled();
+  });
+
   it("never accepts the legacy success shape from the independent function", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ success: true }, { status: 202 })));
-    await expect(submitContactInquiry("corporate", {})).rejects.toThrow(CONTACT_SEND_ERROR);
+    await expect(submitContactInquiry("corporate", {}, "mock")).rejects.toThrow(CONTACT_SEND_ERROR);
     expect(invoke).not.toHaveBeenCalled();
   });
 
@@ -118,26 +127,28 @@ describe("isolated inquiry routing", () => {
     const send = vi.fn().mockRejectedValueOnce(new Error("timeout")).mockImplementation(async (_, init) =>
       Response.json({ success: true, saved: true, receipt: JSON.parse(init.body).request_id }, { status: 202 }));
     vi.stubGlobal("fetch", send);
-    await expect(submitContactInquiry("other", payload)).rejects.toThrow(CONTACT_SEND_ERROR);
-    await submitContactInquiry("other", payload);
+    await expect(submitContactInquiry("other", payload, "first")).rejects.toThrow(CONTACT_SEND_ERROR);
+    await submitContactInquiry("other", payload, "fresh");
     expect(invoke).not.toHaveBeenCalled();
     expect(send).toHaveBeenCalledTimes(2);
     const [url, init] = send.mock.calls[0];
     expect(url).toBe(target + "/functions/v1/submit-contact-inquiry");
     expect(init.credentials).toBe("omit");
     expect(init.headers).toEqual({ "content-type": "application/json" });
-    expect(init.body).toBe(send.mock.calls[1][1].body);
-    expect(JSON.parse(init.body).transport).toBe("resend");
+    const first = JSON.parse(init.body);
+    expect(first.challenge).toBe("first");
+    expect(first.transport).toBe("resend");
+    expect(JSON.parse(send.mock.calls[1][1].body)).toEqual({ ...first, challenge: "fresh" });
   });
 
   it("never falls back on a malformed target, original target or invalid receipt", async () => {
     const send = vi.fn().mockResolvedValue(Response.json({ success: true, saved: true, receipt: "wrong" }, { status: 202 }));
     vi.stubGlobal("fetch", send);
-    await expect(submitContactInquiry("other", {})).rejects.toThrow(CONTACT_SEND_ERROR);
+    await expect(submitContactInquiry("other", {}, "mock")).rejects.toThrow(CONTACT_SEND_ERROR);
     vi.stubEnv("VITE_SUPABASE_URL", target);
-    await expect(submitContactInquiry("other", {})).rejects.toThrow(CONTACT_SEND_ERROR);
+    await expect(submitContactInquiry("other", {}, "mock")).rejects.toThrow(CONTACT_SEND_ERROR);
     vi.stubEnv("VITE_INQUIRY_SUPABASE_URL", "https://unexpected.test");
-    await expect(submitContactInquiry("other", {})).rejects.toThrow(CONTACT_SEND_ERROR);
+    await expect(submitContactInquiry("other", {}, "mock")).rejects.toThrow(CONTACT_SEND_ERROR);
     expect(send).toHaveBeenCalledTimes(1);
     expect(invoke).not.toHaveBeenCalled();
   });

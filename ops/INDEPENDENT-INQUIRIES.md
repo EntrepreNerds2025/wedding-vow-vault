@@ -1,6 +1,16 @@
 # Dream Streams inquiry handoff
 
-December 15, 2026 (Toronto). The live site still uses Lovable. The draft is off. No remote database change, deployment or provider credential is included.
+December 16, 2026 (Toronto). The public site still uses Lovable. The independent route is off. The new public spam check in this branch has only been exercised with mocks.
+
+The private Supabase delivery test used a restricted fictional fixture and a separate controlled visitor inbox. Both the studio alert and the visitor receipt arrived in the intended inboxes. Both had passing SPF, DKIM and DMARC and the intended Reply-To. No replies were sent. Test mode was disabled and the original restricted handler restored. This test did not use the public website or a real visitor challenge. Use the direct studio email while the public form remains unreliable.
+
+## Spam check for the independent route
+
+After approval, use a dedicated Cloudflare Turnstile widget for the canonical site. Set only the public site key in `VITE_INQUIRY_TURNSTILE_SITE_KEY`. Keep `INQUIRY_TURNSTILE_SECRET` in the dedicated Supabase function secrets. Both are required for a working public form. Keep the release flags off during setup. Confirm that www redirects to the canonical origin before launch.
+
+The browser loads the widget only for the independent route. The public handler checks the exact origin, then verifies the challenge, hostname and `dreamstreams_inquiry` action before saving. Never store or log a proof. On failure, retain input and offer direct contact. A retry uses a fresh proof and keeps the original request ID for unchanged fields. Only the Dashboard's authenticated fixed test fixture skips the interactive check. Request fields cannot enable test mode.
+
+Before release verify a real challenge, expired and replayed challenges, blocked scripts, the contact fallback and both mailbox directions with approved test mailboxes. Check the privacy notice and content security policy for the Cloudflare widget. Keep the rate limits and honeypot in place.
 
 ## Incident and sending domain
 
@@ -14,7 +24,7 @@ Resend showed Verified and Ready for `inquiries.dreamstreams.ca` after publishin
 | CNAME | rsend.inquiries | rsend.forge.rmta.net |
 | CNAME | send.inquiries | send.forge.rmta.net |
 
-Use the existing monitored `info@dreamstreams.ca` for owner notifications and as the Reply-To on visitor confirmations. The proposed sender is `hello@inquiries.dreamstreams.ca`. Domain verification does not establish inbox delivery. Verify delivery, spam folder placement and both reply directions with approved controlled test addresses before switching any form. The shared Resend Free account showed 0/100 daily, 0/3,000 monthly and 3/3 domains during the review. Recheck spending settings and usage before enabling.
+Use the monitored `info@dreamstreams.ca` for owner notifications and as the Reply-To on visitor confirmations. The tested sender is `hello@inquiries.dreamstreams.ca`. Recheck delivery, spam folder placement, both reply directions, shared Resend usage and spending controls before enabling.
 
 ## DNS observations after the registrar reset
 

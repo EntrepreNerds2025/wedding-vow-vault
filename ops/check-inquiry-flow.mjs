@@ -4,6 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 
 const settings = {
+  INQUIRY_TURNSTILE_SECRET: "mock-check",
   INQUIRY_PROVIDER: "resend", INQUIRY_MAIL_ENABLED: "true", INQUIRY_ROUTE_APPROVED: "true",
   INQUIRY_RESEND_FROM: "sample@inquiries.dreamstreams.ca", INQUIRY_FORM_ORIGIN: "https://preview.example.test",
   INQUIRY_OWNER_EMAIL: "owner@example.test", INQUIRY_REPLY_TO: "replies@example.test",
@@ -47,6 +48,18 @@ registerHooks({
   },
 });
 globalThis.fetch = async (url, options) => {
+  if (url === "https://challenges.cloudflare.com/turnstile/v0/siteverify") {
+    assert.equal(options.method, "POST");
+    assert.equal(options.body.get("secret"), "mock-check");
+    const token = options.body.get("response");
+    if (token === "timeout") throw Error("mock timeout");
+    if (token === "offline") return Response.json({}, { status: 503 });
+    return Response.json({
+      success: token !== "invalid",
+      hostname: token === "foreign" ? "other.test" : "preview.example.test",
+      action: token === "wrong-action" ? "other" : "dreamstreams_inquiry",
+    });
+  }
   if (url !== "https://api.resend.com/emails") {
     unexpected.push(url);
     throw Error("Unexpected request");
@@ -59,6 +72,7 @@ globalThis.fetch = async (url, options) => {
 await import("../supabase/functions/submit-contact-inquiry/index.ts");
 const { retry } = await import("../supabase/functions/_shared/intake.ts");
 const sample = {
+  challenge: "fictional-first-proof",
   transport: "resend", request_id: crypto.randomUUID(), inquiry_type: "wedding",
   bride_name: "Example", email: "visitor@example.test", phone: "555-0100", ceremony_time: "TBD", message: "Test",
 };
@@ -75,18 +89,33 @@ test("independent intake, ownership, recovery and durable acknowledgement", asyn
   assert.equal((await post()).status, 503);
   assert.equal(rows.size, 0);
   settings.INQUIRY_ROUTE_APPROVED = "true";
+  settings.INQUIRY_TURNSTILE_SECRET = "";
+  assert.equal((await post()).status, 503);
+  settings.INQUIRY_TURNSTILE_SECRET = "mock-check";
+  for (const challenge of [undefined, " ", {}, "a".repeat(2049)]) {
+    assert.equal((await post({ challenge, privateFixture: true })).status, 400);
+  }
+  for (const challenge of ["foreign", "wrong-action", "invalid"]) {
+    assert.equal((await post({ challenge })).status, 403);
+  }
+  for (const challenge of ["timeout", "offline"]) {
+    assert.equal((await post({ challenge })).status, 503);
+  }
+  assert.equal(rows.size, 0);
+  assert.equal(calls.length, 0);
   const res = await post();
   assert.equal(res.status, 202);
   assert.equal(res.headers.get("access-control-allow-origin"), "*");
   assert.deepEqual(await res.json(), { success: true, saved: true, receipt: sample.request_id });
   assert.equal(rows.size, 1);
+  assert.doesNotMatch(JSON.stringify(rows.get(sample.request_id)), /challenge|fictional-first-proof|mock-check/);
   assert.equal(jobs.find(j => j.job === "owner").failure, "mail_503");
   assert.equal(jobs.find(j => j.job === "receipt").accepted, true);
   assert.deepEqual(jobs.map(j => j.job), ["owner", "receipt"]);
   assert.equal((await cron()).status, 403);
   offline = false;
   assert.equal((await cron("Bearer " + settings.INQUIRY_WORKER_KEY)).status, 200);
-  assert.equal((await post()).status, 202);
+  assert.equal((await post({ challenge: "fresh-proof" })).status, 202);
   assert.equal((await post({ message: "conflict" })).status, 503);
   assert.equal(rows.size, 1);
   assert.equal(calls.length, 3);
