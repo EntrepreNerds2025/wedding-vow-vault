@@ -7,7 +7,7 @@ export async function deliver(item: Job) {
   if (provider === "resend") return await sendIndependent(item, env);
   const { sendTemplateEmail } = await import("./transactional-email-templates/send-email.ts");
   const { id, job, body: b } = item;
-  const owner = Deno.env.get("INQUIRY_OWNER_EMAIL") || "rovonnrussell@gmail.com";
+  const owner = Deno.env.get("INQUIRY_OWNER_EMAIL") || "info@dreamstreams.ca";
   const internal = job === "owner";
   const type = ({
     wedding: "Wedding",

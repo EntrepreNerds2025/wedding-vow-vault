@@ -36,6 +36,8 @@ export async function drain(id: string | null) {
     try {
       if (j.job !== "crm" && env("INQUIRY_MAIL_ENABLED") !== "true") throw Error("email_config");
       if (j.job === "crm") {
+        // Do not process leftover CRM jobs from an earlier draft on the mail-only route.
+        if (j.body.transport === "resend" || inquiryProvider(env) === "resend") throw Error("mail_review");
         const { transport: _transport, ...inquiry } = j.body;
         await syncToNerdSync(env("NERDSYNC_URL"), "dreamstreams", env("NERDSYNC_SECRET"), {
           ...inquiry,

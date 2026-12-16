@@ -11,5 +11,5 @@ select cron.schedule('site-inquiry-retry','*/2 * * * *',$job$
   url:=(select decrypted_secret from vault.decrypted_secrets where name='inquiry_worker_url'),
   headers:=jsonb_build_object('Authorization','Bearer '||(select decrypted_secret from vault.decrypted_secrets where name='inquiry_worker_key')),
   body:='{}'::jsonb,timeout_milliseconds:=30000)
- where exists(select 1 from public.site_inquiry_queue where next_try<=now() and accepted_at is null)
+ where exists(select 1 from public.site_inquiry_queue where next_try<=now() and accepted_at is null and attempts<12)
 $job$);

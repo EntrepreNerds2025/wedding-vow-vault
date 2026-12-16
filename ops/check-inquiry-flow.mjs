@@ -18,7 +18,7 @@ globalThis.mockInboxDatabase = {
       const { p_id: id, p_body: body } = args;
       if (rows.has(id)) return { data: JSON.stringify(rows.get(id)) === JSON.stringify(body) };
       rows.set(id, body);
-      for (const job of ["owner", "receipt", "crm"]) jobs.push({
+      for (const job of ["owner", "receipt"]) jobs.push({
         id, body, job, lease: crypto.randomUUID(), created_at: new Date().toISOString(),
       });
       return { data: true };
@@ -82,7 +82,7 @@ test("independent intake, ownership, recovery and durable acknowledgement", asyn
   assert.equal(rows.size, 1);
   assert.equal(jobs.find(j => j.job === "owner").failure, "mail_503");
   assert.equal(jobs.find(j => j.job === "receipt").accepted, true);
-  assert.equal(jobs.find(j => j.job === "crm").failure, "integration_config");
+  assert.deepEqual(jobs.map(j => j.job), ["owner", "receipt"]);
   assert.equal((await cron()).status, 403);
   offline = false;
   assert.equal((await cron("Bearer " + settings.INQUIRY_WORKER_KEY)).status, 200);
@@ -94,5 +94,16 @@ test("independent intake, ownership, recovery and durable acknowledgement", asyn
   const owner = calls.filter(c => c.message.to[0] === settings.INQUIRY_OWNER_EMAIL);
   assert.deepEqual(owner[0], owner[1]);
   assert.equal(jobs.filter(j => j.accepted).length, 2);
+  assert.deepEqual(unexpected, []);
+});
+
+test("the independent worker refuses an old CRM job even with integration settings", async () => {
+  settings.NERDSYNC_URL = "https://crm.example.test/functions/v1/portfolio-intake";
+  settings.NERDSYNC_SECRET = "mock".repeat(12);
+  const stale = { id: crypto.randomUUID(), job: "crm", body: { transport: "resend" },
+    lease: crypto.randomUUID(), created_at: new Date().toISOString() };
+  jobs.push(stale);
+  assert.equal((await cron("Bearer " + settings.INQUIRY_WORKER_KEY)).status, 200);
+  assert.equal(stale.failure, "mail_review");
   assert.deepEqual(unexpected, []);
 });

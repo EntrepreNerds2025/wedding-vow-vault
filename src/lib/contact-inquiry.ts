@@ -1,12 +1,18 @@
 import { clearReceipt, inquiryReceipt } from "./inquiry-receipt";
 export const CONTACT_SEND_ERROR =
-  "We couldn't send your inquiry. Your details are still here. Please try again, call 647-832-9775, or email info@dreamstreams.ca.";
+  "We couldn't confirm your inquiry. Your details are still here. Please try again, call 647-832-9775, or email info@dreamstreams.ca.";
 
 async function submit(body: Record<string, unknown>) {
   const route = import.meta.env.VITE_INQUIRY_ROUTE ?? "lovable";
   if (route === "lovable") {
     const { supabase } = await import("@/integrations/supabase/client");
-    return supabase.functions.invoke("submit-contact-inquiry", { body });
+    const { data, error } = await supabase.functions.invoke("submit-contact-inquiry", { body });
+    // The existing handler returns only { success: true }. Never infer storage
+    // from it, or accept a partial/mismatched receipt from the upgraded handler.
+    if (!error && data?.success === true && Object.keys(data).length === 1) {
+      return { data: { success: true, saved: false }, error: null, legacy: true };
+    }
+    return { data, error, legacy: false };
   }
   const target = import.meta.env.VITE_INQUIRY_SUPABASE_URL;
   if (route !== "independent" || !/^https:\/\/[a-z0-9]{20}\.supabase\.co$/.test(target) ||
@@ -21,7 +27,7 @@ async function submit(body: Record<string, unknown>) {
       body: JSON.stringify({ ...body, transport: "resend" }),
     });
     if (response.status !== 202) throw Error("Inquiry unavailable");
-    return { data: await response.json(), error: null };
+    return { data: await response.json(), error: null, legacy: false };
   } finally {
     clearTimeout(timer);
   }
@@ -29,9 +35,14 @@ async function submit(body: Record<string, unknown>) {
 
 export async function submitContactInquiry(inquiryType: string, data: Record<string, unknown>) {
   try {
+    if (data.company_fax) throw new Error(CONTACT_SEND_ERROR);
     const body = { ...data, inquiry_type: inquiryType };
     const request_id = await inquiryReceipt(body);
-    const { data: result, error } = await submit({ ...body, request_id });
+    const { data: result, error, legacy } = await submit({ ...body, request_id });
+    if (legacy) {
+      clearReceipt();
+      return result;
+    }
     if (
       !error && !result?.error && result?.success === true && result?.saved === true &&
       result.receipt === request_id

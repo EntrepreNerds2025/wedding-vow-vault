@@ -24,6 +24,6 @@ from public.site_inquiry_queue q join public.site_inquiry_receipts r using(id)
 where accepted_at is null group by 1,2;
 ```
 
-Check worker logs and cron execution. Alert on failure or oldest pending over 10 minutes in existing operations monitoring. Null next_try with no accepted_at requires investigation. Automatic backoff is capped at 12 attempts. Do not resend a suppressed address. Only after checking the provider’s receipt and idempotency window should an operator reset the specific undelivered job's attempts to 0 and next_try to now(). A provider acceptance is not proof of inbox delivery. Enforce site privacy and deletion rules on the local copy.
+Check worker logs and cron execution. Alert on failure or oldest pending over 10 minutes in existing operations monitoring. Null next_try or 12 exhausted attempts with no accepted_at require investigation. Automatic backoff is capped at 12 attempts. Do not resend a suppressed address. Only after checking the provider’s receipt and idempotency window should an operator reset the specific undelivered job's attempts to 0 and next_try to now(). A provider acceptance is not proof of inbox delivery. Enforce site privacy and deletion rules on the local copy.
 
 Rollback by reverting the caller to its previous matching build and pausing the named retry job. Retain unsent jobs and never replay already accepted mail. Return only counts and status to chat unless a particular inquiry is requested.

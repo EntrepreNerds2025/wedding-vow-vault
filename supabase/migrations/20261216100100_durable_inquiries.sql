@@ -30,14 +30,18 @@ begin
  end if;
  insert into public.site_inquiry_receipts values(p_id,p_body,p_ip,now());
 
- insert into public.site_inquiry_queue(id,job) values(p_id,'owner'),(p_id,'receipt'),(p_id,'crm');
+ insert into public.site_inquiry_queue(id,job) values(p_id,'owner'),(p_id,'receipt');
+ -- The dedicated mail project must never forward submissions to a CRM.
+ if p_body->>'transport' is distinct from 'resend' then
+   insert into public.site_inquiry_queue(id,job) values(p_id,'crm');
+ end if;
  return true;
 end $$;
 create function public.lease_inquiries(p_id uuid default null)
 returns table(id uuid,job text,body jsonb,created_at timestamptz,lease uuid)
 language sql security definer set search_path=pg_catalog as $$
  with due as (
-  select q.id,q.job from public.site_inquiry_queue q where q.next_try<=now() and q.accepted_at is null
+  select q.id,q.job from public.site_inquiry_queue q where q.next_try<=now() and q.accepted_at is null and q.attempts<12
    and (p_id is null or q.id=p_id) order by q.next_try limit 12 for update skip locked
  ), claimed as (
   update public.site_inquiry_queue q set lease=gen_random_uuid(),next_try=now()+interval '5 minutes',attempts=attempts+1
@@ -49,7 +53,7 @@ create function public.finish_inquiry(p_id uuid,p_job text,p_lease uuid,p_error 
 returns void language sql security definer set search_path=pg_catalog as $$
  update public.site_inquiry_queue set lease=null, failure=left(p_error,70),
   accepted_at=case when p_error is null then now() end,
-  next_try=case when p_error is null or attempts>=12 or p_error='suppressed' then null
+  next_try=case when p_error is null or attempts>=12 or p_error in ('suppressed','mail_review') then null
     else now()+make_interval(mins=>least(180,1<<least(attempts-1,8))) end
  where id=p_id and job=p_job and lease=p_lease
 $$;

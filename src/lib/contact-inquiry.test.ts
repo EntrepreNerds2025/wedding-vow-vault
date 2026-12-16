@@ -14,6 +14,20 @@ beforeEach(() => {
 });
 
 describe("contact inquiry submission", () => {
+  it("blocks the honeypot before invoking either mail route", async () => {
+    await expect(submitContactInquiry("other", { company_fax: "bot" })).rejects.toThrow(CONTACT_SEND_ERROR);
+    expect(invoke).not.toHaveBeenCalled();
+  });
+
+  it("accepts the current handler's explicit success without inventing a storage receipt", async () => {
+    invoke.mockResolvedValueOnce({ data: { success: true }, error: null });
+    await expect(submitContactInquiry("corporate", {})).resolves.toEqual({ success: true, saved: false });
+    for (const data of [{ success: true, saved: false }, { success: true, receipt: "wrong" }]) {
+      invoke.mockResolvedValueOnce({ data, error: null });
+      await expect(submitContactInquiry("corporate", {})).rejects.toThrow(CONTACT_SEND_ERROR);
+    }
+  });
+
   it.each(["wedding", "funeral", "other", "corporate"])(
     "sends %s inquiries to the app email handler with the selected time",
     async (type) => {
@@ -93,6 +107,12 @@ describe("isolated inquiry routing", () => {
     vi.stubEnv("VITE_INQUIRY_ROUTE", "independent");
     vi.stubEnv("VITE_INQUIRY_SUPABASE_URL", target);
   });
+  it("never accepts the legacy success shape from the independent function", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ success: true }, { status: 202 })));
+    await expect(submitContactInquiry("corporate", {})).rejects.toThrow(CONTACT_SEND_ERROR);
+    expect(invoke).not.toHaveBeenCalled();
+  });
+
   it("uses only the new function and retains the retry ID on a lost response", async () => {
     const payload = { email: "isolated@example.test" };
     const send = vi.fn().mockRejectedValueOnce(new Error("timeout")).mockImplementation(async (_, init) =>
