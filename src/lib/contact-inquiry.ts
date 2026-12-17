@@ -6,7 +6,23 @@ async function submit(body: Record<string, unknown>, challenge?: string) {
   const route = import.meta.env.VITE_INQUIRY_ROUTE ?? "lovable";
   if (route === "lovable") {
     const { supabase } = await import("@/integrations/supabase/client");
-    const { data, error } = await supabase.functions.invoke("submit-contact-inquiry", { body });
+    let { data, error } = await supabase.functions.invoke("submit-contact-inquiry", { body });
+    // The deployed legacy handler predates corporate events. Only retry a
+    // definitive category rejection, never an ambiguous transport failure.
+    if (body.inquiry_type === "corporate" && error?.context?.status === 400 &&
+        (await error.context.clone().json()).error === "Invalid inquiry type") {
+      const details = [
+        ["Venue", body.venue], ["Organization", body.organization], ["Event", body.event_name],
+        ["Audience", body.audience], ["Production", Array.isArray(body.needs) ? body.needs.join(", ") : body.needs],
+        ["Ticketing", body.ticketing_today],
+      ].filter(([, value]) => value).map(([label, value]) => label + " - " + value).join("\n");
+      // Legacy templates render location and message but discard corporate keys.
+      const location = "Corporate & community event\n" + details;
+      if (location.length > 2000) throw new Error(CONTACT_SEND_ERROR);
+      ({ data, error } = await supabase.functions.invoke("submit-contact-inquiry", {
+        body: { ...body, inquiry_type: "other", location },
+      }));
+    }
     // The existing handler returns only { success: true }. Never infer storage
     // from it, or accept a partial/mismatched receipt from the upgraded handler.
     if (!error && data?.success === true && Object.keys(data).length === 1) {

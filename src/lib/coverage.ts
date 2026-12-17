@@ -17,12 +17,12 @@ export const rates = {
 };
 export const angles = { Bronze: "1 fixed camera", Silver: "2 camera angles", Gold: "3–4 camera angles" };
 const mobile = ["Live switching with mobile cameras", "Internet provided if needed"];
-const top = ["Custom Dream Page", "USB keepsake", "30-minute planning session"];
-const memorial = ["Event flyer and pre-recorded slideshow", "Your thank-you video", "Wireless microphones"];
+const top = ["Custom Dream Page for guests to watch online", "USB keepsake", "30-minute planning session"];
+const memorial = ["We create an event flyer", "Pre-recorded slideshow", "Playback of a thank-you video supplied by your family", "Wireless microphones and professional audio from the venue sound system"];
 const wedding = ["Pre-ceremony slideshow"];
 export const features = {
   funerals: {
-    Bronze: ["Venue Wi-Fi required", "YouTube only", "Professional audio"],
+    Bronze: ["Venue Wi-Fi required", "YouTube only", "Professional audio from the venue sound system"],
     Silver: [...mobile, "YouTube or Zoom", ...memorial],
     Gold: [...mobile, ...top, ...memorial, "Dream Story video edited by us"],
   },

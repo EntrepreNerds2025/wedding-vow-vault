@@ -153,3 +153,21 @@ describe("isolated inquiry routing", () => {
     expect(invoke).not.toHaveBeenCalled();
   });
 });
+
+it("preserves the event brief when a legacy server rejects corporate", async () => {
+  invoke.mockResolvedValueOnce({error: {context: new Response(JSON.stringify({error:"Invalid inquiry type"}), {status:400})}})
+    .mockResolvedValueOnce({data:{success:true},error:null});
+  await submitContactInquiry("corporate", {organization:"Arts", venue:"Hall", needs:["Stream","Recording"], message:"Gala"});
+  const retry = invoke.mock.calls[1][1].body;
+  expect(retry.inquiry_type).toBe("other");
+  expect(retry.request_id).toBe(invoke.mock.calls[0][1].body.request_id);
+  expect(retry.location).toContain("Arts");
+  expect(retry.location).toContain("Stream, Recording");
+  expect(retry.message).toBe("Gala");
+});
+
+it("does not retry a corporate email validation failure", async () => {
+  invoke.mockResolvedValueOnce({error:{context:new Response(JSON.stringify({error:"Invalid email"}),{status:400})}});
+  await expect(submitContactInquiry("corporate", {})).rejects.toThrow(CONTACT_SEND_ERROR);
+  expect(invoke).toHaveBeenCalledTimes(1);
+});

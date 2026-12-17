@@ -172,11 +172,9 @@ function Enquiry({ service, plan }: { service: ServiceType; plan: Plan | null })
           <small>Fields marked * are required.</small>
           {corporate && (
             <label>
-              Organization *
+              Organization (optional)
               <input
                 name="organization"
-                pattern=".*\S.*"
-                required
                 maxLength={150}
                 autoComplete="organization"
               />

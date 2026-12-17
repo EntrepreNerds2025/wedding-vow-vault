@@ -1488,3 +1488,6 @@ button:disabled {
   color: var(--ash);
   text-decoration: line-through;
 }
+
+.tier-grid .tier-guide { margin: 14px 0 4px; font-size: 16px; line-height: 1.55; }
+.tier-grid .tier-inquiry { display: block; text-align: center; padding: 14px 0 4px; text-decoration: underline; text-underline-offset: 4px; }
