@@ -1,3 +1,4 @@
+import { useInquiryCheck } from "@/lib/use-inquiry-check";
 import { Helmet } from "react-helmet-async";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -55,6 +56,7 @@ const contactMetadata: Record<ServiceType, { title: string; description: string 
 };
 
 function Enquiry({ service, plan }: { service: ServiceType; plan: Plan | null }) {
+  const check = useInquiryCheck();
   const [status, setStatus] = useState<"idle" | "sending" | "error" | "sent">("idle");
   const corporate = service === "corporate",
     wedding = service === "weddings";
@@ -77,7 +79,7 @@ function Enquiry({ service, plan }: { service: ServiceType; plan: Plan | null })
   const planLink = plan ? "/plan" + planQuery(plan) : "/plan?service=" + service;
   async function send(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (status === "sending") return;
+    if (status === "sending" || (check.enabled && !check.token)) return;
     const fields = new FormData(e.currentTarget);
     const data: Record<string, unknown> = Object.fromEntries(
       Array.from(fields.entries(), ([k, v]) => [k, String(v).trim()]),
@@ -102,8 +104,9 @@ function Enquiry({ service, plan }: { service: ServiceType; plan: Plan | null })
     if (filmRequest) data.message = [filmRequest, data.message].filter(Boolean).join("\n\n");
     setStatus("sending");
     try {
-      await submitContactInquiry(type, data);
+      await submitContactInquiry(type, data, check.token);
     } catch {
+      check.reset();
       setStatus("error");
       return;
     }
@@ -334,12 +337,17 @@ function Enquiry({ service, plan }: { service: ServiceType; plan: Plan | null })
               rows={4}
             />
           </label>
+          <input name="company_fax" type="text" style={{ display: "none" }} aria-hidden="true" autoComplete="off" tabIndex={-1} />
+          {check.enabled && <div><div ref={check.ref} />
+            {check.failed && <p role="alert">Spam check unavailable. Please email <a href="mailto:info@dreamstreams.ca">info@dreamstreams.ca</a>.
+            {check.canRetry && <button type="button" onClick={check.reset}>Retry spam check</button>}</p>}
+          </div>}
           {status === "error" && (
             <p className="send-error" role="alert">
-              {CONTACT_SEND_ERROR}
+              {CONTACT_SEND_ERROR} <a href="mailto:info@dreamstreams.ca">Email us directly</a>
             </p>
           )}
-          <button type="submit" className="pill dark">
+          <button type="submit" disabled={check.enabled && !check.token} className="pill dark">
             {status === "sending" ? "Sending…" : status === "error" ? "Try again" : "Send inquiry"}
             <ArrowUpRight size={18} />
           </button>
