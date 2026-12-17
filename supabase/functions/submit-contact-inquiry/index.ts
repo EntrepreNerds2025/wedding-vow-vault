@@ -38,6 +38,7 @@ Deno.serve(async (req) => {
 
     const body = await req.json()
     const type = String(body?.inquiry_type ?? '')
+    if (!Object.hasOwn(LABELS, type) || body.company_fax) return json({ error: 'Invalid inquiry type' }, 400)
     const labels = LABELS[type]
     if (!labels) return json({ error: 'Invalid inquiry type' }, 400)
 
@@ -55,14 +56,28 @@ Deno.serve(async (req) => {
     const typeLabel =
       type === 'wedding' ? 'Wedding' : type === 'funeral' ? 'Funeral' : type === 'corporate' ? 'Corporate & Community' : 'Other'
 
-    const result = await sendTemplateEmail('contact-inquiry', 'info@dreamstreams.ca', {
+    const ref = typeof body.request_id === 'string' && /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(body.request_id)
+      ? body.request_id : crypto.randomUUID()
+    const result = await sendTemplateEmail('contact-inquiry', 'rovonnrussell@gmail.com', {
+      replyTo: email,
       templateData: { inquiryType: typeLabel, name, fields },
-      idempotencyKey: `contact-inquiry-${crypto.randomUUID()}`,
+      idempotencyKey: `contact-inquiry-${ref}`,
     })
     if (!result.sent) return json({ error: 'Email delivery is unavailable. Please call 647-832-9775.' }, 503)
+    // A receipt failure must never cause duplicate studio alerts on a retry.
+    try {
+      const receipt = await sendTemplateEmail('inquiry-receipt', email, {
+        templateData: { kind: type, ref: ref.slice(0, 8) },
+        replyTo: 'info@dreamstreams.ca',
+        idempotencyKey: 'inquiry-receipt-' + ref,
+      })
+      if (!receipt.sent) console.warn('Receipt suppressed', ref)
+    } catch {
+      console.error('Receipt delivery failed', ref)
+    }
     return json({ success: true })
-  } catch (e) {
-    console.error('submit-contact-inquiry error', e)
+  } catch {
+    console.error('Studio alert failed')
     return json({ error: 'Could not send your inquiry. Please email info@dreamstreams.ca.' }, 500)
   }
 })
