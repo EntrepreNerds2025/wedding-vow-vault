@@ -32,6 +32,7 @@ type Occasion = keyof typeof filmExtras;
 
 function Studio({ service, plan, ad }: { service: Occasion; plan: Plan; ad: boolean }) {
   const wedding = service === "weddings";
+  const [showFilm, setShowFilm] = useState(service === "funerals");
   const product = stories[service];
   const extra = filmExtras[service];
   const added = plan.items.includes(extra.id);
@@ -78,6 +79,7 @@ function Studio({ service, plan, ad }: { service: Occasion; plan: Plan; ad: bool
     setTimeout(() => URL.revokeObjectURL(url), 30000);
   }
   useEffect(() => {
+    if (showFilm) return;
     let alive = true;
     Promise.all([
       samplePhotos(service),
@@ -93,7 +95,7 @@ function Studio({ service, plan, ad }: { service: Occasion; plan: Plan; ad: bool
     return () => {
       alive = false;
     };
-  }, [service]);
+  }, [service, showFilm]);
 
   async function choosePhotos(files: File[]) {
     if (!files.length) return;
@@ -127,18 +129,43 @@ function Studio({ service, plan, ad }: { service: Occasion; plan: Plan; ad: bool
           </h1>
         </div>
         <div className="cut-view">
-          <Player
-            name={
-              {
-                story: "dream-story",
-                keepsake: "family-remembrance",
-                opener: "event-opener",
-                ad: "event-ad",
-              }[cut]
-            }
-            reel={reel}
-            seek={seek}
-          />
+          {showFilm ? (
+            <figure className="cut-player">
+              <video
+                className="cut-screen"
+                aria-label="Just One Song, a Dream Streams remembrance film"
+                controls
+                playsInline
+                preload="none"
+                poster="/films/just-one-song.webp"
+                src="/films/just-one-song.mp4"
+              >
+                <track kind="captions" src="/films/just-one-song.vtt" srcLang="en" label="English" />
+              </video>
+              <figcaption className="cut-output min-h-14">
+                <strong>Just One Song</strong>
+                <span>Sample film · 1 min</span>
+              </figcaption>
+            </figure>
+          ) : (
+            <Player
+              name={
+                {
+                  story: "dream-story",
+                  keepsake: "family-remembrance",
+                  opener: "event-opener",
+                  ad: "event-ad",
+                }[cut]
+              }
+              reel={reel}
+              seek={seek}
+            />
+          )}
+          {service === "funerals" && !showFilm && !edit && (
+            <button className="quiet mt-4" type="button" onClick={() => setShowFilm(true)}>
+              Watch Just One Song
+            </button>
+          )}
           {wedding && (
             <div className="cut-chapters" role="group" aria-label="Story chapters">
               {["How we met", "When we knew", "Our wedding"].map((label, index) => (
@@ -173,7 +200,13 @@ function Studio({ service, plan, ad }: { service: Occasion; plan: Plan; ad: bool
               <p>{product.intro}</p>
               <div className="actions">
                 {planAction}
-                <button className="quiet" onClick={() => setEdit(true)}>
+                <button
+                  className="quiet"
+                  onClick={() => {
+                    setShowFilm(false);
+                    setEdit(true);
+                  }}
+                >
                   <PencilLine size={17} />
                   Personalize
                 </button>
@@ -247,20 +280,29 @@ function Studio({ service, plan, ad }: { service: Occasion; plan: Plan; ad: bool
               </p>
             </div>
           )}
-          <div className="draft-note">
-            <p>
-              {wedding && !photos.length ? "Fictional couple · AI illustrations. " : ""}The 12-second MP4 is
-              an animated storyboard. Dream Streams generates the full video after you approve the scenes.
+          {showFilm ? (
+            <p className="cut-fine">
+              A daughter remembers dancing with her mother in the kitchen. This sample uses an AI-generated
+              family and voices. Personalize a 12-second storyboard with your own memories.
             </p>
-            <button className="quiet" type="button" onClick={downloadBrief}>
-              <FileText size={16} />
-              Save story brief
-            </button>
-          </div>
-          {error && (
-            <p className="cut-notice" role="alert">
-              {error}
-            </p>
+          ) : (
+            <>
+              <div className="draft-note">
+                <p>
+                  {wedding && !photos.length ? "Fictional couple · AI illustrations. " : ""}The 12-second MP4 is
+                  an animated storyboard. Dream Streams generates the full video after you approve the scenes.
+                </p>
+                <button className="quiet" type="button" onClick={downloadBrief}>
+                  <FileText size={16} />
+                  Save story brief
+                </button>
+              </div>
+              {error && (
+                <p className="cut-notice" role="alert">
+                  {error}
+                </p>
+              )}
+            </>
           )}
         </div>
       </div>
