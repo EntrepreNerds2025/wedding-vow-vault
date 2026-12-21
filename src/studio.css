@@ -973,6 +973,33 @@ details p,
   margin-top: 40px;
   align-items: start;
 }
+.film-masonry {
+  column-count: 3;
+  column-gap: 18px;
+  margin-top: 40px;
+}
+.film-masonry-item {
+  break-inside: avoid;
+  margin-bottom: 18px;
+}
+.film-masonry-item.shape-0 .film {
+  aspect-ratio: 4/3;
+}
+.film-masonry-item.shape-1 .film {
+  aspect-ratio: 16/10;
+}
+.film-masonry-item.shape-2 .film {
+  aspect-ratio: 5/4;
+}
+.film-masonry-item.shape-3 .film {
+  aspect-ratio: 3/2;
+}
+.film-masonry .film {
+  border-radius: 12px;
+}
+.film-masonry .film img {
+  opacity: 0.9;
+}
 .film {
   width: 100%;
   aspect-ratio: 16/9;

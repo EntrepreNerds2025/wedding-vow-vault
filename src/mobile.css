@@ -454,6 +454,9 @@
   .library {
     grid-template-columns: auto;
   }
+  .film-masonry {
+    column-count: 2;
+  }
   .film-picker {
     grid-template-columns: repeat(4, 1fr);
   }
@@ -517,6 +520,9 @@
   }
   .tier-grid ul {
     margin: 6px 0 18px;
+  }
+  .film-masonry {
+    column-count: 1;
   }
   .film-picker {
     gap: 5px;

@@ -42,6 +42,12 @@
 - [x] Keep /pricing, /faq, /portfolio and /testimonials routes and sitemap entries working for SEO.
 - [x] Verify desktop/mobile navigation and the consolidated wedding page, then commit and publish.
 
+# Wedding portfolio and memorial package (Dec 21 2026)
+
+- [x] Replace the wedding portfolio picker with a responsive masonry gallery of individual clips.
+- [x] Remove Zoom from the memorial Silver package.
+- [ ] Replace the temporary per-clip Vimeo previews with exact opening frames when Rovonn uploads the source clips or frame images.
+
 # Later, after launch
 
 - [x] Remove sports leagues and sports-event promotion from the Events and About pages, including search descriptions.

@@ -23,7 +23,7 @@ const wedding = ["Pre-ceremony slideshow"];
 export const features = {
   funerals: {
     Bronze: ["Venue Wi-Fi required", "YouTube only", "Professional audio from the venue sound system"],
-    Silver: [...mobile, "YouTube or Zoom", ...memorial],
+    Silver: [...mobile, "YouTube", ...memorial],
     Gold: [...mobile, ...top, ...memorial, "Dream Story video edited by us"],
   },
   weddings: {
