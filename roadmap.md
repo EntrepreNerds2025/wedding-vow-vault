@@ -46,7 +46,7 @@
 
 - [x] Replace the wedding portfolio picker with a responsive masonry gallery of individual clips.
 - [x] Remove Zoom from the memorial Silver package.
-- [ ] Replace the temporary per-clip Vimeo previews with exact opening frames when Rovonn uploads the source clips or frame images.
+- [x] Use each clip's own Vimeo preview image in the gallery; no source clips or frame-image uploads are needed.
 
 # Later, after launch
 
